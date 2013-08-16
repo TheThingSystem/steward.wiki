@@ -34,7 +34,7 @@ The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipe
 
 ##For Developers
 
-There are three main tracks for [[developing for the Thing System|Developer],
+There are three main tracks for [[developing for the Thing System|Developer]],
 
 * Developing drivers for third party things, and hacking on the the [[steward|Steward]].
 
