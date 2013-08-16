@@ -1,41 +1,5 @@
 ![Architecture Diagram](https://github.com/TheThingSystem/steward/raw/master/assets/png-color/steward.outline.png)
 
-In terms of ASCII art:
-
-
-    +-----------------------------------+------------------------------------+
-    |                                   |                                    |
-    |              steward              |         server (https/wss)         |
-    |                                   |                                    |
-    |                                   +------------------------------------+
-    |       observe-perform loop        |           API resources            |
-    |                                   |                                    |
-    |                                   |  console   inspection  management  |
-    +-----------------------------------+------------------------------------+
-    |                                   |                                    |
-    |  device database for persistence  |             discovery              |
-    |                                   |                                    |
-    |        device-generic driver      |  SSDP  BLE  TCP/port  MAC/OUI STRP |
-    |                                   |                                    |
-    +-----------------------------------+------------------------------------+
-    |                      category-specific prototypes                      |
-    |                                                                        |
-    |  sensors:         motives:          indicators:         personal:      |
-    |    simple         fixed-position      lighting            presence     |
-    |    climate        mobile              media               wearable     |
-    |    array                              switch                           |
-    |                                       textual                          |
-    |  gateways                                                              |
-    +------------------------------------------------------------------------+
-    |                                                                        |
-    |  device-specific drivers, inheriting from the most relevant prototype  |
-    |                                                                        |
-    |  ...    ...    ...    ...    ...    ...    ...    ...    ...    ...    |
-    |  ...    ...    ...    ...    ...    ...    ...    ...    ...    ...    |
-    |  ...    ...    ...    ...    ...    ...    ...    ...    ...    ...    |
-    +------------------------------------------------------------------------+
-
-
 ## Startup
 When _index.js_ runs, it starts three modules: _utility_, _database_, and _steward_.
 
