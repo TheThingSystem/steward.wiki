@@ -1,3 +1,5 @@
+#The Thing System
+
 The home has evolved from one computer in a back room to a network of computing devices all over the house. Many of these are user-facing devices, such as tablets, laptops, and desktops. However increasingly, the home network has a number of special-purpose devices—things—that turns the home network into a network not just for the user, but for their devices; a network of things.
 
 ##Philosophy
@@ -8,17 +10,17 @@ The Internet of Things isn't really connected together, not like the other Inter
 
 The Thing System is a set of software components and network protocols that changes that. Our [[steward|Steward]] software is written in [node.js](http://nodejs.org) making it both portable and easily extensible. It can run on your laptop, or fit onto a small single board computer like the [[Raspberry Pi|Raspberry-Pi]].
 
-The design and architecture of the system is [[governed by the philosophy|Philosophy]] that home automation should revolve around rules in which things observe events, and in response other things perform tasks.
+The design and architecture of the system is [[governed by the philosophy|Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks.
 
 ##Architecture
 
 ![text](wiki/images/thing.architecture.png)
 
-The _steward_ is at the heart of the system and connects to [Things](03_Knapsack.md) in your home, whether those things are media players such as the Roku or the Apple TV, your Nest thermostat, your INSTEON home control system, or your Philips Hue lightbulbs–whether your things are connected together via Wi-Fi, Zigbee, Z-Wave, USB or Bluetooth LE. The steward will find them and bring them together so they can talk to one another and perform [magic](02_Magic.md).
+The [[steward|Steward]] is at the heart of our system and connects to [[things|Knapsack]] in your home, and allows them to connect to one another. Whether those things are media players, such as the Roku or the Apple TV, your Nest thermostat, your INSTEON home control system, or your Philips Hue lightbulbs—whether your things are connected together via Wi-Fi, Zigbee, Z-Wave, USB or Bluetooth LE. The steward will find them and bring them together so they can talk to one another and perform [[magic|Magic]].
 
 ##Magic
 
-If you've read our philosophy document you'll know that what we're about is reducing friction for the user. Things should work like magic. The more buttons, switches, dials and other interface elements that stand between the user and their thing doing what they expect it to do, when they expect it to, makes the thing harder to use-it increases the friction between the user and their thing.
+Our [[philosophy|Philosophy]] is that the Internet of Things should reduce the friction in our lives. Things should work like [[magic|Magic]]. The more buttons, switches, dials and other interface elements that stand between us and our thing doing what we expect it to do, when we expect it to, makes the thing harder to use. It increases the friction between us and our things.
 
 There is very little point automating your home if you end up with a home that's harder to use afterwards than it was before. If your lights are harder to use, or you have to think about what state they're in before flipping a wall switch you've not made your life simpler, you've made it just a little bit harder.
 
@@ -26,22 +28,20 @@ You don't want to have to think about that, you want it all to [[work like magic
 
 ##Installation and Getting Started
 
-The first thing you'll need to do, whether you're a user or a developer is [install](Installation.md) and [start](Running.md) the _steward_ software.
+The first thing you'll need to do, whether you're a user or a developer is [[install|Installation] and [[start|Running]] the [[steward|Steward]] software.
 
-If you are a _prosumer_ or a developer, then you may find the [Thing Philosophy](01_Philosophy.md) enlightening.
+##Remote Access
 
-##The Cloud
-
-You can access your steward [from cloud](Rendezvous.md)
+The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipedia.org/wiki/Multicast_DNS) (aka [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)) over the local network. However you can access your steward [[remotely|Rendezvous.md]] using our [[rendezvous|Rendezvous]] cloud service.
 
 ###For Developers
 
 There are three main tracks for developing for the Thing System
 
-* Developing for the [steward](Developer/00_Steward.md).
+* Developing drivers for the [[steward|Steward]]
 
-* Developing [third-party "things"](Developer/Things/00_Introduction.md) which talk to the steward
+* Developing third-party "things" which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
 
-* Developing [client software](Developer/Clients/00_Introduction.md), and [magic](Developer/Clients/02_Magic.md).
+* Developing [[clients|Clients] which talk to the steward, and perform [[magic|Implementing-Magic]].
 
-However, before getting started, you should probably read about the [architecture](02_Architecture.md).
+However, before getting started, you should probably read about the [[architecture|Architecture]].
