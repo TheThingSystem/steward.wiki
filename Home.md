@@ -34,7 +34,7 @@ The first thing you'll need to do, whether you're a user or a developer is [[ins
 
 The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipedia.org/wiki/Multicast_DNS) (aka [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)) over the local network. However you can access your steward [[remotely|Rendezvous.md]] using our [[rendezvous|Rendezvous]] cloud service.
 
-###For Developers
+##For Developers
 
 There are three main tracks for developing for the Thing System
 
