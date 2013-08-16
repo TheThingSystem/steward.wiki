@@ -1,4 +1,5 @@
-# The Steward
+![Architecture Diagram](https://github.com/TheThingSystem/steward/raw/master/assets/png-color/steward.outline.png)
+
 In terms of ASCII art:
 
 
