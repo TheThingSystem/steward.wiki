@@ -1,4 +1,3 @@
-#Implementing Magic
 
 If you've read our [philosophy](../../01_Philosophy.md) and [magic](../../02_Magic.md) documents 
 
