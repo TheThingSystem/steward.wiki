@@ -1,4 +1,3 @@
-#Protocol specifications
 
 ![Protocol Diagram](https://github.com/TheThingSystem/steward/raw/master/assets/png-color/rendezvous.protocol.png)
 
