@@ -1,19 +1,4 @@
-
-***
-
-_Q: What do you think of home automation systems?_
-
-_A: It would be a good idea._
-
-_Q: Isn't that rather disingenuous?_
-
-_A: Not at all, the market may talk about Home Automation, but, by and large, the offerings are half-measures at best._
-
-_Q: Please explain._
-
-_A: That's the intent of this file._
-
-***
+![The Trouble with Things](images/video.static.png)](http://www.youtube.com/watch?v=b-D2Gh2y0vM)
 
 Most systems today are built around the notion of a person being one of the participants in a conversation with the system.
 For example: tap a button and the lights go on.
