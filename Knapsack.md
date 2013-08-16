@@ -1,4 +1,3 @@
-# The Knapsack
 Here is the current implementation status.
 
 ## /device/climate
