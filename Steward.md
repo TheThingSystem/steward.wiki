@@ -1,4 +1,4 @@
-![Architecture Diagram](https://github.com/TheThingSystem/steward/raw/master/assets/png-color/steward.outline.png)
+![Architecture Diagram](images/steward.outline.png)
 
 ## Startup
 When _index.js_ runs, it starts three modules: _utility_, _database_, and _steward_.
