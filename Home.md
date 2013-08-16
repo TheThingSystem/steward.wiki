@@ -4,13 +4,11 @@ The home has evolved from one computer in a back room to a network of computing 
 
 ##Philosophy
 
-But the trouble with these things is that none of them talk to each other. They might be informing us, quantifying the world around us and allowing us to make better decisions, but it's still us that has to make the decisions, and the more things there are, the more decisions there are to make.
-
-The Internet of Things isn't really connected together, not like the other Internet, the digital one. Right now its a series of (mostly proprietary) islands that don't talk to each other.
+But the trouble with these things is that none of them talk to each other. They might be informing us, quantifying the world around us and allowing us to make better decisions, but it's still us that has to make the decisions, and the more things there are, the more decisions there are to make. The Internet of Things isn't connected together, not like the other Internet, the digital one. Right now its a series of—mostly proprietary—islands that don't talk to each other. We’re become a mechanical turk inside other people’s software.
 
 The Thing System is a set of software components and network protocols that changes that. Our [[steward|Steward]] software is written in [node.js](http://nodejs.org) making it both portable and easily extensible. It can run on your laptop, or fit onto a small single board computer like the [[Raspberry Pi|Raspberry-Pi]].
 
-The design and architecture of the system is [[governed by the philosophy|Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks.
+The design and architecture of the system is [[governed by the philosophy|Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks. Not every choice needs to be presented to the user all the time. Not every option offered to them. The Internet of Things should be context sensitive, but not just that, it should be anticipatory, not responsive. 
 
 ##Architecture
 
@@ -36,11 +34,11 @@ The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipe
 
 ##For Developers
 
-There are three main tracks for developing for the Thing System
+There are three main tracks for [[developing for the Thing System|Developer],
 
-* Developing drivers for the [[steward|Steward]]
+* Developing drivers for third party things, and hacking on the the [[steward|Steward]].
 
-* Developing third-party "things" which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
+* Developing things which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
 
 * Developing [[clients|Clients]] which talk to the steward, and perform [[magic|Implementing-Magic]].
 
