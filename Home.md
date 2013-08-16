@@ -42,6 +42,6 @@ There are three main tracks for developing for the Thing System
 
 * Developing third-party "things" which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
 
-* Developing [[clients|Clients] which talk to the steward, and perform [[magic|Implementing-Magic]].
+* Developing [[clients|Clients]] which talk to the steward, and perform [[magic|Implementing-Magic]].
 
 However, before getting started, you should probably read about the [[architecture|Architecture]].
