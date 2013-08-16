@@ -8,7 +8,7 @@ The Thing System is a set of software components and network protocols that chan
 
 ##Architecture
 
-![Architecture Diagram](thing_architecture.svg)
+![Architecture Diagram](assets/thing_architecture.svg)
 
 The _steward_ is at the heart of the system and connects to [Things](03_Knapsack.md) in your home, whether those things are media players such as the Roku or the Apple TV, your Nest thermostat, your INSTEON home control system, or your Philips Hue lightbulbs–whether your things are connected together via Wi-Fi, Zigbee, Z-Wave, USB or Bluetooth LE. The steward will find them and bring them together so they can talk to one another and perform [magic](02_Magic.md).
 
