@@ -6,6 +6,8 @@ Most of these things are controlled by a special-purpose application. Every thin
 
 The Thing System is a set of software components and network protocols that changes that. Our [[steward|Steward]] software is written in [node.js](http://nodejs.org) making it both portable and easily extensible. It can run on your laptop, or fit onto a small single board computer like the [[Raspberry Pi|Raspberry-Pi]].
 
+The design and architecture of the system is [[governed by the philosophy|Philosophy]] that home automation should revolve around rules in which things observe events, and in response other things perform tasks.
+
 ##Architecture
 
 ![text](wiki/images/thing.architecture.png)
