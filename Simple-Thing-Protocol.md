@@ -3,6 +3,8 @@ the _Simple Thing_ protocol provides a mechanism for adding steward management.
 
 ## Operations
 
+![Protocol Diagram](images/simple.thing.protocol.png)
+
 The basics:
 
 * All exchanges are via WebSockets.
