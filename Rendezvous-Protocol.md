@@ -1,5 +1,4 @@
-
-![Protocol Diagram](https://github.com/TheThingSystem/steward/raw/master/assets/png-color/rendezvous.protocol.png)
+![Protocol Diagram](images/rendezvous.protocol.png)
 
 The protocols is outlined below:
 
