@@ -28,7 +28,7 @@ You don't want to have to think about that, you want it all to [[work like magic
 
 ##Installation and Getting Started
 
-The first thing you'll need to do, whether you're a user or a developer is [[install|Installation] and [[start|Running]] the [[steward|Steward]] software.
+The first thing you'll need to do, whether you're a user or a developer is [[install|Installation]] and [[start|Running]] the [[steward|Steward]] software.
 
 ##Remote Access
 
