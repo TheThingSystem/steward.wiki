@@ -1,6 +1,5 @@
-# Simple Thing Reporting Protocol
 For those things that are essentially "sensors with shields",
-the _Simple Thing Reporting_ protocol provides a mechanism for adding steward monitoring.
+the _Thing Sensor Report_ protocol provides a mechanism for adding steward monitoring.
 
 ## Operations
 

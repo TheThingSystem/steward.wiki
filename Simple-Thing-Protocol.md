@@ -1,8 +1,9 @@
-# The _Simple Thing_ Protocol
 For those things that are third-party programmable but lack an effective interface for steward management,
 the _Simple Thing_ protocol provides a mechanism for adding steward management.
 
 ## Operations
+
+![Protocol Diagram](images/simple.thing.protocol.png)
 
 The basics:
 
