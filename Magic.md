@@ -1,4 +1,3 @@
-#Magic
 
 If you've read our [philosophy](01_Philosophy.md) document you'll know that what we're about is reducing friction for the user. Things should work like magic. The more buttons, switches, dials and other interface elements that stand between the user and their thing doing what they expect it to do, when they expect it to, makes the thing harder to use-it increases the friction between the user and their thing.
 
