@@ -1,4 +1,4 @@
-![[The Trouble with Things](images/video.static.png)](http://www.youtube.com/watch?v=b-D2Gh2y0vM)
+[![The Trouble with Things](images/video.static.png)](http://www.youtube.com/watch?v=b-D2Gh2y0vM)
 
 Most systems today are built around the notion of a person being one of the participants in a conversation with the system.
 For example: tap a button and the lights go on.
