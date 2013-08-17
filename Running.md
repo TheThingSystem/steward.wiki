@@ -1,6 +1,10 @@
-#Starting the steward
+## Instructions for starting the Steward
 
-Welcome to the steward. When the _steward_ starts, it will automatically discover devices via a variety of mechanisms:
+In the _steward_ directory type
+
+    sudo ./run.sh
+
+When the _steward_ starts, it will automatically discover devices via a variety of mechanisms:
 
 * It will look on all attached networks for things via [SSDP](http://en.wikipedia.org/wiki/Simple_Service_Discovery_Protocol),
 [TCP port scanning](http://en.wikipedia.org/wiki/Port_scanning#TCP_scanning),
