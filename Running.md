@@ -53,7 +53,7 @@ From here you can click on individual things, like for instance a light bulb, an
 ![d3 example client](images/d3.4.png)
 ![d3 example client](images/d3.5.png)
 
-to be clear the d3 client only exposes a small subset of the [[steward|Steward]'s abilities. You can take a more detailed look at what's going on by going to the console,
+to be clear the d3 client only exposes a small subset of the [[steward|Steward]]'s abilities. You can take a more detailed look at what's going on by going to the console,
 
         https://127.0.0.1:8888/console.html
 
