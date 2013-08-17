@@ -1,6 +1,6 @@
 #Installation
 
-There are a number of different ways to install the _steward_ software. After installation please see the documentation [on how to start the Steward](02_Running.md).
+There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Running]].
 
 ##Installation from source
 
