@@ -22,4 +22,4 @@ Please follow the [[setup instructions for VPS provisioning|Rendezvous_Setup]] t
 
 ##Security
 
-A [[discussion of the security model|Rendezvous-Security]] is available.
+A [[discussion of the security model|Rendezvous_Security]] is available.
