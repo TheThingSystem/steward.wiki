@@ -1,20 +1,18 @@
-#Installation
-
-There are a number of different ways to install the _steward_ software. After installation please see the documentation [on how to start the Steward](02_Running.md).
+There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Running]].
 
 ##Installation from source
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [MacOSX](01_MacOSX.md)
+* [[MacOSX]]
 
-* [RaspberryPi](01_RaspberryPi.md)
+* [[Raspberry Pi|Raspberry-Pi]]
 
 ## Disk images
 
-There is a raw disk disk image available for the Raspberry Pi based around the latest version of Raspbian. You will need a 4GB SD card.
+There is a [raw disk disk image available for the Raspberry Pi](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) based around the latest version of Raspbian. You will need a 4GB SD card.
 
-Go ahead and download the [latest version of our distribution](sdcard_rpi_0.3.img). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+Go ahead and download the [latest version of our distribution](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
     Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
     /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
@@ -43,11 +41,13 @@ The _steward_ should automatically start at boot time.
 
 ##Other platforms
 
-The _steward_ is currently being tested on the following platforms. Partial instructions for these new platforms exist but aren't guaranteed to work:
+The _steward_ is currently being tested on the other platforms, including the [[BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
 
-* [BeagleBone Black](01_BeagleBoneBlack.md)
+* [[BeagleBone Black|Black]]
 
-* [BeagleBone](01_BeagleBone.md)  Rev.A6 (white)
+* [[BeagleBone|White]] Rev.A6 (white)
+
+_These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
 
 ##Installation using Package Management
 

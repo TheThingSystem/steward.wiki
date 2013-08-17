@@ -1,4 +1,3 @@
-# Activities
 An *activity* is a binding between an event and a task.
 
 Both the event and task are often groups of actors.

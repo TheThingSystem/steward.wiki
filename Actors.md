@@ -1,4 +1,3 @@
-# Actors
 An *actor* refers to a prototype of a entity that participates in an activity.
 
 ## Device actors

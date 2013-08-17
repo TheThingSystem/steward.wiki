@@ -1,4 +1,4 @@
-# The Security Model
+
 Speaking plainly: there is a _wide_ spectrum of security properties with respect to home automation peripherals. Although there are some exceptions, the properties run the gamit from horrific to rather unfortunate.
 
 With that in mind, here's the basics:
