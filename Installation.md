@@ -43,11 +43,11 @@ The _steward_ should automatically start at boot time.
 
 ##Other platforms
 
-The _steward_ is currently being tested on the following platforms. Partial instructions for these new platforms exist but aren't guaranteed to work:
+The _steward_ is currently being tested on the other platforms, including the [[BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
 
-* [BeagleBone Black](01_BeagleBoneBlack.md)
+* [[BeagleBone Black|Black]]
 
-* [BeagleBone](01_BeagleBone.md)  Rev.A6 (white)
+* [[BeagleBone|White]] Rev.A6 (white)
 
 ##Installation using Package Management
 
