@@ -12,7 +12,9 @@ If you want to install the _steward_ from source you should follow the appropria
 
 ## Disk images
 
-There is a raw disk disk image available for the Raspberry Pi based around the latest version of Raspbian. You will need a 4GB SD card.
+There is a [raw disk disk image available for the Raspberry Pi](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) based around the latest version of Raspbian. You will need a 4GB SD card.
+
+* _[sdcard_rpi_0.4.img](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) (3.69GB)_
 
 Go ahead and download the [latest version of our distribution](sdcard_rpi_0.3.img). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
