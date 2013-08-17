@@ -6,9 +6,9 @@ There are a number of different ways to install the _steward_ software. After in
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [MacOSX](01_MacOSX.md)
+* [[MacOSX]]
 
-* [RaspberryPi](01_RaspberryPi.md)
+* [[Raspberry Pi|Raspberry-Pi]]
 
 ## Disk images
 
