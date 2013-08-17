@@ -1,4 +1,3 @@
-
 There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Running]].
 
 ##Installation from source
@@ -47,6 +46,8 @@ The _steward_ is currently being tested on the other platforms, including the [[
 * [[BeagleBone Black|Black]]
 
 * [[BeagleBone|White]] Rev.A6 (white)
+
+_These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
 
 ##Installation using Package Management
 
