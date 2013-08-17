@@ -16,7 +16,7 @@ There is a [raw disk disk image available for the Raspberry Pi](https://www.drop
 
 * _[sdcard_rpi_0.4.img](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) (3.69GB)_
 
-Go ahead and download the [latest version of our distribution](sdcard_rpi_0.3.img). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+Go ahead and download the [latest version of our distribution](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
     Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
     /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
