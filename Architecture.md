@@ -5,48 +5,7 @@ Whether you agree with this perspective or not,
 if you're going to use the Thing System,
 then it's useful to appreciate the philosophy.
 
-In terms of ASCII art:
-
-             native clients               browsers               apprentices     
-
-              +-----------+            +-----------+            +-----------+
-              |   client  |            |   client  |            |   client  |
-         +-----------+    |       +-----------+    |       +-----------+    |
-         |   client  |    |       |   client  |    |       |   client  |    |
-         |           |----+       |           |----+       |           |----+
-    +-----------+    |       +-----------+    |       +-----------+    |
-    |           |----+       |           |----+       |           |----+
-    |  client   |            |  client   |            |  client   |
-    |           |            |           |            |           |
-    +-----------+            +-----------+            +-----------+
-           /                       /                       /
-          /                       /                       /
-         / web services          / http/https            / web services
-        /                       /                       /
-       /                       /                       /
-    +-----------------------------------------------------------------------+
-    |                                                                       |
-    |                                steward                                |
-    |                                                                       |
-    +-----------------------------------------------------------------------+
-       \                       \                       \
-        \                       \  simple               \  simple
-         \ native protocols      \  thing                \  thing reporting
-          \                       \  protocol             \  protocol
-           \                       \                       \
-    +-----------+            +-----------+            +-----------+
-    |           |            |           |            |           |
-    |   thing   |            |   thing   |            |   thing   |
-    |           |----+       |           |----+       |           |----+
-    +-----------+    |       +-----------+    |       +-----------+    |
-         |   thing   |            |   thing   |            |   thing   |
-         |           |----+       |           |----+       |           |----+
-         +-----------+    |       +-----------+    |       +-----------+    |
-              |  thing    |            |  thing    |            |  thing    |
-              |           |            |           |            |           |
-              +-----------+            +-----------+            +-----------+
-
-           consumer equipment          smart devices               sensors
+![Architecture Diagram](images/thing.architecture.png)
 
 __Developers: the links in the remainder of this document will take you to the relevant API information!__
 
