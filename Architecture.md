@@ -22,7 +22,7 @@ There are three different _protocols_ that the steward uses to communicate with 
 
 There are three different kinds of clients that the steward interacts with:
 
-* Native clients are platform-specific (e.g., Android, iOS, and so on).The steward implements a comprehensive set of web services to allow a client to monitor and control [[things|Devices]], [[actors|Actors], [[activities|Activities]], and the [[steward|Steward]].
+* Native clients are platform-specific (e.g., Android, iOS, and so on).The steward implements a comprehensive set of web services to allow a client to monitor and control [[things|Devices]], [[actors|Actors]], [[activities|Activities]], and the [[steward|Steward]].
 
 * The steward serves HTML5 files for browsers. The repository contains various HTML5 clients for different tasks.
 
