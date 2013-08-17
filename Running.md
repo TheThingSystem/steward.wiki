@@ -20,54 +20,45 @@ In order to calculate solar events such as sunrise, it needs to know it's physic
 
 Normally, when the first client does a successful _tap_,
 it will ask you for permission to configure the steward with location and other information.
-However, the _tap_ isn't implemented yet;
-so, you will need to edit a little .html file that creates a "place" actor with this information.
-
-Actually, none of the clients are implemented yet!
-So, you have to use .html files to pretty much do everything now.
+However, the _tap_ isn't implemented yet; so, at least for now, you will need to configure the steward using the d3 example client to create a "place" [[actor|Actor]] with this information.
 
 ## Monitoring
-When the steward starts, it will be listening for https traffic on port 8888.
-Start by visiting
+
+When the steward starts, it will be listening for https traffic on port 8888. Start by visiting
 
         https://127.0.0.1:8888/
 
-which reports the status of the steward in three parts (activities, devices, and logs).
+which will present you with the default d3 example client.
 
-__If warned about the certificate as being untrusted,
-please be sure to "permanently accept" the certificate as valid for 127.0.0.1__
+![d3 example client](images/d3.1.png)
 
+__If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for 127.0.0.1__
 
 ## Configuration
 
-Take a look at the _sandbox/bootstrap.html_ file.
-Until the first client is written, this is your new best friend.
+Click on the 'Connect' button, and then on 'Configure' to enter the configuration screen. Here you can name your steward and enter your street address which will allow you to automatically geolocate your latitude and longitude. 
 
-The first thing you want to do is look for
+![d3 example client](images/d3.2.png)
 
-    // BEGIN: BOOTSTRAP
+You can also configure some network services; [prowl](http://www.prowlapp.com), [netatmo](http://www.netatmo.com/), [Nest](http://nest.com/account/), [Tesla](https://portal.vn.teslamotors.com), and [Xively](https://xively.com) (aka Cosm or Pachube).
 
-    var place_info = { ... };
+Click on 'Save' and you'll be returned to the login screen. CLick on 'Connect' and then on 'Home' and you'll be taken to the basic view of your things. 
 
-    var prowl_info = { ... };
+![d3 example client](images/d3.3.png)
 
-    var status_info = { ... };
+_If you have Philips' Hue light bulbs, remember to push the pairing button on the hub at this point to advertise to allow the steward to talk to your light bulbs._
 
-    ...
+From here you can click on individual things, like for instance a light bulb, and be offered some basic controls,
 
-    // END: BOOTSTRAP
+![d3 example client](images/d3.4.png)
+![d3 example client](images/d3.5.png)
 
-Edit the file to put the appropriate values in those variables and then visit
+to be clear the d3 client only exposes a small subset of the [[steward|Steward]'s abilities. You can take a more detailed look at what's going on by going to the console,
 
-    https://127.0.0.1:8888/bootstrap.html
+        https://127.0.0.1:8888/console.html
 
-in a browser. This will use the management API to set these variables in the steward.
+![steward console(images/console.1.png)
 
-__If warned about the certificate as being untrusted,
-please be sure to "permanently accept" the certificate as valid for 127.0.0.1__
+where a full list of the available things and reports from them can be found.
 
-The changes will be reflected when you look at
-
-    https://127.0.0.1:8888/
-
-Congratulations! The steward is now configured and running.
+For now at least if you want to control your things, you'll have to write your own [[clients|Clients]] or use the example clients provided.
