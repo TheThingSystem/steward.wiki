@@ -57,7 +57,7 @@ to be clear the d3 client only exposes a small subset of the [[steward|Steward]]
 
         https://127.0.0.1:8888/console.html
 
-![steward console(images/console.1.png)
+![steward console](images/console.1.png)
 
 where a full list of the available things and reports from them can be found.
 
