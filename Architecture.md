@@ -4,9 +4,9 @@ The [[philosophy behind the architecture|Philosophy]] describes the way we think
 
 ![Architecture Diagram](images/thing.architecture.png)
 
-__Developers: the links in the remainder of this document will take you to the relevant API information.__
-
 The [[steward|Steward]] is the center of the system, [[monitoring|Thing-Sensor-Report-Protocol-(TSRP)]] and [[controlling|Simple-Thing-Protocol]] all sorts of [[things|Things]], according to the directives it receives from various [[clients|Clients]].
+
+__Developers: the links in the remainder of this document will take you to the relevant API information.__
 
 ## Communicating with Things
 
