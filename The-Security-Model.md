@@ -1,29 +1,25 @@
+To speak plainly, there is a _wide range_ of security properties with respect to the Internet of Things and home automation peripherals. Although there are some exceptions, the properties run the gamit from horrific to rather unfortunate.
 
-Speaking plainly: there is a _wide_ spectrum of security properties with respect to home automation peripherals. Although there are some exceptions, the properties run the gamit from horrific to rather unfortunate.
+Bearing that firmly in the front of your mind, here are the basics:
 
-With that in mind, here's the basics:
+* The [[steward|Steward]] runs on either a [[Mac|MacOSX]] or a [[Linux|Raspberry-Pi]] box—if we provided you with the box, then it is hardened according to the box's specification; otherwise, hardening of the box is outside of our scope.
 
-* The steward runs on either a Mac or a Linux box.
-
-    * If we shipped you the box, then it is hardened according to the box's specification;
-
-    * otherwise, then hardening of the box is outside of our scope.
-
-* Allow only persons whom you trust to have physical access to the box.
-Anyone who can physically access the box is capable of defeating any security on the box.
-This is true whether those persons wear black hats or diapers.
+* You should allow only persons whom you trust to have physical access to the box. Anyone who can physically access the box is capable of defeating any security on the box. This is true whether those persons wear black hats or diapers.
 
 * If you connect to the steward via the loopbox interface, you have full administrative privileges.
 
-    * This is a failsafe feature. If you lose all access tokens (physical or virtual), you can still access the console applications via a browser running on the box.
+    * This is included as a failsafe feature. If you lose all access tokens—physical or virtual—you can still access the console applications via a browser running on the box.
 
-    * You may be tempted to provide a tunnel to the loopback interface. If you feel you must do so, please make it an ssh tunnel that requires public-key (not password) authentication.
+    * You may be tempted to provide a tunnel to the loopback interface. If you feel you must do so, please make it an ssh tunnel that requires public-key (not password) authentication. However we don't advise you to  do so.
 
-* If you connect to the steward via another interface, you must encrypt.
-The steward has a self-signed certificate that it used for authenticated traffic.
-However,
-once a client is registered with the steward,
+* If you connect to the steward via another interface, you must encrypt. The steward has a self-signed certificate that it used for authenticated traffic. However, once a client is registered with the steward,
 it downloads a _privacy package_ containing keys specific to the steward/client pairing.
+
+Perhaps the best suggestion for securing your network is to run all your things on a closed network attached to the steward's host, and have the steward run an additional interface for talking to the rest of your home network, i.e. get a Mac mini or Linux box with two Ethernet interfaces and a Wi-Fi interface. Put all your wired things (e.g. Philips Hue lightbulbs) on the first Ethernet interface, put all your wireless things (e.g. the Netatmo weather station) on the Wi-Fi interface running with a hidden, random 16-character SSID and a 16-character<SUP>*</SUP> WPA2 password. Then connect the second Ethernet interface to your home network, which is for your general purpose computing (e.g. your laptop, phones, tablets, and other devices). You will need to enable dhcp/nat so that things like the netatmo, nest, etc., can upload stats to the cloud.
+
+<SUP>*</SUP> 16 is the maximum password length supported by the Nest, in case you are wondering why we chose 16 characters as the maximum.
+
+
 
 ## The Bootstrap
 First,
@@ -116,3 +112,11 @@ A user has one of five roles:
 * _device_   - for devices implementing [The Simple Thing Protocol](Simple.md); or,
 
 * _cloud_    - for services in the cloud
+
+##Security Roadmap
+
+Security is everyone's problem. 
+
+* External verification and audits of both the code base and the protocol and network interfaces
+
+* Development of simple scripts using current best practices to lock down and harden your home network
