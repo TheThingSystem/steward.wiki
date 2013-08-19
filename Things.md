@@ -1,4 +1,3 @@
-#Introduction
 
 If you are a hardware developer interesting in adding an API to your device. The [[steward|Steward]] supports two standard protocols which a device can choose to support and be "Thing System native."
 
