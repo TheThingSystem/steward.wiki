@@ -1,3 +1,3 @@
-You can develop for the steward, clients and things.
+You can develop for the [[steward|Steward]], [[clients|Clients]] and [[things|Things]].
 
 
