@@ -40,7 +40,10 @@ Compare the fingerprint reported by the client with the fingerprint in the file:
 
     sandbox/startup.sha1
 
-on the steward.
+on the machine running the steward, e.g.
+
+    steward% cat sandbox/server.sha1
+    SHA1 Fingerprint=9E:DF:5F:C4:17:E2:3E:D3:88:E2:74:17:D6:93:91:8D:96:1D:9A:E1
 
 If the two values match, then the client is talking directly to the steward; otherwise, there is another device on the network which is perfomring a man-in-the-middle attack. Find it and "fix" it as is appropriate.
 
@@ -110,4 +113,3 @@ Security is everyone's problem. In the near future we intend to;
 * Get external verification and audits of both the code base and the protocol and network interface design that is implemented in it—"given enough eyeballs, all bugs are shallow."
 
 * In the same way your cable or ADSL modem provides a firewall for your, the steward can be used to provide a firewall for the Internet of Things. However to do so you need to your things to be on a separate network. We therefore will undertake development of a specification for, and software to support, implementing this—possibly along with reference hardware.
-
