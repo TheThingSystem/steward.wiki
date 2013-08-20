@@ -1,16 +1,15 @@
-#Introduction
 
 Building clients which talk to the [[steward|Steward]] is [[pretty simple|Pretty_Simple]], and perhaps the easiest way to do so is via [Websockets](http://en.wikipedia.org/wiki/WebSocket). The steward provides two main API endpoints accessible using secure web socket protocol on port 8888, advertising this service via zero-configuration networking ([mDNS](http://en.wikipedia.org/wiki/Multicast_DNS)), perhaps better known as [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software))).
 
 Authorised clients can connect to the, 
 
- wss://steward.local:8888/console
+     wss://steward.local:8888/console
 
 resource in order to receive logging entries from the _steward_ as well as state updates from things which talk to the steward. When a client first connects to this resource, most actors in the system will present a brief synopsis.
 
 Alternatively they can connect to the,
 
- wss://steward.local:8888/manage
+     wss://steward.local:8888/manage
 
 resource in order to manage [[activies, events, tasks and groups|Activities]] or to request the steward communicate with [[things|Things]] to to _perform_ and action (e.g. turn on a light) or _observe_ an event such as an instantaneous measurement (e.g. take a measurement of temperature), or request notification from a thing of an event occurring (e.g. movement detected).
 
