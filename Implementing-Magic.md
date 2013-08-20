@@ -23,3 +23,7 @@ Clients that perform "magic", at least from the user's perspective, are referred
 So for instance think about light bulbs. You have, say, 40 light Hue bulbs in your house. You have a "magic agent" sitting waiting for a "bulb added" event. It gets it, it knows that there was a recent "bulb removed" event. It figures that this is the replacement bulb and configures it as the previous bulb (talking to the steward via the network API like any other bit of client software). Magic happens.
 
 The above scenario means that we can write as much, or as little, magic as we like. We can add magic at any time without affecting the core system, and the magic can be turned off and on without affecting the core system. It can also spectacularly crash and so long as the steward is still up, then the user doesn't seem a difference in controlling their hardware directly. Interestingly, it can also be anywhere… in the cloud, on a different server, on the user's phone. It doesn't have to run on the same machine as the steward (if can, but it doesn't have to).
+
+##An example
+
+A simple example apprentice which monitors for high CO2 in an office, and blinks the office lights on and off to alert the user...
