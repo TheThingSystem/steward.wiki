@@ -142,7 +142,9 @@ the _hello_ message is sent to the steward:
     , response          : 'XXXXXX'
     }
 
-where the 'thingID' suffix on the path was returned during pairing, and the 'params' parameter returned during pairing is used to generate the 'response' parameter. The 'response' parameter is a Time-Based One-Time Password (TOTP) generated according to [RFC 6238](http://tools.ietf.org/html/rfc6238).
+where the 'thingID' suffix on the path was returned during pairing, and the 'params' parameter returned during pairing is used to generate the 'response' parameter. The 'response' parameter is a Time-Based One-Time Password (TOTP) generated according to [RFC 6238](http://tools.ietf.org/html/rfc6238)<SUP>*</SUP>.
+
+_<SUP>*</SUP>The steward using the [Speakeasy](https://github.com/mrose17/speakeasy) node.js implementation of this standard._
 
 When the steward receives the _hello_ message, a simple result indicates that authentication is successful:
 
