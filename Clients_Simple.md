@@ -38,40 +38,37 @@ Building a simple client is easy.
 
 * Get the deviceID of the device you want. You can do an actor list to get everything, 
 
-      "/device/lighting/hue/led":
-        {"device/18":
-            {"name":"Home Office",
-             "status":"on",
-             "info":
-                {"color":
-                    {"model":"cie1931",
-                     "cie1931":
-                        {"x":0.3362,
-                         "y":0.3604}},
-                 "brightness":100},
-             "updated":null},
-         "device/19":
-            {"name":"Desk Lamp",
-             "status":"on",
-             "info":
-                {"color":
-                    {"model":"cie1931",
-                     "cie1931":
-                        {"x":0.3363,
-                         "y":0.3604}},
-                 "brightness":100},
-             "updated":null},
-         "device/20":
-            {"name":"Sitting Room",
-             "status":"on",
-             "info":
-                {"color":
-                    {"model":"cie1931",
-                     "cie1931":
-                        {"x":0.3362,
-                         "y":0.3604}},
-                 "brightness":100},
-             "updated":null}},
+    var util = require("util");
+    var WebSocket = require('ws');
+    
+    var ws = new WebSocket('wss://localhost:8888/manage');
+    console.log("Created websocket.");
+    
+    ws.onopen = function(event) {
+    	console.log("Opened websocket to steward.");
+    	var json = JSON.stringify({ path:'/api/v1/actor/list', 
+    		                        requestID :'1', 
+    		                        options   :{ depth: 'all'  }  });
+    	ws.send(json);
+    };
+    
+    ws.onmessage = function(event) {
+    	var str = JSON.stringify(JSON.parse(event.data), null, 2);
+    	console.log("Socket message: " + str);
+        ws.close();
+    };
+    
+    ws.onclose = function(event) {
+    	console.log("Socket closed: " + event.wasClean );
+    };
+    
+    ws.onerror = function(event) {
+    	console.log("Socket error: " + util.inspect(event, {depth: null}));
+        try { 
+    		ws.close (); 
+    		console.log("Closed websocket.");
+    	} catch (ex) {}
+    };
 
 if you wanted to manage the "Desk Lamp", the deviceID is '19'
 
