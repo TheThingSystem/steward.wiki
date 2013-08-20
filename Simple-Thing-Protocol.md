@@ -142,11 +142,9 @@ the _hello_ message is sent to the steward:
     , response          : 'XXXXXX'
     }
 
-where the 'thingID' suffix on the path was returned during pairing,
-and the 'params' parameter returned during pairing is used to generate the 'response' parameter.
+where the 'thingID' suffix on the path was returned during pairing, and the 'params' parameter returned during pairing is used to generate the 'response' parameter. The 'response' parameter is a Time-Based One-Time Password (TOTP) generated according to [RFC 6238](http://tools.ietf.org/html/rfc6238).
 
-When the steward receives the _hello_ message,
-a simple result indicates that authentication is successful:
+When the steward receives the _hello_ message, a simple result indicates that authentication is successful:
 
     { requestID         : '2'
     , result            :
@@ -154,8 +152,7 @@ a simple result indicates that authentication is successful:
       }
     }
 
-Otherwise,
-an error response is returned:
+Otherwise, an error response is returned:
 
     { requestID         : '2'
     , error             :
