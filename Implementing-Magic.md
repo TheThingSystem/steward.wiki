@@ -1,9 +1,8 @@
-
-If you've read our [philosophy](../../01_Philosophy.md) and [magic](../../02_Magic.md) documents 
+If you've read our [philosophy](../../01_Philosophy.md) and [magic](../../02_Magic.md) documents you'll know that the aim of the system is to reduce the friction between the user and their things. While [[simple clients|Clients_Simple]] usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't.
 
 ##The Magic Architecture
 
-separate stand alone tasks that talks to the steward at the API level, so uses the same APIs as everyone else. It monitors the steward, and presumably gets event alerts from the steward (we were planning on some sort of "registering for an event" thing, weren't we? If not, we probably should) and then acts on them. The beauty of this idea is that;
+Clients that perform "magic", at least from the user's perspective, are referred to as _apprentices_ are separate stand alone tasks that talks to the steward at the API level, so uses the same APIs as everyone else. It monitors the steward, and presumably gets event alerts from the steward (we were planning on some sort of "registering for an event" thing, weren't we? If not, we probably should) and then acts on them. The beauty of this idea is that;
 
 * If the internal rule engine gets locked up, it doesn't affect core functionality
 
