@@ -4,6 +4,8 @@ Building a simple client is easy.
 
 ## Monitoring the event stream
 
+
+
     var util = require("util");
     var WebSocket = require('ws');
     
@@ -34,9 +36,9 @@ Building a simple client is easy.
     	} catch (ex) {}
     };
 
-##Controlling a single device
+##Figuring out what devices are available. 
 
-* Get the deviceID of the device you want. You can do an actor list to get everything, 
+If you want to control a single device rather than a class of devices-like all the lightbulbs- then you'll need the _deviceID_ of the device you want. You can do an actor list call to the steward to figure out what devices are available.
 
     var util = require("util");
     var WebSocket = require('ws');
