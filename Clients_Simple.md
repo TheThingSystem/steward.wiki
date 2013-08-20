@@ -40,9 +40,48 @@ The node.js snippet below will grab each message as it passes and print it to th
     	} catch (ex) {}
     };
 
+###Controlling devices
+
+If you want to control a group of devices, for instance all the light bulbs, you can also do this via the _manage_ end pint
+
+    var util = require("util");
+    var WebSocket = require('ws');
+    
+    var ws = new WebSocket('wss://localhost:8888/manage');
+    console.log("Created websocket.");
+    
+    ws.onopen = function(event) {
+    	console.log("Opened websocket to steward.");
+    	var json = JSON.stringify({ path      :'/api/v1/actor/perform/device/lighting', 
+	                            requestID :'3', 
+	                            perform   : 'on',
+				    parameter : JSON.stringify({ 
+				                brightness: 100, 
+			                        color: { model: 'rgb', rgb: { r: 255, g: 255, b: 255 }}}) });
+    	ws.send(json);
+    };
+    
+    ws.onmessage = function(event) {
+    	var str = JSON.stringify(JSON.parse(event.data), null, 2);
+	console.log("Socket message: " + str);
+        ws.close();
+    };
+
+    ws.onclose = function(event) {
+	console.log("Socket closed: " + event.wasClean );
+    };
+
+    ws.onerror = function(event) {
+	console.log("Socket error: " + util.inspect(event, {depth: null}));
+        try { 
+    		ws.close (); 
+    		console.log("Closed websocket.");
+    	} catch (ex) {}
+    };
+
 ###Figuring out what devices are available. 
 
-If you want to control a single device rather than a class of devices-like all the lightbulbs- then you'll need the _deviceID_ of the device you want. You can do an actor list call to the steward to figure out what devices are available.
+If you want to control a single device rather than a class of devices-like all the lightbulbs- then you'll need the _deviceID_ of the device you want. You can do an actor list call to the steward to figure out what devices are available by connecting to the _manage_ endpoint.
 
     var util = require("util");
     var WebSocket = require('ws');
@@ -80,59 +119,8 @@ So if you wanted to manage the "Desk Lamp", the deviceID is '19' use
 
       /api/v1/device/foo/deviceID
 
-where _foo_ is 'list' or 'perform' or 'delete'
-
-###Controlling devices
-
-However if you want to control a device
-
-    var util = require("util");
-    var WebSocket = require('ws');
-    
-    var ws = new WebSocket('wss://localhost:8888/manage');
-    console.log("Created websocket.");
-    
-    ws.onopen = function(event) {
-    	console.log("Opened websocket to steward.");
-    	var json = JSON.stringify({ path      :'/api/v1/actor/perform/device/lighting', 
-	                            requestID :'3', 
-	                            perform   : 'on',
-				    parameter : JSON.stringify({ 
-				                brightness: 100, 
-			                        color: { model: 'rgb', rgb: { r: 255, g: 255, b: 255 }}}) });
-    	ws.send(json);
-    };
-    
-    ws.onmessage = function(event) {
-    	var str = JSON.stringify(JSON.parse(event.data), null, 2);
-	console.log("Socket message: " + str);
-        ws.close();
-    };
-
-    ws.onclose = function(event) {
-	console.log("Socket closed: " + event.wasClean );
-    };
-
-    ws.onerror = function(event) {
-	console.log("Socket error: " + util.inspect(event, {depth: null}));
-        try { 
-    		ws.close (); 
-    		console.log("Closed websocket.");
-    	} catch (ex) {}
-    };
-
-
+where _foo_ is 'list' or 'perform' or 'delete'. Beyond that control of a single device is similar to controlling multiple devices.
 
 ##Implementing Magic
 
-Magic clients applications are typically server side
-
-
-##node.js
-
-The steward itself is implemented in Javascript as a node.js application. If you intend your magic to 
-
-
-##Other
-
-So long as your language of choice
+While Magic clients applications are typically server side
