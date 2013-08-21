@@ -1,4 +1,3 @@
-#Setting Up the Rendezvous Server
 
 You do not need to have a domain name for your VPS;
 however, you must have a stable IP address (e.g., 'a.b.c.d').
