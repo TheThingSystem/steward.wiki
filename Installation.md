@@ -4,7 +4,7 @@ There are a number of different ways to install the _steward_ software. After in
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [[OS X|Bootstrapping-on-OSX]] on the Mac
+* [[OS X|Bootstrapping-on-OS-X]] on the Mac
 
 * Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
 
