@@ -2,7 +2,7 @@ If you've read our [[philosophy|Philosophy]] and [[magic|Magic]] documents you'l
 
 ##The Magic Architecture
 
-Clients that perform "magic", at least from the user's perspective, and are separate stand alone tasks that talks to the steward at the API level—referred to as _apprentices_. They have no special status with ethe [[steward|Steward]] and make use the same APIs as all [[other clients|Clients]]. However apprentices monitor the steward and then act on event notifications from the devices associated with the steward. 
+Clients that perform "magic", at least from the user's perspective, and are separate stand alone tasks that talks to the steward at the API level—referred to as _apprentices_. They have no special status with the [[steward|Steward]] and make use the same APIs as all [[other clients|Clients]]. However apprentices monitor the steward and then act on event notifications from the devices associated with the steward. 
 
 The beauty of this idea is that;
 
