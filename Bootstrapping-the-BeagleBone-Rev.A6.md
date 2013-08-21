@@ -1,4 +1,4 @@
-_NOTE: These instructions refer to the BeagleBone Rev.A6 (white) rather than the newer [[BeagleBone Black|Bootstrapping-the-BeagleBoneBlack]]. Please see the seperate instructions for bootstrapping the newer board._
+_NOTE: These instructions refer to the BeagleBone Rev.A6 (white) rather than the newer [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]. Please see the seperate instructions for bootstrapping the newer board._
 
 Starting with a new board the first step is to plug the board into your laptop using the mini-USB cable provided. The BeagleBone has two USB ports, a full sized USB-A port, and a mini-USB port. The mini port is located on the reverse side of the board near the Ethernet jack.
 
@@ -88,7 +88,7 @@ which indicates that the driver has loaded correctly.
 
 ## Installing the Operating System
 
-The main difference from the [Raspberry Pi](RaspberryPi.md) for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
+The main difference from the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
 
 ###Downloading the Operating System
 
