@@ -92,4 +92,10 @@ The main difference from the [Raspberry Pi](RaspberryPi.md) for setup is that th
 
 ###Downloading the Operating System
 
-Download the [latest image](http://beagleboard.org/latest-images) of the Angstrom Distribution. You want the latest image for the
+Download the [latest image](http://beagleboard.org/latest-images) of the Angstrom Distribution.
+
+--------- GOT HERE ----------
+
+From here you should probably go ahead and follow the [[instructions for the Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] bearing in mind that the BeagleBone uses _opkg_ rather than _apt-get_.
+
+ --------- GOT HERE ----------
