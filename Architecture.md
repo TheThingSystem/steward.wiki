@@ -33,6 +33,6 @@ A prefab is an internal structure used by the apprentice in order to guide futur
 
 ## Communicating with the Cloud
 
-The steward implements the _hidden server_ side of a [[rendezvous protocol|Rendezvous]]. What that means is that you can have the steward listen for traffic on the Internet while sitting behind your home firewall.
+The steward implements the _hidden server_ side of a [[rendezvous protocol|Node-Rendezvous]]. What that means is that you can have the steward listen for traffic on the Internet while sitting behind your home firewall.
 
 The steward implements a robust [[security model|The-Security-Model]], so clients are required to use either _https_ or _wss_ (secure web sockets) to connect to the steward, and then authenticate themselves using a time-based OTP system. Future implementations of the steward are planned to support _ssh_ in addition to _https_ and _wss_.

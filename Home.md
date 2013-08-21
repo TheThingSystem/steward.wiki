@@ -30,7 +30,7 @@ The first thing you'll need to do, whether you're a user or a developer is [[ins
 
 ##Remote Access
 
-The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipedia.org/wiki/Multicast_DNS) (aka [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)) over the local network. However you can access your steward [[remotely|Rendezvous.md]] using our [[rendezvous|Rendezvous]] cloud service.
+The [[steward|Steward]] software advertises itself using [mDNS](http://en.wikipedia.org/wiki/Multicast_DNS) (aka [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)) over the local network. However you can access your steward [[remotely|Node-Rendezvous.md]] using our [[rendezvous|Node-Rendezvous]] cloud service.
 
 ##For Developers
 
