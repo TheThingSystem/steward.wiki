@@ -72,7 +72,7 @@ _before proceeding as normal._
 
 ### If you have problems building the steward
 
-_If you have problems at the npm install stage when building the steward, you should clean up your environment and try again,_
+If you have problems at the npm install stage when building the steward, you should clean up your environment and try again,
 
     rm -rf node_modules
     npm cache clean
