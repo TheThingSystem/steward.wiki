@@ -1,4 +1,3 @@
-
 Here's how to get the steward running on Mac OS X 10.8 (Mountain Lion).
 
 First, make sure that _/usr/local/bin_ is before _/usr/bin_ in your $PATH.
@@ -90,26 +89,6 @@ And if that fails, also try:
 and then go back to the
 
     npm install -l
-
-## Instructions for starting the steward
-
-The _run.sh_ script does three things:
-
-* The script changes the group/permissions for _/dev/bpf*_ and flushes the arp caches.
-The steward runs libpcap in order to examine arp traffic.
-On most systems, the Berkeley Packet Filter (bpf) is used by [libpcap](http://www.tcpdump.org)
-in order to capture network traffic.
-In turn, _libpcap_ reads from devices named _/dev/bpf*_ - so these files need to be readable by the steward.
-The _run.sh_ script assumes that the steward is running under group _admin_, so that's what it changes the group to.
-
-* The script reads the _nvm_ initialization script in order to set the environment for _node.js_.
-
-* The script runs the _node_ program on the _index.js_ file and the steward begins.
-
-You will probably want to customize this script for yourself.
-
-When the script starts, it will bring a lot of stuff on the console.
-Over time, the verbosity will decrease, but for now, it should give comfort...
 
 ## If you have build failures
 You may want to do a "hard reset" on your _node.js_ installation:
