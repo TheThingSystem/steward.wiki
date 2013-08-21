@@ -43,7 +43,7 @@ The _steward_ should automatically start at boot time.
 
 The _steward_ is currently being tested on the other platforms, including the [[BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
 
-* [[BeagleBone Black|Black]]
+* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black.md]]
 
 * [[BeagleBone|White]] Rev.A6 (white)
 
