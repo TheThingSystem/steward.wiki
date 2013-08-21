@@ -6,7 +6,7 @@ You don't want to have to think about that, you want it all to work like magic. 
 
 ##How to think about magic
 
-The difference between magic, and simple clients is that in general magic doesn't have a user facing interface. Magic is essentially a (number of) expert systems which have solutions to problems, e.g. the CO2 measureed by the netatmo is too high in this room, ask the Nest thermostat to turn on the fan.
+The difference between magic, and [[simple clients|Building-Simple-Clients]] is that in general magic doesn't have a user facing interface. Magic is essentially a (number of) expert systems which have solutions to problems, e.g. the CO2 measureed by the netatmo is too high in this room, ask the Nest thermostat to turn on the fan.
 
 The magic monitors the steward and the user looking for patterns
 
@@ -19,5 +19,9 @@ The steward is being pro-actively doing things for the user that they’d otherw
 Another example would be that a magic client could be built to learn the pattern of lights going on and off in the house. If the user is “away from home” and the Sun sets then the agent would instruct the steward on how to automatically replicate the user’s normal pattern of behavior to deter burglars.
 
 ##Developing magic
+
+Magic is typically implemented server side, and clients that do magic—referred to as "apprentices"—may run on the same server running the [[steward|Steward]] although they might also make use of a [[Node Rendezvous]] service to run on a remote server.
+
+Technically speaking these apprentices are [intelligent agents](http://en.wikipedia.org/wiki/Intelligent_agent) working in a [multi-agent system](http://en.wikipedia.org/wiki/Multi-agent_system) with shared goals of making life more convenient for the user.
 
 [[developing magic|Implementing-Magic]]
