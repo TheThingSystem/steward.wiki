@@ -121,4 +121,4 @@ where _foo_ is 'list' or 'perform' or 'delete'. Beyond that control of a single 
 
 ##Implementing Magic
 
-While Magic clients applications are typically server side
+While simple clients usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't. They should effectively [[work like magic|Magic]].
