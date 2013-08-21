@@ -1,4 +1,4 @@
-Here is the current implementation status.
+Here is the current implementation status of various third-party consumer devices:
 
 ## /device/climate
 
