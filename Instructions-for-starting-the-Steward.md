@@ -1,4 +1,3 @@
-
 In the _steward_ directory type
 
     sudo ./run.sh
@@ -61,3 +60,15 @@ to be clear the d3 client only exposes a small subset of the [[steward|Steward]]
 where a full list of the available things and reports from them can be found.
 
 For now at least if you want to control your things, you'll have to write your own [[clients|Clients]] or use the example clients provided.
+
+## What does the run.sh do?
+
+The _run.sh_ script does three things:
+
+* The script changes the group/permissions for _/dev/bpf*_ and flushes the arp caches. The steward runs libpcap in order to examine arp traffic. On most systems, the Berkeley Packet Filter (bpf) is used by [libpcap](http://www.tcpdump.org) in order to capture network traffic. In turn, _libpcap_ reads from devices named _/dev/bpf*_ - so these files need to be readable by the steward. The _run.sh_ script assumes that the steward is running under group _admin_, so that's what it changes the group to.
+
+* The script reads the _nvm_ initialization script in order to set the environment for _node.js_.
+
+* The script runs the _node_ program on the _index.js_ file and the steward begins.
+
+You will probably want to customize this script for yourself. When the script starts, it will bring a lot of stuff on the console. Over time, the verbosity will decrease, but for now, it should give comfort...
