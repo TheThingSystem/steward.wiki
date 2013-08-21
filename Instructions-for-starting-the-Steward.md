@@ -1,4 +1,3 @@
-## Instructions for starting the Steward
 
 In the _steward_ directory type
 
