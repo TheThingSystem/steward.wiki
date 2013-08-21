@@ -1,4 +1,3 @@
-
 The [_node-rendezvous_](https://github.com/mrose17/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/mrose17/node-rendezvous)
 
 It is used by the _steward_ software for this purpose, however it is not tied to the _steward_ code base. The package implements an HTTP-specific protocol that will allow an HTTP connection from the mobile client to the hidden server.
@@ -17,7 +16,7 @@ A [[detail description of the Rendezvous protocol|Rendezvous-Protocol]] is avail
 The protocol may be provisioned using a [PAAS](http://en.wikipedia.org/wiki/Platform_as_a_service) provider,
 _if_ that service transparently supports the HTTP *CONNECT* method. Otherwise, deployment must be provisioned using a [VPS](http://en.wikipedia.org/wiki/Virtual_private_server).
 
-Please follow the [[setup instructions for VPS provisioning|Rendezvous_Setup]] to deploy the service.
+Please follow the [[setup instructions for VPS provisioning|Setting-Up-the-Rendezvous-Server]] to deploy the service.
 
 ##The Security Model
 
