@@ -18,6 +18,8 @@ More complicated clients, one which monitor updates from the steward looking for
 
 There are a number of [example clients](https://github.com/TheThingSystem/steward/tree/master/clients/examples) available which illustrate how to use these two end points. However lets look at one type of interaction specifically, let's say _"Hello Lightbulbs."_
 
+More examples can be [[found elsewhere in the documentation|Building-Simple-Clients]].
+
 ###Example using node.js
 
 A simple client to control all the lights in your house can be constructed fairly easily. Using node.js the following example will bring up a webserver on port 9999 which has two end points _/on_ and _/off_ which will turn all lighting devices associated with the steward on or off respectively.
