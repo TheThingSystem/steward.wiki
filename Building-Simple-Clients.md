@@ -1,6 +1,6 @@
 There is example code for the [node.js, Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples) platforms in our Git repository. Building simple clients is just that, simple.
 
-_NB: Some of the example from the repository are [[discussed elsewhere in the documentation|Clients]] where we say "Hello Lightbulb"._
+_NB: Some of the example from the repository are [[discussed elsewhere in the documentation|Clients]] where we say "Hello Lightbulbs"._
 
 ### Monitoring the event stream
 
