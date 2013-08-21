@@ -62,8 +62,8 @@ _A: It's whatever makes sense for you._
 
 The steward is a software system implemented in [node.js](http://en.wikipedia.org/wiki/Node.js),
 which is server-side JavaScript that runs on just about everything,
-including things like the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] (RPi)
-and the [[Beagle Bone|BeagleBone]] (BBB).
+including things like the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
+and the [[Beagle Bone|Bootstrapping-the-BeagleBone]].
 
 The steward requires an "always on" computer.
 If you have one already,
