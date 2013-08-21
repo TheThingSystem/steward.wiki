@@ -1,8 +1,4 @@
-There is example code for the [node.js, Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples) platforms in our Git repository.
-
-##Client Applications
-
-Building simple clients is just that, simple.
+There is example code for the [node.js, Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples) platforms in our Git repository. Building simple clients is just that, simple.
 
 ### Monitoring the event stream
 
