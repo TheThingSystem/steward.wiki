@@ -1,7 +1,7 @@
 ![Architecture Diagram](images/steward.outline.png)
 
 ## Startup
-When _index.js_ runs, it starts three modules: _utility_, _database_, and _steward_.
+When the main _index.js_ runs [[on startup|Instructions-for-starting-the-Steward]], it starts three modules: _utility_, _database_, and _steward_.
 
 ## Utility module
 On startup,
