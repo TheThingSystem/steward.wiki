@@ -16,9 +16,9 @@ More complicated clients, one which monitor updates from the steward looking for
 
 ##Example clients
 
-There are a number of [example clients](https://github.com/TheThingSystem/steward/tree/master/clients/examples) available which illustrate how to use these two end points.
+There are a number of [example clients](https://github.com/TheThingSystem/steward/tree/master/clients/examples) available which illustrate how to use these two end points. However lets look at one type of interaction specifically, let's say _"Hello Lightbulbs."_
 
-###"Hello Lightbulb"
+###Example using node.js
 
 A simple client to control all the lights in your house can be constructed fairly easily. Using node.js the following example will bring up a webserver on port 9999 which has two end points _/on_ and _/off_ which will turn all lighting devices associated with the steward on or off respectively.
 
@@ -87,3 +87,138 @@ A simple client to control all the lights in your house can be constructed fairl
     
     var server = http.createServer(onRequest).listen(9999);
     console.log("Server started on port 9999.");
+
+#Example using Arduino
+
+Similarly it's easy to build a physical remote control for your lights. Let's take a simple example of a button connected to an [Arduino Ethernet](http://arduino.cc/en/Main/ArduinoBoardEthernet) board.
+
+![Wiring Diagram](images/arduino.lightbulbs.png)
+
+Wiring up the button as shown in the above diagram, the following code will let you turn your house lights on and off directly from your Arduino.
+
+    #include <Dhcp.h>
+    #include <Dns.h>
+    #include <Ethernet.h>
+    #include <EthernetClient.h>
+    #include <util.h>
+    #include <SPI.h>
+    
+    #include <Base64.h>
+    #include <global.h>
+    #include <MD5.h>
+    #include <sha1.h>
+    #include <WebSocketClient.h>
+    
+    const char *server = "192.168.1.91";
+    
+    const int buttonPin = 7;
+    const int ledPin = 6;
+    
+    int ledState = LOW;         
+    int buttonState;             
+    int lastButtonState = LOW;
+    int sentPacket = 0;
+    
+    long lastDebounceTime = 0;  
+    long debounceDelay = 50; 
+    
+    char *jsonOff = "{\"path\":\"/api/v1/actor/perform/device/lighting\",\"requestID\":\"2\",\"perform\":\"off\",\"parameter\":\"\"}";
+    char *jsonOn = "{\"path\":\"/api/v1/actor/perform/device/lighting\",\"requestID\":\"1\",\"perform\":\"on\",\"parameter\":\"{\\\"brightness\\\":100}\"}";
+    byte mac[] = { 0x0, 0xA2, 0xDA, 0x0D, 0x90, 0xE2 };  
+
+    EthernetClient client;
+    WebSocketClient webSocketClient;
+    
+    void setup() {
+      pinMode(buttonPin, INPUT);
+      pinMode(ledPin, OUTPUT);  
+      
+      Serial.begin(9600);
+      while(!Serial) {  }
+    
+      if (Ethernet.begin(mac) == 0) {
+        Serial.println("Error: Failed to configure Ethernet using DHCP");
+        while(1) {  }
+      } 
+    }
+
+    void loop() {
+      String data;
+      int reading = digitalRead(buttonPin);
+      
+      if (reading != lastButtonState) {
+        lastDebounceTime = millis();
+      } 
+      if ((millis() - lastDebounceTime) > debounceDelay) {
+        buttonState = reading;
+        if ( buttonState && !sentPacket ) {
+           if ( ledState ) {
+              Serial.println( "Turning lights off.");
+              Serial.println("Connecting to steward...");
+              if( client.connect(server,8887) ) {
+                Serial.println("Connected");
+                webSocketClient.path = "/manage";
+                webSocketClient.host = "dastardly.local";
+                if (webSocketClient.handshake(client)) {
+                    Serial.println("Handshake successful");
+                } else {
+                    Serial.println("Handshake failed.");
+                    while(1) {
+                      // Hang on failure
+                    }  
+                }
+                webSocketClient.sendData(jsonOff);
+              }          
+    
+           } else {       
+              Serial.println( "Turning lights on.");
+              Serial.println("Connecting to steward...");
+              if( client.connect(server,8887) ) {
+                Serial.println("Connected");
+                webSocketClient.path = "/manage";
+                webSocketClient.host = "dastardly.local";
+                if (webSocketClient.handshake(client)) {
+                    Serial.println("Handshake successful");
+                } else {
+                    Serial.println("Handshake failed.");
+                    while(1) {
+                    // Hang on failure
+                    }  
+                }
+                webSocketClient.sendData(jsonOn);
+              }                    
+           }
+           sentPacket = 1;
+        }
+      }
+      
+      if (client.connected()) {
+        data = webSocketClient.getData();
+        if (data.length() > 0) {
+          Serial.print("Received data: ");
+          Serial.println(data);
+          client.stop();
+          if ( ledState ) {
+              digitalWrite(ledPin, LOW);
+              ledState = LOW;       
+          } else {
+              digitalWrite(ledPin, HIGH);
+              ledState = HIGH;       
+          }
+        }
+      }
+      
+      if ( lastButtonState != reading ) {
+         sentPacket = 0; 
+      }  
+      lastButtonState = reading;
+    }
+
+This example makes use of the [Arduino WebSocket library](https://github.com/TheThingSystem/Arduino-Websocket) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open. As before, we make use of multicast UDP. If you haven't already patched your Ethernet library, you should do so now (see above for more details).
+
+
+#Example using iOS
+
+Since the 
+
+![Screen shot](images/ios.lightbulbs.png)
