@@ -304,4 +304,4 @@ Authorized clients connect to the
 
     /manage
 
-resource in order to manage [[devices|Devices] or [[activities, events, tasks, and groups|Activities]].
+resource in order to manage [[devices|Devices]] or [[activities, events, tasks, and groups|Activities]].
