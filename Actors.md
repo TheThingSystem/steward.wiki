@@ -4,22 +4,18 @@ An *actor* refers to a prototype of a entity that participates in an activity.
 
 * *Group actors* - A group is a collection (possibly hierarchical) of physical objects. Information about groups can be found in the [[documentation on activities|Activities]].
 
-* *Pseudo actors* - Pseudo actors are software-only constructs. At present, there are two types of pseudo-actors: the clipboard and the place.
+* *Pseudo actors* - Pseudo actors are software-only constructs. At present, there are two types of pseudo-actors: the clipboard and the place. The clipboard actor is experimental (it may be a solution in search of a problem).At present, there is one place actor, 'place/1', which refers to the steward's physical location:
 
-The clipboard actor is experimental (it may be a solution in search of a problem).
+    * _name_ - a user-friendly name
 
-At present, there is one place actor, 'place/1', which refers to the steward's physical location:
+    * _status_ - _green_, _blue_, _indigo_, or _red_ - for reporting steward health
 
-* _name_ - a user-friendly name
-
-* _status_ - _green_, _blue_, _indigo_, or _red_ - for reporting steward health
-
-* _solar_ - _dawn_, _morning-twilight_, _sunrise_, _morning_, _daylight_, _evening_, _sunset_, _evening-twilight_,
+    * _solar_ - _dawn_, _morning-twilight_, _sunrise_, _morning_, _daylight_, _evening_, _sunset_, _evening-twilight_,
 _dusk_, _night_, _noon_, and _nadir_
 
-* _physical_ - a string
+    * _physical_ - a string
 
-* _coordinates_ - [latitude, longitude] -or- [latitude, longitude, elevation]
+    * _coordinates_ - [latitude, longitude] -or- [latitude, longitude, elevation]
 
 ### Events
 There are two events that may be monitored:
