@@ -1,5 +1,4 @@
-For those things that are essentially "sensors with shields",
-the _Thing Sensor Report_ protocol provides a mechanism for adding steward monitoring.
+If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the _Thing Sensor Reporting Protocol (TSRP)_. This is a simple multicast UDP based protocol.
 
 ## Operations
 
