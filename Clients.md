@@ -35,9 +35,9 @@ A simple client to control all the lights in your house can be constructed fairl
         response.writeHead(200, {"Content-Type":"text/html"});
 
         new WebSocket('wss://localhost:8888/manage');
-        console.log("Created websocket.");	
-	
-	ws.onopen = function(event) {
+        console.log("Created websocket.");
+
+        ws.onopen = function(event) {
 		console.log("Opened websocket to steward.");
 		if ( pathname == "/on") {
 			var json = JSON.stringify({ path      :'/api/v1/actor/perform/device/lighting', 
