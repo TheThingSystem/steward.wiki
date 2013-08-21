@@ -219,6 +219,7 @@ This example makes use of the [Arduino WebSocket library](https://github.com/The
 
 #Example using iOS
 
-Since the 
-
 ![Screen shot](images/ios.lightbulbs.png)
+
+We can also build the exact same example [for iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples/ios/lightbulb/HelloLightbulb) making use of Square's [SocketRocket](https://github.com/square/SocketRocket) library.
+
