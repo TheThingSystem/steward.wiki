@@ -88,7 +88,7 @@ A simple client to control all the lights in your house can be constructed fairl
     var server = http.createServer(onRequest).listen(9999);
     console.log("Server started on port 9999.");
 
-#Example using Arduino
+###Example using Arduino
 
 Similarly it's easy to build a physical remote control for your lights. Let's take a simple example of a button connected to an [Arduino Ethernet](http://arduino.cc/en/Main/ArduinoBoardEthernet) board.
 
@@ -217,9 +217,8 @@ Wiring up the button as shown in the above diagram, the following code will let 
 This example makes use of the [Arduino WebSocket library](https://github.com/TheThingSystem/Arduino-Websocket) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open. As before, we make use of multicast UDP. If you haven't already patched your Ethernet library, you should do so now (see above for more details).
 
 
-#Example using iOS
+###Example using iOS
 
 ![Screen shot](images/ios.lightbulbs.png)
 
 We can also build the exact same example [for iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples/ios/lightbulb/HelloLightbulb) making use of Square's [SocketRocket](https://github.com/square/SocketRocket) library.
-
