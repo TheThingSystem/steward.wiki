@@ -10,9 +10,7 @@ The basics:
 
 * All messages are in JSON.
 
-* All messages have a _requestID_ parameter, which is a non-empty string.
-For design cleanliness,
-each _requestID_ value should be distinct from the previous one.
+* All messages have a _requestID_ parameter, which is a non-empty string. For design cleanliness, each _requestID_ value should be distinct from the previous one.
 
 * All messages have a _path_ parameter, which is always '/api/v1/thing/reporting'.
 
@@ -59,38 +57,22 @@ Here is an example:
       }
     }
 
-In most cases,
-there will be a single prototype/instance defined.
-However,
-for those cases where a device is acting as a concentrator for multiple things,
-they may be grouped according to make/model (the prototype) and then the values may be sent as an array (the instances).
-As a practical matter,
-a single message should be no greater than 1472 octets in length.
+In most cases, there will be a single prototype/instance defined. However, for those cases where a device is acting as a concentrator for multiple things, they may be grouped according to make/model (the prototype) and then the values may be sent as an array (the instances). As a practical matter, a single message should be no greater than 1472 octets in length.
 
-Finally, note that there are no security 'enhancements' for this protocol.
-If you can do 'real' security with the thing in question,
-then you ought to be doing 'real' security using the [Simple Thing Protocol](01_ThingProtocol.md) instead of using the Reporting
-protocol.
-
+Finally, note that there are no security 'enhancements' for this protocol. If you can do 'real' security with the thing in question, then you ought to be doing 'real' security using the [[Simple Thing Protocol]] instead of using the Reporting protocol.
 
 ***
-** Please Read This Carefully!**
 
-Observant readers will note that the message format above is a _mashup_ of the _prototype_, _register_, and _update_ messages
-from the Simple Thing Protocol.
+**Please Read This Carefully!**
 
-Accordingly before deciding how to construct a reporting message,
-you __MUST__ read the section on _Taxonomy_ in [Devices](../01_Devices.md).
-Please pay particular attention to the section on _Measurement Properties_.
+Observant readers will note that the message format above is a _mashup_ of the _prototype_, _register_, and _update_ messages from the [[Simple Thing Protocol]].
 
-It is also worthwhile to restate a caution from the documentation on the Simple Thing Protocol:
-__It is imperative that the choice of the _udn_ parameter be both globally-unique and specific to the thing being registered.
-For example,
-if the thing is a CO sensor with an [Arduino shield](http://en.wikipedia.org/wiki/Arduino#Shields),
-the _udn_ parameter must uniquely identify the CO sensor,
-regardless of whatever shield is providing the network connectivity.__
-(Think of the _udn_ parameter as the serial number of the sensor, and not the MAC or IP address of the shield:
-the IP or MAC address of a thing may change, but its serial number never will.)
+Accordingly before deciding how to construct a reporting message, you __MUST__ read the section on _Taxonomy_ of [[Devices]]. Please pay particular attention to the section on _Measurement Properties_.
+
+It is also worthwhile to restate a caution from the documentation on the [[Simple Thing Protocol]]:
+__It is imperative that the choice of the _udn_ parameter be both globally-unique and specific to the thing being registered. For example, if the thing is a CO sensor with an [Arduino shield](http://en.wikipedia.org/wiki/Arduino#Shields), the _udn_ parameter must uniquely identify the CO sensor, regardless of whatever shield is providing the network connectivity.__
+
+Think of the _udn_ parameter as the serial number of the sensor, and not the MAC or IP address of the shield: the IP or MAC address of a thing may change, but its serial number never will.
 
 ***
 
@@ -397,6 +379,4 @@ The Wicked Device Sensor Shield was designed for an [Uno](http://arduino.cc/en/M
     
     }
 
-This example makes use of the Wicked Devices' [EggBus library](https://github.com/jmsaavedra/Air-Quality-Egg/tree/master/libraries/EggBus) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open.
-
-As before, we make use of multicast UDP. If you haven't already patched your Ethernet library, you should do so now (see above for more details).
+This example makes use of the Wicked Devices' [EggBus library](https://github.com/jmsaavedra/Air-Quality-Egg/tree/master/libraries/EggBus) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open. As before, we make use of multicast UDP. If you haven't already patched your Ethernet library, you should do so now (see above for more details).
