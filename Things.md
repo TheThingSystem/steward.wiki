@@ -10,6 +10,9 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
 
 ![Wiring Diagram](images/pressure.mat.png)
 
+Wiring up the mat as shown in the above diagram the following code will send a multicast TSRP packet when the mat changes state, i.e. when weight is put on the mat (state changes to "on") or when weight is removed (state changes to "off). A heartbeat packet will also be sent every 60 seconds to let the steward know that the device is still alive and connected to the network.
+
+_NB: Without this heartbeat packet the steward will mark this device as "absent"._
 
     #include <Dhcp.h>
     #include <Dns.h>
@@ -20,12 +23,14 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
     #include <util.h>
     
     #include <SPI.h>
-
+    
+    void send_packet( char * state );
+    void callback( );
+    
     int requestID = 1;
-    unsigned long lastCallbackTime = 0;// the last time the data was written
-
-    // The MAC address of your Ethernet board (or Ethernet Shield) is located on the back of the curcuit board.
-    byte mac[] = { 0x0, 0xA2, 0xDA, 0x0D, 0x90, 0xE2 };  // Arduino Ethernet
+    unsigned long lastCallbackTime = 0; // the last time the data was written
+    
+    byte mac[] = { 0x0, 0xA2, 0xDA, 0x0D, 0x90, 0xE2 };  
     
     char packetBuffer[512];
     
@@ -35,7 +40,7 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
     PROGMEM prog_char *loopPacket4 = "-mat\"},\"info\":{\"contact\":\"";
     PROGMEM prog_char *loopPacket5 = "\"},\"uptime\":";
     PROGMEM prog_char *loopPacket6 = "}]}}}";
-    
+
     // All TSRP transmissions are via UDP to port 22601 on multicast address '224.192.32.19'.
     EthernetUDP udp;
     IPAddress ip(224,192,32,19);
@@ -63,8 +68,9 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
       } 
      
       udp.beginMulti(ip,port);
+    
     }
-
+    
     void loop() {
       int reading = digitalRead(buttonPin);
       
@@ -74,72 +80,22 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
       if ((millis() - lastDebounceTime) > debounceDelay) {
         buttonState = reading;
         if ( buttonState && !sentPacket ) {
-           Serial.println("Sending contact = on");               
+           Serial.println("Sending contact = on");  
+           send_packet( "on" );       
            sentPacket = 1;
-           
-           char buffer[12];
-           strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
-           strcat(packetBuffer, itoa( requestID, buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
-           strcat(packetBuffer, "on");
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
-           strcat(packetBuffer, itoa( millis(), buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
-    
-           Serial.println(packetBuffer); 
-           udp.beginPacket(udp.remoteIP(), udp.remotePort());
-           udp.write(packetBuffer);
-           udp.endPacket();       
-           requestID = requestID + 1;
           
         } else if ( !buttonState && !sentPacket ) {
-           Serial.println("Sending contact = off");               
-           sentPacket = 1;     
-     
-           char buffer[12];
-           strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
-           strcat(packetBuffer, itoa( requestID, buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
-           strcat(packetBuffer, "off");
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
-           strcat(packetBuffer, itoa( millis(), buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
-    
-           Serial.println(packetBuffer); 
-           udp.beginPacket(udp.remoteIP(), udp.remotePort());
-           udp.write(packetBuffer);
-           udp.endPacket();      
-           requestID = requestID + 1;
-           
-       }
-        
+           Serial.println("Sending contact = off"); 
+           send_packet( "off" );       
+           sentPacket = 1;    
+        }
       }
       
       if ( lastButtonState != reading ) {
          sentPacket = 0; 
       }  
       lastButtonState = reading;
-  
+      
       if ((millis() - lastCallbackTime) > 60000) {
           callback();
           lastCallbackTime = millis();
@@ -148,66 +104,42 @@ Building things using the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Pro
     }
     
     void callback() {
-      
-          if ( buttonState ) {
-           Serial.println("Sending heartbeat (on)");               
+        if ( buttonState ) {
+           Serial.println("Sending heartbeat (on)");    
+           send_packet( "on" );       
            sentPacket = 1;
-       
-           char buffer[12];
-           strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
-           strcat(packetBuffer, itoa( requestID, buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
-           strcat(packetBuffer, "on");
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
-           strcat(packetBuffer, itoa( millis(), buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
-    
-           Serial.println(packetBuffer); 
-           udp.beginPacket(udp.remoteIP(), udp.remotePort());
-           udp.write(packetBuffer);
-           udp.endPacket();       
-           requestID = requestID + 1;
-          
         } else {
            Serial.println("Sending heartbeat (off)");               
+           send_packet( "off" );       
            sentPacket = 1;     
-     
-           char buffer[12];
-           strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
-           strcat(packetBuffer, itoa( requestID, buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
-           for (byte thisByte = 0; thisByte < 6; thisByte++) {
-             sprintf(buffer, "%x", mac[thisByte] );
-             strcat(packetBuffer, buffer); 
-           }   
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
-           strcat(packetBuffer, "off");
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
-           strcat(packetBuffer, itoa( millis(), buffer, 10) );
-           strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
-    
-           Serial.println(packetBuffer); 
-           udp.beginPacket(udp.remoteIP(), udp.remotePort());
-           udp.write(packetBuffer);
-           udp.endPacket();      
-           requestID = requestID + 1;
-               
        }
     }
   
-  
+    void send_packet( char * state ) {
+      
+       char buffer[12];
+       strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
+       strcat(packetBuffer, itoa( requestID, buffer, 10) );
+       strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
+       for (byte thisByte = 0; thisByte < 6; thisByte++) {
+         sprintf(buffer, "%x", mac[thisByte] );
+         strcat(packetBuffer, buffer); 
+       }   
+       strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
+       for (byte thisByte = 0; thisByte < 6; thisByte++) {
+         sprintf(buffer, "%x", mac[thisByte] );
+         strcat(packetBuffer, buffer); 
+       }   
+       strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
+       strcat(packetBuffer, state);
+       strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
+       strcat(packetBuffer, itoa( millis()/1000, buffer, 10) );
+       strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
+    
+       Serial.println(packetBuffer); 
+       udp.beginPacket(udp.remoteIP(), udp.remotePort());
+       udp.write(packetBuffer);
+       udp.endPacket();       
+       requestID = requestID + 1;
+           
+    }
