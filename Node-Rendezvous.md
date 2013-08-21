@@ -1,4 +1,3 @@
-#Node Rendezvous
 
 The [_node-rendezvous_](https://github.com/mrose17/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/mrose17/node-rendezvous)
 
