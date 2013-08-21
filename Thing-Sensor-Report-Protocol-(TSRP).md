@@ -72,7 +72,9 @@ If you can do 'real' security with the thing in question,
 then you ought to be doing 'real' security using the [Simple Thing Protocol](01_ThingProtocol.md) instead of using the Reporting
 protocol.
 
-## Please Read This Carefully!
+
+***
+** Please Read This Carefully!**
 
 Observant readers will note that the message format above is a _mashup_ of the _prototype_, _register_, and _update_ messages
 from the Simple Thing Protocol.
@@ -90,13 +92,19 @@ regardless of whatever shield is providing the network connectivity.__
 (Think of the _udn_ parameter as the serial number of the sensor, and not the MAC or IP address of the shield:
 the IP or MAC address of a thing may change, but its serial number never will.)
 
-##An example of a simple TSRP thing
+***
+
+##Example Arduino Things
+
+While there is more [example code in the repository](https://github.com/TheThingSystem/steward/tree/master/things/examples), including an [iOS example](https://github.com/TheThingSystem/steward/tree/master/things/examples/ios/TSRP), here are a couple of simple examples to show you how to use TSRP on the Arduino.
+
+### Weather Station
 
 The following example thing is a simple weather station making use of a [DHT-22](http://www.adafruit.com/products/385) temperature and humidity sensor connected to an [Arduino Mega](http://arduino.cc/en/Main/arduinoBoardMega) with an [Arduino Ethernet Shield](http://arduino.cc/en/Main/ArduinoEthernetShield).
 
 ![Wiring Diagram](images/dht-22.png)
 
-Wiring up the mat as shown in the above diagram the following code will send a multicast TSRP packet every 2 seconds with the current temperature and humidity readings.
+Wiring up the DHT-22 as shown in the above diagram the following code will send a multicast TSRP packet every 2 seconds with the current temperature and humidity readings.
 
     #include <Dhcp.h>
     #include <Dns.h>
@@ -243,3 +251,152 @@ then add the following code to the end of *EthernetUdp.cpp*,
     }
 
 you shouldn't need to restart the Arduino IDE, the changes will be included next time you compile a sketch.
+
+###The EggShield
+
+The following example thing is a simple weather station making use of a Wicked Devices' [Egg Shield](http://aqe.wickeddevice.com/?page_id=12) connected to an [Arduino Mega](http://arduino.cc/en/Main/arduinoBoardMega) with an [Arduino Ethernet Shield](http://arduino.cc/en/Main/ArduinoEthernetShield).
+
+![Wiring Diagram](images/egg.shield.jpg)
+
+The Wicked Device Sensor Shield was designed for an [Uno](http://arduino.cc/en/Main/arduinoBoardUno)-compatible board and the NO<SUB>2</SUB> and CO sensors onboard use an 12C interface. These are on pins A3 (SDA) and A4 (SCL) on an Uno. However because of the high overhead needed for the network stack we need to use a Mega where these pins are located elsewhere. We therefore need to jumper the pins from A3 and A4 to the SDA and SCL pins on the [Mega](http://arduino.cc/en/Main/arduinoBoardMega) located on the other side of the board.
+
+    #include <Wire.h>
+    
+    #include <Dhcp.h>
+    #include <Dns.h>
+    #include <Ethernet.h>
+    #include <EthernetClient.h>
+    #include <EthernetServer.h>
+    #include <EthernetUdp.h>
+    #include <util.h>
+    
+    #include <SPI.h>
+    
+    #include <DHT.h>
+    #include <EggBus.h>
+    
+    #define DHTPIN A3 //analog pin 3
+    #define DHTTYPE DHT22  
+    DHT dht(DHTPIN, DHTTYPE);
+    EggBus eggBus;
+    
+    int requestID = 1;
+
+    byte mac[] = { 0x90, 0xA2, 0xDA, 0x00, 0x17, 0x2D };  
+
+    char packetBuffer[768];
+
+    PROGMEM prog_char *loopPacket1 = "{\"path\":\"/api/v1/thing/reporting\",\"requestID\":\"";
+    PROGMEM prog_char *loopPacket2 = "\",\"things\":{\"/device/climate/arduino/sensor\":{\"prototype\":{\"device\":{\"name\":\"Arduino with EggShield\",\"maker\":\"Arduino\"},\"name\":true,\"status\":[\"present\",\"absent\",\"recent\"],\"properties\":{\"no2\":\"ppm\",\"co\":\"ppm\",\"temperature\":\"celsius\",\"humidity\":\"percentage\"}},\"instances\":[{\"name\":\"Air Quality\",\"status\":\"present\",\"unit\":{\"serial\":\"";
+    PROGMEM prog_char *loopPacket3 = "\",\"udn\":\"195a42b0-ef6b-11e2-99d0-";
+    PROGMEM prog_char *loopPacket4 = "-egg-shield\"},\"info\":{\"no2\":";
+    PROGMEM prog_char *loopPacket5 = ",\"co\":";
+    PROGMEM prog_char *loopPacket6 = ",\"temperature\":";
+    PROGMEM prog_char *loopPacket7 = ",\"humidity\":";
+    PROGMEM prog_char *loopPacket8 = "},\"uptime\":";
+    PROGMEM prog_char *loopPacket9 = "\"}]}}}";
+    
+    EthernetUDP udp;
+    IPAddress ip(224,192,32,19);
+    unsigned int port = 22601;   
+    
+    void setup() {
+      Serial.begin(9600);
+      while(!Serial) { }
+      Serial.println("Starting...");
+  
+      pinMode(DHTPIN, INPUT);
+      Serial.println("Initialising the DHT sensor.");
+      dht.begin();
+       
+      Serial.println("Waiting for DHCP address.");
+      if (Ethernet.begin(mac) == 0) {
+        Serial.println("Error: Failed to configure Ethernet using DHCP");
+        while(1) {  }
+      } 
+     
+      udp.beginMulti(ip,port);
+    
+    }
+
+    void loop() {
+      float h = dht.readHumidity();
+      float t = dht.readTemperature();
+      float no2 = 0.0;
+      float co = 0.0;
+      
+      uint8_t egg_bus_address;
+      float i_scaler = 0.0;
+      uint32_t r0 = 0;
+      uint32_t measured_value = 0;
+      
+      eggBus.init();
+      
+      while((egg_bus_address = eggBus.next())){
+        uint8_t numSensors = eggBus.getNumSensors();
+        for(uint8_t ii = 0; ii < numSensors; ii++){
+     
+          i_scaler = eggBus.getIndependentScaler(ii);      
+          measured_value = eggBus.getSensorIndependentVariableMeasure(ii);
+          r0 = eggBus.getSensorR0(ii);
+          
+          if (strcmp(eggBus.getSensorType(ii), "NO2")  == 0) {
+              no2 = measured_value * i_scaler * r0;
+          } else if (strcmp(eggBus.getSensorType(ii), "CO")  == 0) {
+              co = measured_value * i_scaler * r0;
+          }
+        } 
+      }
+      h = dht.readHumidity();
+      t = dht.readTemperature();
+      no2 = no2/1000;
+      co = co/1000;
+      
+      Serial.print( "t = " );
+      Serial.print( t );
+      Serial.print( "C, h = ");
+      Serial.print( h );
+      Serial.print( "%, no2 = " );  
+      Serial.print( no2/1000 );
+      Serial.print( "ppm, co = " );  
+      Serial.print( co/1000 );
+      Serial.println( "ppm" );  
+      
+      char buffer[24];
+      strcpy(packetBuffer,(char*)pgm_read_word(&loopPacket1) );
+      strcat(packetBuffer, itoa( requestID, buffer, 10) );
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket2) );
+      for (byte thisByte = 0; thisByte < 6; thisByte++) {
+          sprintf(buffer, "%x", mac[thisByte] );
+          strcat(packetBuffer, buffer); 
+      }   
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket3) );
+      for (byte thisByte = 0; thisByte < 6; thisByte++) {
+          sprintf(buffer, "%x", mac[thisByte] );
+          strcat(packetBuffer, buffer); 
+      }   
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket4) );
+      strcat(packetBuffer, dtostrf(no2,12,4,buffer));
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket5) );
+      strcat(packetBuffer, dtostrf(co,12,4,buffer));
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket6) );
+      strcat(packetBuffer, dtostrf(t,4,2,buffer));
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket7) );
+      strcat(packetBuffer, dtostrf(h,4,2,buffer));
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket8) );
+      strcat(packetBuffer, itoa( millis(), buffer, 10) );
+      strcat(packetBuffer,(char*)pgm_read_word(&loopPacket9) );
+    
+      Serial.println(packetBuffer); 
+      udp.beginPacket(udp.remoteIP(), udp.remotePort());
+      udp.write(packetBuffer);
+      udp.endPacket(); 
+      
+      requestID = requestID + 1;
+     delay(2500);
+    
+    }
+
+This example makes use of the Wicked Devices' [EggBus library](https://github.com/jmsaavedra/Air-Quality-Egg/tree/master/libraries/EggBus) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open.
+
+As before, we make use of multicast UDP. If you haven't already patched your Ethernet library, you should do so now (see above for more details).
