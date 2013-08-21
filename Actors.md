@@ -6,11 +6,8 @@ An *actor* refers to a prototype of a entity that participates in an activity.
 
 * *Pseudo actors* - Pseudo actors are software-only constructs. At present, there are two types of pseudo-actors: the clipboard and the place.
 
-      *  Clipboard
+The clipboard actor is experimental (it may be a solution in search of a problem).
 
-__Note that the clipboard actor is experimental (it may be a solution in search of a problem).__
-
-### Place
 At present, there is one place actor, 'place/1', which refers to the steward's physical location:
 
 * _name_ - a user-friendly name
