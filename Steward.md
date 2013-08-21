@@ -45,14 +45,14 @@ device-specific information (e.g., pairing information for the Philips Hue bridg
 * The _groups_ table persists information about the grouping structure,
 and the _members_ table persists membership information about each group.
 
-* The _events_, _tasks_, and _activities_ tables are described in [[Activities]].
+* The _events_, _tasks_, and _activities_ tables are described in [[Activities|Activities]].
 
 Once the database is initialized, the _database_ module_ starts the _device_ module.
 
 ## Device module
 On startup,
 the _device_ module creates an entry for the root of the actor tree ('steward.actors.device'),
-which is described in [[Actors]].
+which is described in [[Actors|Actors]].
 
 Next,
 the category-specific prototypes are loaded by starting all files in the _devices/_ directory with a matching name of

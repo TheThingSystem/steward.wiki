@@ -38,7 +38,7 @@ There are three main tracks for [[developing for the Thing System|Developer]],
 
 * Developing drivers for third party things, and hacking on the the [[steward|Steward]].
 
-* Developing things which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
+* Developing things which talk to the steward using the [[Simple Thing Protocol|Simple-Thing-Protocol]], or are monitored by it using the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol]].
 
 * Developing [[clients|Clients]] which talk to the steward, and perform [[magic|Implementing-Magic]].
 

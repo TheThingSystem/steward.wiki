@@ -14,7 +14,7 @@ The beauty of this idea is that;
 
 * Clean separation between magic and core functionality. Which means that individual bits of magic can be separate processes than can be spun up and down at will
 
-* Doesn't have to run in the same place as the steward, while they're generally persistent they can make use of the [[Node Rendezvous]] service to run remotely, which means they can also make use of remote resources.
+* Doesn't have to run in the same place as the steward, while they're generally persistent they can make use of the [[Node Rendezvous|Node-Rendezvous]] service to run remotely, which means they can also make use of remote resources.
 
 The above means that we can write as much, or as little, magic as we like. We can add magic at any time without affecting the core system, and the magic can be turned off and on without affecting the core system. It can also spectacularly crash and so long as the steward is still up, then the user doesn't seem a difference in controlling their hardware directly. Interestingly, it can also be anywhere in the cloud, on a different server, on the user's phone. It doesn't have to run on the same machine as the steward, it can, but it doesn't have to necessarily.
 

@@ -2,7 +2,7 @@
 
 The [[philosophy behind the architecture|Philosophy]] describes the way we think about the Internet of Things and home automation systems, and informs our approach to the problem of connecting devices together.
 
-The [[steward|Steward]] is the center of the system, [[monitoring|Thing-Sensor-Report-Protocol-(TSRP)]] and [[controlling|Simple-Thing-Protocol]] all sorts of [[things|Things]], according to the directives it receives from various [[clients|Clients]].
+The [[steward|Steward]] is the center of the system, [[monitoring|Thing-Sensor-Report-Protocol]] and [[controlling|Simple-Thing-Protocol]] all sorts of [[things|Things]], according to the directives it receives from various [[clients|Clients]].
 
 __Developers: the links in the remainder of this document will take you to the relevant API information.__
 
@@ -14,9 +14,9 @@ There are three different _protocols_ that the steward uses to communicate with 
 
 In addition the [[steward|Steward]] also implements two standard protocols which a device can choose to support to be "Thing System native."
 
-* If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the [[Thing Sensor Reporting Protocol|Thing-Sensor-Report-Protocol-(TSRP)]]. The repository contains [example code for Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/things/examples) to help developers add the [[Simple Thing Protocol|Simple-Thing-Protocol]] to their things.
+* If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the [[Thing Sensor Reporting Protocol|Thing-Sensor-Report-Protocol]]. The repository contains [example code for Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/things/examples) to help developers add the [[Simple Thing Protocol|Simple-Thing-Protocol]] to their things.
 
-* If a thing is capable not just of reporting sensor readings, or events, but also of performing actions then it can implement the [[Simple Thing Protocol|Simple-Thing-Protocol]]. This protocol is more complex that the [[reporting protocol|Thing-Sensor-Report-Protocol-(TSRP)]] but allows the [[steward|Steward]] to interact with the remote thing. Both to ask for sensor readings, instead of just passively waiting for them to be reported, but also to ask it to perform an action, e.g. turn a light on or off. These smart devices normally have a programmable environment. Examples of this sort of thing include smart phones, tablets, and the things that attach to them, such as Motrr's Galileo, Romotive's Romo, the Swivl, and so on. 
+* If a thing is capable not just of reporting sensor readings, or events, but also of performing actions then it can implement the [[Simple Thing Protocol|Simple-Thing-Protocol]]. This protocol is more complex that the [[reporting protocol|Thing-Sensor-Report-Protocol]] but allows the [[steward|Steward]] to interact with the remote thing. Both to ask for sensor readings, instead of just passively waiting for them to be reported, but also to ask it to perform an action, e.g. turn a light on or off. These smart devices normally have a programmable environment. Examples of this sort of thing include smart phones, tablets, and the things that attach to them, such as Motrr's Galileo, Romotive's Romo, the Swivl, and so on. 
 
 ## Communicating with Clients
 
