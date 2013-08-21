@@ -92,4 +92,4 @@ and then go back to the
 
 ##Running the steward
 
-Once you have the steward installed, you should [[follow these instructions|]]Instructions-for-starting-the-Steward]] to start it.
+Once you have the steward installed, you should [[follow these instructions|Instructions-for-starting-the-Steward]] to start it.
