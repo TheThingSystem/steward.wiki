@@ -32,10 +32,10 @@ A simple client to control all the lights in your house can be constructed fairl
     	
     	console.log("Request recieved.");
         var pathname = url.parse(request.url).pathname;
-    	response.writeHead(200, {"Content-Type":"text/html"});
-	
-	ws = new WebSocket('wss://localhost:8888/manage');
-	console.log("Created websocket.");	
+        response.writeHead(200, {"Content-Type":"text/html"});
+
+        new WebSocket('wss://localhost:8888/manage');
+        console.log("Created websocket.");	
 	
 	ws.onopen = function(event) {
 		console.log("Opened websocket to steward.");
