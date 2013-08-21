@@ -97,22 +97,18 @@ _NB: Without this heartbeat packet the steward will mark this device as "absent"
       lastButtonState = reading;
       
       if ((millis() - lastCallbackTime) > 60000) {
-          callback();
+           if ( buttonState ) {
+              Serial.println("Sending heartbeat (on)");    
+              send_packet( "on" );       
+              sentPacket = 1;
+           } else {
+              Serial.println("Sending heartbeat (off)");               
+              send_packet( "off" );       
+              sentPacket = 1;     
+          }
           lastCallbackTime = millis();
       }
       
-    }
-    
-    void callback() {
-        if ( buttonState ) {
-           Serial.println("Sending heartbeat (on)");    
-           send_packet( "on" );       
-           sentPacket = 1;
-        } else {
-           Serial.println("Sending heartbeat (off)");               
-           send_packet( "off" );       
-           sentPacket = 1;     
-       }
     }
   
     void send_packet( char * state ) {
