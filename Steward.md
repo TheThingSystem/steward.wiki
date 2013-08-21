@@ -46,14 +46,14 @@ device-specific information (e.g., pairing information for the Philips Hue bridg
 * The _groups_ table persists information about the grouping structure,
 and the _members_ table persists membership information about each group.
 
-* The _events_, _tasks_, and _activities_ tables are described in [Activities](Activities.md).
+* The _events_, _tasks_, and _activities_ tables are described in [[Activities]].
 
 Once the database is initialized, the _database_ module_ starts the _device_ module.
 
 ## Device module
 On startup,
 the _device_ module creates an entry for the root of the actor tree ('steward.actors.device'),
-which is described in [Actors](Actors.md).
+which is described in [[Actors]].
 
 Next,
 the category-specific prototypes are loaded by starting all files in the _devices/_ directory with a matching name of
@@ -177,9 +177,9 @@ Whenever the _steward_ module captures an ARP request,
 it invokes a method in this module to see if either MAC address has not previously been examined and whether the device-specific
 callback should be invoked.
 
-### Simple Thing Reporting Protocol discovery
+### Thing Sensor Report Protocol (TSRP) discovery
 This module listens on traffic for UDP port 22602 on multicast address '224.192.32.19' which is where devices report
-information via the [Simple Thing Reporting Protocol](Things/01_ThingReporting.md).
+information via the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
 Upon receipt of a report,
 the module updates the steward accordingly.
 
