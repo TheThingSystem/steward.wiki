@@ -89,3 +89,7 @@ And if that fails, also try:
 and then go back to the
 
     npm install -l
+
+##Running the steward
+
+Once you have the steward installed, you should [[follow these instructions|]]Instructions-for-starting-the-Steward]] to start it.
