@@ -2,7 +2,7 @@ You can develop for the [[steward|Steward]], [[clients|Clients]] and [[things|Th
 
 ##Developing for the steward
 
-If you need to add a support for a consumer equipment talking some kind of industry, or manufacturer-specific protocol, which the steward [[terms a _native protocol_|The-Thing-Architecture]]. Then you'll need to [[understand how the steward|Steward]] handles [[devices|Devices]]. New devices speaking native protocols (rather than [[Simple Thing Protocol|Simple-Thing-Protocol]] or [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]]) can be added to the [[steward|Steward]] by [[creating a module|Devices]] with a path and name that conform to the [[Device Taxonomy|Devices]]. This module is detected and loaded by the steward during startup. 
+If you need to add a support for a consumer equipment talking some kind of industry, or manufacturer-specific protocol, which the steward [[terms a native protocol|The-Thing-Architecture]]. Then you'll need to [[understand how the steward|Steward]] handles [[devices|Devices]]. New devices speaking native protocols (rather than [[Simple Thing Protocol|Simple-Thing-Protocol]] or [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]]) can be added to the [[steward|Steward]] by [[creating a module|Devices]] with a path and name that conform to the [[Device Taxonomy|Devices]]. This module is detected and loaded by the steward during startup. 
 
 ##Developing clients
 
