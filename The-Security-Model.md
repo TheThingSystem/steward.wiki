@@ -2,7 +2,7 @@ To speak plainly, there is a _wide range_ of security properties with respect to
 
 Bearing that firmly in the front of your mind, here are the basics:
 
-* The [[steward|Steward]] runs on either a [[Mac|Bootstrapping-on-OSX]] or a [[Linux|Bootstrapping-the-Raspberry-Pi]] host. If we provided you with the machine, then it is hardened according to the box's specification; otherwise, hardening of the machine is outside of our scope.
+* The [[steward|Steward]] runs on either a [[Mac|Bootstrapping-on-OS-X]] or a [[Linux|Bootstrapping-the-Raspberry-Pi]] host. If we provided you with the machine, then it is hardened according to the box's specification; otherwise, hardening of the machine is outside of our scope.
 
 * You should allow only persons whom you trust to have physical access to the machine running the [[steward|Steward]]. Anyone who can physically access the machine is capable of defeating any security on it. This is true whether those persons wear black hats or diapers.
 
