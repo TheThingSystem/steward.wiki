@@ -55,7 +55,7 @@ In the old days,
 a 'steward' was a trusted servant who ran the household on behalf of the home-owner.
 The home-owner set the rules and the steward was responsible for seeing that they were faithfully implemented. 
 
-These days, as far as the user is concerned, everything should just [[work like magic|Magic]].
+These days, as far as the user is concerned, everything should just [work like magic](Magic.md).
 
 ## The Steward
 _Q: Is this a hardware play, a software play, a services play?_
@@ -64,8 +64,8 @@ _A: It's whatever makes sense for you._
 
 The steward is a software system implemented in [node.js](http://en.wikipedia.org/wiki/Node.js),
 which is server-side JavaScript that runs on just about everything,
-including things like the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
-and the [[Beagle Bone|Bootstrapping-the-BeagleBone]].
+including things like the [Raspberry Pi](Bootstrapping-the-Raspberry-Pi.md)
+and the [Beagle Bone](Bootstrapping-the-BeagleBone.md).
 
 The steward requires an "always on" computer.
 If you have one already,
@@ -137,7 +137,7 @@ the steward may talk to a device through a controller (often termed a gateway),
 using whatever protocol the controller implements.
 On the other end of the spectrum,
 some devices are peripherals on smart devices,
-so the steward implements a [[Simple Thing Protocol|Simple Thing Protocol]] that is also implemented on the smart device and provides a gateway into
+so the steward implements a [Simple Thing Protocol](Simple Thing Protocol.md) that is also implemented on the smart device and provides a gateway into
 the peripheral.
 
 Although the discussion thus far has focused on third-parties as implementors of "device-specific" drivers,
@@ -262,7 +262,7 @@ with a synchronized light show?_
 _A: In truth, that's really up to you._
 
 The steward's curators eat the same dog food as everyone else.
-Each of us runs the steward on a different kind of platform in order to experience the greatest coverage. Details of our [[security model|The-Security-Model]] along with suggestions to harden your home network against intrusion can be found elsewhere in the documentation.
+Each of us runs the steward on a different kind of platform in order to experience the greatest coverage. Details of our [security model](The-Security-Model.md) along with suggestions to harden your home network against intrusion can be found elsewhere in the documentation.
 
 Regardless of whether you run the steward on your unpatched Windows XP desktop or using the steward distribution on the BBB
 platform,

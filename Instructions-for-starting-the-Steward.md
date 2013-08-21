@@ -16,7 +16,7 @@ The steward also needs your help.
 When the steward starts from scratch, it doesn't know it's physical location.
 In order to calculate solar events such as sunrise, it needs to know it's physical coordinates.
 
-Normally, when the first client does a successful _tap_, it will ask you for permission to configure the steward with location and other information. However, the _tap_ isn't implemented yet; so, at least for now, you will need to configure the steward using the d3 example client to create a "place" [[actor|Actor]] with this information.
+Normally, when the first client does a successful _tap_, it will ask you for permission to configure the steward with location and other information. However, the _tap_ isn't implemented yet; so, at least for now, you will need to configure the steward using the d3 example client to create a "place" [actor](Actor.md) with this information.
 
 ### What does the run.sh do?
 
@@ -61,7 +61,7 @@ From here you can click on individual things, like for instance a light bulb, an
 ![d3 example client](images/d3.4.png)
 ![d3 example client](images/d3.5.png)
 
-to be clear the d3 client only exposes a small subset of the [[steward|Steward]]'s abilities. You can take a more detailed look at what's going on by going to the console,
+to be clear the d3 client only exposes a small subset of the [steward](Steward.md)'s abilities. You can take a more detailed look at what's going on by going to the console,
 
         https://127.0.0.1:8888/console.html
 
@@ -69,4 +69,4 @@ to be clear the d3 client only exposes a small subset of the [[steward|Steward]]
 
 where a full list of the available things and reports from them can be found.
 
-For now at least if you want to control your things, you'll have to write your own [[clients|Clients]] or use the example clients provided.
+For now at least if you want to control your things, you'll have to write your own [clients](Clients.md) or use the example clients provided.

@@ -1,8 +1,8 @@
 An *actor* refers to a prototype of a entity that participates in an activity.
 
-* *Device actors* - A [[device|Devices]] is a physical object.
+* *Device actors* - A [device](Devices.md) is a physical object.
 
-* *Group actors* - A group is a collection (possibly hierarchical) of physical objects. Information about groups can be found in the [[documentation on activities|Activities]].
+* *Group actors* - A group is a collection (possibly hierarchical) of physical objects. Information about groups can be found in the [documentation on activities](Activities.md).
 
 * *Pseudo actors* - Pseudo actors are software-only constructs. At present, there are two types of pseudo-actors: the clipboard and the place. The clipboard actor is experimental (it may be a solution in search of a problem).
 

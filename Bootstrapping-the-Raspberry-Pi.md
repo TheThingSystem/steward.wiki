@@ -290,7 +290,7 @@ In the _steward_ directory type
 
 _NOTE: Unlike most modern Linux distributions /bin/bash and /bin/sh are different things on the Pi. So before starting the steward, you'll need to open up the run.sh script. Edit the #! line at the top to use bash rather than sh_.
 
-Then follow [[these instructions|Instructions-for-starting-the-Steward]] for starting the steward.
+Then follow [these instructions](Instructions-for-starting-the-Steward.md) for starting the steward.
 
 ###Possible Problems
 
