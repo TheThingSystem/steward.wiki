@@ -1,4 +1,4 @@
-Building clients which talk to the [[steward|Steward]] is [[pretty simple|Clients_Simple]], and perhaps the easiest way to do so is via [Websockets](http://en.wikipedia.org/wiki/WebSocket). The steward provides two main API endpoints accessible using secure web socket protocol on port 8888, advertising this service via zero-configuration networking ([mDNS](http://en.wikipedia.org/wiki/Multicast_DNS)), perhaps better known as [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)).
+Building clients which talk to the [[steward|Steward]] is [[pretty simple|Building-Simple-Clients]], and perhaps the easiest way to do so is via [Websockets](http://en.wikipedia.org/wiki/WebSocket). The steward provides two main API endpoints accessible using secure web socket protocol on port 8888, advertising this service via zero-configuration networking ([mDNS](http://en.wikipedia.org/wiki/Multicast_DNS)), perhaps better known as [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software)).
 
 Authorised clients can connect to the, 
 

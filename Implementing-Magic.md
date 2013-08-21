@@ -1,4 +1,4 @@
-If you've read our [philosophy](../../01_Philosophy.md) and [magic](../../02_Magic.md) documents you'll know that the aim of the system is to reduce the friction between the user and their things. While [[simple clients|Clients_Simple]] usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't.
+If you've read our [[philosophy"|Philosophy]] and [[magic|Magic.md] documents you'll know that the aim of the system is to reduce the friction between the user and their things. While [[simple clients|Building-Simple-Clients]] usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't.
 
 ##The Magic Architecture
 
