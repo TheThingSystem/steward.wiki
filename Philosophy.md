@@ -62,14 +62,14 @@ _A: It's whatever makes sense for you._
 
 The steward is a software system implemented in [node.js](http://en.wikipedia.org/wiki/Node.js),
 which is server-side JavaScript that runs on just about everything,
-including things like the [Raspberry Pi](http://en.wikipedia.org/wiki/Raspberry_pi) (RPi)
-and the [Beagle Bone Black](http://beagleboard.org/Products/BeagleBone%20Black) (BBB).
+including things like the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] (RPi)
+and the [[Beagle Bone|BeagleBone]] (BBB).
 
 The steward requires an "always on" computer.
 If you have one already,
 it's likely you can install the steward software directly.
 If not, or if you want a turn-key solution,
-there is a "steward distribution" for the RPi and BBB platforms.
+there is a "steward distribution" for the Raspberry Pi and BeagleBone platforms.
 
 As to how much the steward makes use of third-party services, that's really up to you,
 as the software comes with a number of plugins for third-party services.
@@ -124,7 +124,7 @@ and to provide real-world guides for other implementors (who are free to contrib
 The choice of _node.js_ is instructive in that it is "serious", "accessible" and has considerable momentum.
 It is "serious" in that you can build reliable systems with it,
 and it is "accessible" in that [JavaScript](http://en.wikipedia.org/wiki/JavaScript) is the currently the dominant
-programming language of the Internet. (Sorry if that offends).
+programming language of the Internet.
 
 The steward's prime directive is to provide a curated framework for HA.
 What this means is that it defines an activity model (the rules the steward applies),
@@ -135,7 +135,7 @@ the steward may talk to a device through a controller (often termed a gateway),
 using whatever protocol the controller implements.
 On the other end of the spectrum,
 some devices are peripherals on smart devices,
-so the steward implements a _Simple Thing Protocol_ that is also implemented on the smart device and provides a gateway into
+so the steward implements a [[Simple Thing Protocol|Simple Thing Protocol]] that is also implemented on the smart device and provides a gateway into
 the peripheral.
 
 Although the discussion thus far has focused on third-parties as implementors of "device-specific" drivers,
@@ -240,7 +240,7 @@ For example:
 the steward supports a wide range of various sensors for climate, motion, presence, and so on.
 These measurements are captured to a database on the steward.
 However, 
-perhaps you want to upload a subset of your sensor data to [Xively](http://en.wikipedia.org/wiki/Cosm_(Internet_of_Things).
+perhaps you want to upload a subset of your sensor data to [Xively](http://en.wikipedia.org/wiki/Cosm_(Internet_of_Things)).
 Although there's a module that does that,
 it's up to you to decide whether to turn it on and which sensors to feed to it.
 
