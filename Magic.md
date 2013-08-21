@@ -6,22 +6,18 @@ You don't want to have to think about that, you want it all to work like magic. 
 
 ##How to think about magic
 
-The difference between magic, and [[simple clients|Building-Simple-Clients]] is that in general magic doesn't have a user facing interface. Magic is essentially a (number of) expert systems which have solutions to problems, e.g. the CO2 measureed by the netatmo is too high in this room, ask the Nest thermostat to turn on the fan.
+The difference between magic, and [[simple clients|Building-Simple-Clients]] is that in general magic doesn't have a user facing interface. Magic is essentially a number of expert systems which have solutions to problems, e.g. the CO<SUB>2</SUB> measureed by the air quality sensor on your [netatmo weather station](http://www.netatmo.com/) is too high in the room, so the [Nest thermostat](http://nest.com) should be asked to turn on the fans to try and solve the problem. 
 
-The magic monitors the steward and the user looking for patterns
+The magic monitors the steward—and the user—looking for patterns and keeping track of conditions. If they see something occurring regularly that shouldn’t happen, say the the level of CO<SUB>2</SUB> rises consistently overnight in the bedroom. It knows how to solve this problem. It then implements a solution, in this case turn on the fan on the [Nest thermostat](http://nest.com), at an appropriate time every day to alleviate the condition without the user having to explicitly instruct the steward to do it. 
 
-The magic  monitor the steward and keep track of conditions. If they see something occurring regularly that shouldn’t happen, say the the level of CO2 rises consistently overnight in the bedroom. It knows how to solve this problem.  
+The steward is being pro-actively doing things for the user that they’d otherwise have to do themselves. It's about solving problems for the user without their intervention.
 
-It then implements a solution, in this case turn on the fan on the Nest, at an appropriate time every day to alleviate the condition without the user having to explicitly instruct the steward to do it. 
-
-The steward is being pro-actively doing things for the user that they’d otherwise have to do themselves. 
-
-Another example would be that a magic client could be built to learn the pattern of lights going on and off in the house. If the user is “away from home” and the Sun sets then the agent would instruct the steward on how to automatically replicate the user’s normal pattern of behavior to deter burglars.
+Another example would be that a magic client could be built to learn the pattern of lights going on and off in the house. If the user is “away from home” and the Sun sets, then the magic would instruct the steward on how to automatically replicate the user’s normal pattern of behavior to deter burglars.
 
 ##Developing magic
 
-Magic is typically implemented server side, and clients that do magic—referred to as "apprentices"—may run on the same server running the [[steward|Steward]] although they might also make use of a [[Node Rendezvous]] service to run on a remote server.
+Magic is typically implemented server side, and clients that do magic—usually referred to as "apprentices"—may run on the same server running the [[steward|Steward]] although they might also make use of a [[Node Rendezvous]] service to run on a remote server.
 
 Technically speaking these apprentices are [intelligent agents](http://en.wikipedia.org/wiki/Intelligent_agent) working in a [multi-agent system](http://en.wikipedia.org/wiki/Multi-agent_system) with shared goals of making life more convenient for the user.
 
-[[developing magic|Implementing-Magic]]
+More help on [[developing magic|Implementing-Magic]] can be found elsewhere in the documentation.
