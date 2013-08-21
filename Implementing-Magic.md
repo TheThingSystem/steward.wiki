@@ -20,6 +20,6 @@ The above means that we can write as much, or as little, magic as we like. We ca
 
 For instance as an example, think about light bulbs. You have 40 light Hue bulbs in your house. You have a "magic agent" sitting waiting for a "bulb added" event. It receives such an event, however it also knows that there was a recent "bulb removed" event—or rather that the steward lost contact with one of the Hue bulbs. It figures that this is the replacement bulb and configures it as the previous bulb—talking to the steward via the network API like any other bit of [[client software|Clients]]. This is a fairly simple piece of rule-based software, however from the user's perspective magic happens as they don't have to configure their new bulb. It gets configured for them.
 
-##An example
+##An example of magic
 
 A simple example apprentice which monitors for high CO2 in an office, and blinks the office lights on and off to alert the user...
