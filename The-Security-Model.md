@@ -102,7 +102,7 @@ A user has one of five roles:
 
 * _guest_    - for limited access to the steward;
 
-* _device_   - for devices implementing [The Simple Thing Protocol](Simple.md); or,
+* _device_   - for devices implementing the [[Simple Thing Protocol|Simple-Thing-Protocol]]; or,
 
 * _cloud_    - for services in the cloud
 
