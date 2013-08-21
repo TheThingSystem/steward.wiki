@@ -53,7 +53,9 @@ Of course,
 it's up to the home-owner to define the rules.
 In the old days,
 a 'steward' was a trusted servant who ran the household on behalf of the home-owner.
-The home-owner set the rules and the steward was responsible for seeing that they were faithfully implemented.
+The home-owner set the rules and the steward was responsible for seeing that they were faithfully implemented. 
+
+These days, as far as the user is concerned, everything should just [[work like magic|Magic]].
 
 ## The Steward
 _Q: Is this a hardware play, a software play, a services play?_
