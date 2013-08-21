@@ -2,7 +2,7 @@ To speak plainly, there is a _wide range_ of security properties with respect to
 
 Bearing that firmly in the front of your mind, here are the basics:
 
-* The [[steward|Steward]] runs on either a [[Mac|MacOSX]] or a [[Linux|Raspberry-Pi]] host. If we provided you with the machine, then it is hardened according to the box's specification; otherwise, hardening of the machine is outside of our scope.
+* The [[steward|Steward]] runs on either a [[Mac|Bootstrapping-on-OS-X]] or a [[Linux|Bootstrapping-the-Raspberry-Pi]] host. If we provided you with the machine, then it is hardened according to the box's specification; otherwise, hardening of the machine is outside of our scope.
 
 * You should allow only persons whom you trust to have physical access to the machine running the [[steward|Steward]]. Anyone who can physically access the machine is capable of defeating any security on it. This is true whether those persons wear black hats or diapers.
 
@@ -102,7 +102,7 @@ A user has one of five roles:
 
 * _guest_    - for limited access to the steward;
 
-* _device_   - for devices implementing [The Simple Thing Protocol](Simple.md); or,
+* _device_   - for devices implementing the [[Simple Thing Protocol|Simple-Thing-Protocol]]; or,
 
 * _cloud_    - for services in the cloud
 

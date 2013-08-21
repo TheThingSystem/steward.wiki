@@ -2,27 +2,23 @@ If you've read our [[philosophy|Philosophy]] and [[magic|Magic]] documents you'l
 
 ##The Magic Architecture
 
-Clients that perform "magic", at least from the user's perspective, are referred to as _apprentices_ are separate stand alone tasks that talks to the steward at the API level, so uses the same APIs as everyone else. It monitors the steward, and presumably gets event alerts from the steward (we were planning on some sort of "registering for an event" thing, weren't we? If not, we probably should) and then acts on them. The beauty of this idea is that;
+Clients that perform "magic", at least from the user's perspective, are referred to as _apprentices_ and are separate stand alone tasks that talks to the steward at the API level. They have no special status with ethe [[steward|Steward]] and make use the same APIs as all [[other clients|Clients]]. However apprentices monitor the steward and then act on event notifications from the devices associated with the steward. 
+
+The beauty of this idea is that;
 
 * If the internal rule engine gets locked up, it doesn't affect core functionality
 
 * If they crash, it doesn't affect core functionality
 
-* It'll force us to eat our own dog-food a build a useable API
+* It forces both us to eat our own dog-food a build a useable API allowing everyone—not just us—to develop intelligent clients that can help end users solve their problems.
 
-* Clean separation between magic and core functionality.
+* Clean separation between magic and core functionality. Which means that individual bits of magic can be separate processes than can be spun up and down at will
 
-* Since it's clean individual bits of magic can be separate processes than can be spun up and down at will
+* Doesn't have to run in the same place as the steward, while they're generally persistent they can make use of the [[Node Rendezvous]] service to run remotely, which means they can also make use of remote resources.
 
-* They'll be really nice API usage examples for other developers, if we publish the source…
+The above means that we can write as much, or as little, magic as we like. We can add magic at any time without affecting the core system, and the magic can be turned off and on without affecting the core system. It can also spectacularly crash and so long as the steward is still up, then the user doesn't seem a difference in controlling their hardware directly. Interestingly, it can also be anywhere in the cloud, on a different server, on the user's phone. It doesn't have to run on the same machine as the steward, it can, but it doesn't have to necessarily.
 
-* …but we're not obliged to publish source for them if we don't want to for any reason. (not advocating, just saying)
-
-* Doesn't have to run in the same place as the steward.
-
-So for instance think about light bulbs. You have, say, 40 light Hue bulbs in your house. You have a "magic agent" sitting waiting for a "bulb added" event. It gets it, it knows that there was a recent "bulb removed" event. It figures that this is the replacement bulb and configures it as the previous bulb (talking to the steward via the network API like any other bit of client software). Magic happens.
-
-The above scenario means that we can write as much, or as little, magic as we like. We can add magic at any time without affecting the core system, and the magic can be turned off and on without affecting the core system. It can also spectacularly crash and so long as the steward is still up, then the user doesn't seem a difference in controlling their hardware directly. Interestingly, it can also be anywhere… in the cloud, on a different server, on the user's phone. It doesn't have to run on the same machine as the steward (if can, but it doesn't have to).
+For instance as an example, think about light bulbs. You have 40 light Hue bulbs in your house. You have a "magic agent" sitting waiting for a "bulb added" event. It receives such an event, however it also knows that there was a recent "bulb removed" event—or rather that the steward lost contact with one of the Hue bulbs. It figures that this is the replacement bulb and configures it as the previous bulb—talking to the steward via the network API like any other bit of [[client software|Clients]]. This is a fairly simple piece of rule-based software, however from the user's perspective magic happens as they don't have to configure their new bulb. It gets configured for them.
 
 ##An example
 

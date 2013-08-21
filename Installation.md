@@ -4,7 +4,7 @@ There are a number of different ways to install the _steward_ software. After in
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [[OS X|Bootstrapping-on-OSX]] on the Mac
+* [[OS X|Bootstrapping-on-OS-X]] on the Mac
 
 * Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
 
@@ -41,14 +41,14 @@ The _steward_ should automatically start at boot time.
 
 ##Other platforms
 
-The _steward_ is currently being tested on the other platforms, including the [[BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
+The _steward_ is currently being tested on the other platforms, including the [[BeagleBone|Bootstrapping-the-BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
 
 * [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black.md]]
 
 * [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
 
-_These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
+_NB: These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
 
 ##Installation using Package Management
 
-At the moment installation of the steward from source, and is a fairly complicated and meant for developers. We intend to simplify this process by providing packages for various flavours of Linux as well as _MacPorts_ for OS X.
+At the moment installation of the steward from source, and is a fairly complicated and meant for developers. We intend to simplify this process by providing packages for various flavours of Linux as well as _MacPorts_ for OS X. If you're not a developer the easiest way to get started with the steward is probably to use the Raspberry Pi disk images discussed above.
