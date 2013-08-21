@@ -1,4 +1,3 @@
-#Bootstrapping a BeagleBone (White)
 
 _NOTE: These instructions refer to the BeagleBone Rev.A6 (white) rather than the newer [BeagleBone Black](BeagleBoneBlack.md). Please see the seperate instructions for bootstrapping the newer board._
 
