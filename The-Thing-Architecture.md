@@ -1,4 +1,3 @@
-# The Thing Architecture
 
 ![Architecture Diagram](images/thing.architecture.png)
 
