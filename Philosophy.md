@@ -262,7 +262,7 @@ with a synchronized light show?_
 _A: In truth, that's really up to you._
 
 The steward's curators eat the same dog food as everyone else.
-Each of us runs the steward on a different kind of platform in order to experience the greatest coverage.
+Each of us runs the steward on a different kind of platform in order to experience the greatest coverage. Details of our [[security model|The-Security-Model]] along with suggestions to harden your home network against intrusion can be found elsewhere in the documentation.
 
 Regardless of whether you run the steward on your unpatched Windows XP desktop or using the steward distribution on the BBB
 platform,
