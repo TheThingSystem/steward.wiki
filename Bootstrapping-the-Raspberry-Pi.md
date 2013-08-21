@@ -1,4 +1,3 @@
-
 Starting from a new board and a blank 4GB (minimum) SD card. You will need a 5V power supply that is capable of supplying at least 750mA. Some USB supplies max out at 500mA and while things will apparently work, it can lead to the unit crashing and behaving oddly. The unit will not function correctly if plugged into a computer's USB socket. It won't supply enough power.
 
 ## Installing the OS
@@ -291,6 +290,8 @@ In the _steward_ directory type
 
 _NOTE: Unlike most modern Linux distributions /bin/bash and /bin/sh are different things on the Pi. So before starting the steward, you'll need to open up the run.sh script. Edit the #! line at the top to use bash rather than sh_.
 
+Then follow [[these instructions|Instructions-for-starting-the-Steward]] for starting the steward.
+
 ###Possible Problems
 
 The steward currently starts up, however there may be problems with Bluetooth LE. If you see the following error,
@@ -350,18 +351,6 @@ which will rebuild the binaries. You'll have to move the git checkout of the _no
 scroll by when the _steward_ startups up and instead see and error talking about permissions problems you need to edit the _run.sh_ script and change the line that starts _node_ to use sudo, i.e.
 
     sudo node index.js
-
-###What does the run.sh script do?
-
-The _run.sh_ script does three things:
-
-* The script changes the group/permissions for _/dev/bpf*_ and flushes the arp caches. The steward runs libpcap in order to examine arp traffic. On most systems, the Berkeley Packet Filter (bpf) is used by [libpcap](http://www.tcpdump.org) in order to capture network traffic. In turn, _libpcap_ reads from devices named _/dev/bpf*_ - so these files need to be readable by the steward. The _run.sh_ script assumes that the steward is running under group _admin_, so that's what it changes the group to.
-
-* The script reads the _nvm_ initialization script in order to set the environment for _node.js_.
-
-* The script runs the _node_ program on the _index.js_ file and the steward begins.
-
-You will probably want to customize this script for yourself. When the script starts, it will bring a lot of stuff on the console. Over time, the verbosity will decrease, but for now, it should give comfort...
 
 #Appendix - Starting at boot time
 
