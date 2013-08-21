@@ -1,6 +1,6 @@
 ![Architecture Diagram](images/steward.outline.png)
 
-When the main _index.js_ runs [on startup](Instructions-for-starting-the-Steward.md), it starts three modules: _utility_, _database_, and _steward_.
+When the main _index.js_ runs [[on startup|Instructions-for-starting-the-Steward]], it starts three modules: _utility_, _database_, and _steward_.
 
 ## Utility module
 On startup,
@@ -45,14 +45,14 @@ device-specific information (e.g., pairing information for the Philips Hue bridg
 * The _groups_ table persists information about the grouping structure,
 and the _members_ table persists membership information about each group.
 
-* The _events_, _tasks_, and _activities_ tables are described in [Activities](Activities.md).
+* The _events_, _tasks_, and _activities_ tables are described in [[Activities]].
 
 Once the database is initialized, the _database_ module_ starts the _device_ module.
 
 ## Device module
 On startup,
 the _device_ module creates an entry for the root of the actor tree ('steward.actors.device'),
-which is described in [Actors](Actors.md).
+which is described in [[Actors]].
 
 Next,
 the category-specific prototypes are loaded by starting all files in the _devices/_ directory with a matching name of
@@ -304,4 +304,4 @@ Authorized clients connect to the
 
     /manage
 
-resource in order to manage [devices](Devices.md) or [activities, events, tasks, and groups](Activities.md).
+resource in order to manage [[devices|Devices]] or [[activities, events, tasks, and groups|Activities]].

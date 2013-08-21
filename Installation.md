@@ -1,12 +1,12 @@
-There are a number of different ways to install the _steward_ software. After installation please see the documentation [on how to start the Steward](Instructions-for-starting-the-Steward.md).
+There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]].
 
 ##Installation from source
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [OS X](Bootstrapping-on-OS-X.md) on the Mac
+* [[OS X|Bootstrapping-on-OS-X]] on the Mac
 
-* Linux on the [Raspberry Pi](Bootstrapping-the-Raspberry-Pi.md)
+* Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
 
 ## Disk images
 
@@ -41,13 +41,13 @@ The _steward_ should automatically start at boot time.
 
 ##Other platforms
 
-The _steward_ is currently being tested on the other platforms, including the [BeagleBone](Bootstrapping-the-BeagleBone.md). Partial instructions for these new platforms exist but aren't guaranteed to work:
+The _steward_ is currently being tested on the other platforms, including the [[BeagleBone|Bootstrapping-the-BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
 
-* [BeagleBone Black](Bootstrapping-the-BeagleBone-Black.md.md)
+* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black.md]]
 
-* [BeagleBone](Bootstrapping-the-BeagleBone-Rev.A6.md) Rev.A6 (white)
+* [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
 
-_NB: These instructions are currently incomplete. Please see the instructions for the [Raspberry Pi](Bootstrapping-the-Raspberry-Pi.md) for hints to how to carry through to completion on these platforms at this time._
+_NB: These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
 
 ##Installation using Package Management
 

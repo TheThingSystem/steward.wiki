@@ -1,6 +1,6 @@
 There is example code for the [node.js, Arduino and iOS](https://github.com/TheThingSystem/steward/tree/master/clients/examples) platforms in our Git repository. Building simple clients is just that, simple.
 
-_NB: Some of the example from the repository are [discussed elsewhere in the documentation](Clients.md) where we say "Hello Lightbulbs"._
+_NB: Some of the example from the repository are [[discussed elsewhere in the documentation|Clients]] where we say "Hello Lightbulbs"._
 
 ### Monitoring the event stream
 
@@ -121,4 +121,4 @@ where _foo_ is 'list' or 'perform' or 'delete'. Beyond that control of a single 
 
 ##Implementing Magic
 
-While simple clients usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't. They should effectively [work like magic](Magic.md).
+While simple clients usually require a lot of user interaction, effectively turning the steward into a sophisticated remote control for your devices, our philosophy is that more complicated clients probably shouldn't. They should effectively [[work like magic|Magic]].
