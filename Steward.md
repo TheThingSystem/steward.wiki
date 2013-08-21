@@ -178,7 +178,7 @@ callback should be invoked.
 
 ### Thing Sensor Report Protocol (TSRP) discovery
 This module listens on traffic for UDP port 22602 on multicast address '224.192.32.19' which is where devices report
-information via the [[Thing Sensor Report Protocol (TSRP)|Thing-Sensor-Report-Protocol-(TSRP)]].
+information via the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Protocol]].
 Upon receipt of a report,
 the module updates the steward accordingly.
 
