@@ -89,10 +89,3 @@ And if that fails, also try:
 and then go back to the
 
     npm install -l
-
-## If you have build failures
-You may want to do a "hard reset" on your _node.js_ installation:
-
-    rm -rf ~/.node-gyp ~/.npm ~/.nvm ~/.npmrc
-
-and then start again by installing _nvm_.
