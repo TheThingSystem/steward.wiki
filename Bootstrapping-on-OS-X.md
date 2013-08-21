@@ -1,4 +1,4 @@
-# Bootstrapping on Mac OS
+
 Here's how to get the steward running on Mac OS X 10.8 (Mountain Lion).
 
 First, make sure that _/usr/local/bin_ is before _/usr/bin_ in your $PATH.
