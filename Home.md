@@ -12,7 +12,7 @@ The design and architecture of the system is [[governed by the philosophy|Philos
 
 ##The Thing Architecture
 
-![text](wiki/images/thing.architecture.png)
+![text](images/thing.architecture.png)
 
 The [[steward|Steward]] is at the heart of our system and connects to [[things|Knapsack]] in your home, and allows them to connect to one another. Whether those things are media players, such as the Roku or the Apple TV, your Nest thermostat, your INSTEON home control system, or your Philips Hue lightbulbs—whether your things are connected together via Wi-Fi, Zigbee, Z-Wave, USB or Bluetooth LE. The steward will find them and bring them together so they can talk to one another and perform [[magic|Magic]].
 
