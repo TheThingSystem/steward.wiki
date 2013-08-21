@@ -10,7 +10,7 @@ The Thing System is a set of software components and network protocols that chan
 
 The design and architecture of the system is [[governed by the philosophy|Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks. Not every choice needs to be presented to the user all the time. Not every option offered to them. The Internet of Things should be context sensitive, but not just that, it should be anticipatory, not responsive. 
 
-##The-Thing-Architecture
+##The Thing Architecture
 
 ![text](wiki/images/thing.architecture.png)
 
