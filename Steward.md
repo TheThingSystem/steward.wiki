@@ -305,4 +305,4 @@ Authorized clients connect to the
 
     /manage
 
-resource in order to manage [devices](Devices.md) or [activities, events, tasks, and groups](Activities.md).
+resource in order to manage [[devices|Devices] or [[activities, events, tasks, and groups|Activities]].
