@@ -4,9 +4,9 @@ There are a number of different ways to install the _steward_ software. After in
 
 If you want to install the _steward_ from source you should follow the appropriate instructions for your platform:
 
-* [[MacOSX]]
+* [[OS X|Bootstrapping-on-OSX]] on the Mac
 
-* [[Raspberry Pi|Raspberry-Pi]]
+* Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
 
 ## Disk images
 
@@ -45,7 +45,7 @@ The _steward_ is currently being tested on the other platforms, including the [[
 
 * [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black.md]]
 
-* [[BeagleBone|White]] Rev.A6 (white)
+* [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
 
 _These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
 
