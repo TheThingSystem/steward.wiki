@@ -1,4 +1,3 @@
-
 ![Architecture Diagram](images/thing.architecture.png)
 
 The [[philosophy behind the architecture|Philosophy]] describes the way we think about the Internet of Things and home automation systems, and informs our approach to the problem of connecting devices together.
@@ -25,7 +24,7 @@ There are two different kinds of clients that the steward interacts with:
 
 * _Simple Clients_ - These can be platform-specific clients, e.g., Android, iOS or Arduino, or platform neutral and implemented as HTML5 files. The steward implements a comprehensive set of web services to allow a client to monitor and control [[things|Devices]], [[actors|Actors]], [[activities|Activities]], and the [[steward|Steward]] itself. The repository contains [example code](https://github.com/TheThingSystem/steward/tree/master/clients/examples) for Arduino, iOS and node.js clients.
 
-* _Apprentices_ - These differ from the other kinds of clients in that once configured they operate autonomously from the user. Each apprentice implements a particular kind of [[magic|Implementing Magic]]. For example, a "vacation apprentice" might monitor when you turn on (or adjust) the lighting in your home. When you tell the apprentice that you are going on vacation, it then emulates that same behavior.
+* _Apprentices_ - These differ from the other kinds of clients in that once configured they operate autonomously from the user. Each apprentice implements a particular kind of [[magic|Magic]]. For example, a "vacation apprentice" might monitor when you turn on (or adjust) the lighting in your home. When you tell the apprentice that you are going on vacation, it then emulates that same behavior.
 
 Typically, an apprentice starts with by asking a couple of questions in order to construct a _prefab_.
 A prefab is an internal structure used by the apprentice in order to guide future actions. For example, a "lighting apprentice" might start by asking you to group the lights in your home into natural units (such as "living room", "entry way", and so on).
