@@ -16,7 +16,7 @@ Another example would be that a magic client could be built to learn the pattern
 
 ##Developing magic
 
-Magic is typically implemented server side, and clients that do magic—usually referred to as "apprentices"—may run on the same server running the [[steward|Steward]] although they might also make use of a [[Node Rendezvous]] service to run on a remote server.
+Magic is typically implemented server side, and clients that do magic—usually referred to as "apprentices"—may run on the same server running the [[steward|Steward]] although they might also make use of a [[Node Rendezvous|Node-Rendezvous]] service to run on a remote server.
 
 Technically speaking these apprentices are [intelligent agents](http://en.wikipedia.org/wiki/Intelligent_agent) working in a [multi-agent system](http://en.wikipedia.org/wiki/Multi-agent_system) with shared goals of making life more convenient for the user.
 

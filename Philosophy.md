@@ -121,7 +121,7 @@ _A: Our goal is to provide a system that let's all these things work together to
 
 The steward is architected to make it very easy for third-parties to add "device-specific" drivers that manage things.
 The steward is open source,
-and it contains dozens of drivers for real-world products both because the steward's curators have them ourselves,
+and it contains dozens of drivers for real-world products both because the curators have them ourselves,
 and to provide real-world guides for other implementors (who are free to contribute their work, or not).
 The choice of _node.js_ is instructive in that it is "serious", "accessible" and has considerable momentum.
 It is "serious" in that you can build reliable systems with it,
@@ -155,7 +155,7 @@ but making things complex never helps.
 Never.
 Seriously, it never helps.
 And yet, many system designers never seem to "get that".
-The steward's curators hope that we not only "got that", but that we "got it right" with the taxonomy.
+The curators hope that we not only "got that", but that we "got it right" with the taxonomy.
 
 ## Minimal Friction
 _Q: So are existing systems obsolete, clueless, or evil?_
@@ -226,7 +226,7 @@ it can't get any measurements.
 Furthermore,
 because the sensor uploads measurements at fixed intervals,
 that interval limits the granularity of the steward's behavior.
-(The steward's curators hope to persuade implementors to be more sensitive to real-world deployments.)
+(The curators hope to persuade implementors to be more sensitive to real-world deployments.)
 
 ### Privacy
 _Q: So are you going to gather all this data and be evil yourselves?_
@@ -261,7 +261,7 @@ with a synchronized light show?_
 
 _A: In truth, that's really up to you._
 
-The steward's curators eat the same dog food as everyone else.
+The curators eat the same dog food as everyone else.
 Each of us runs the steward on a different kind of platform in order to experience the greatest coverage. Details of our [[security model|The-Security-Model]] along with suggestions to harden your home network against intrusion can be found elsewhere in the documentation.
 
 Regardless of whether you run the steward on your unpatched Windows XP desktop or using the steward distribution on the BBB
@@ -302,6 +302,6 @@ In a nutshell, the steward:
 
 * let's you decide whether remote access is permitted, and if so, by whom
 
-The steward's curators hope that the market will now auto-correct so that thing-makers can focus on making clueful things,
+The curators hope that the market will now auto-correct so that thing-makers can focus on making clueful things,
 client-makers can focus on making cool clients,
 and consumers can define useful rules for HA in their homes.

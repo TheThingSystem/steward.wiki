@@ -43,7 +43,7 @@ These require the RFXrec433 gateway:
 
 ### [text/prowl](http://www.prowlapp.com) - _complete_
 
-### text/status -  - _internal use_
+### text/status - _internal use_
 
 
 ## /device/lighting
@@ -52,7 +52,7 @@ These require the RFXrec433 gateway:
 
 ### [blinkstick/led](http://www.blinkstick.com) - _complete_
 
-### [hue/led](http://www.meethue.com) - _complete_
+### [hue/*](http://www.meethue.com) - _complete_
 You must press the center _pairing button_ to authorize the steward to talk to the Hue bridge.
 
 ### [insteon/led](http://www.insteon.com/bulb.html) - _complete_
@@ -65,6 +65,8 @@ Requires either the Insteon hub or SmartLinc.
 
 ### [appletv/video](http://www.appletv.com/developer) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
 The API will report "track" information only if the API was used to play the media.
+
+### [chromecast/video](http://www.google.com/chromecast) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
 
 ### [roku/video](http://www.roku.com) - _non-functional_ - thank you [@tmpvar](https://github.com/tmpvar)!
 The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doing").
@@ -79,13 +81,11 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ## /device/presence
 
-### [fob/hipkey](http://hippih.com) - _complete_
-
 ### [fob/hone](http://gethone.com) - _complete_
 
 ### [fob/inrange](http://www.usa.philips.com/c/App-enhanced-accessories/for-iphone-5-4s-the-new-ipad-aea1000_00/prd/en/) - _complete_
 
-### [fob](http://www.hippih.com/hipkey) - _complete_
+### fob - any kind of BLE presence device.
 
 
 ## /device/sensor
