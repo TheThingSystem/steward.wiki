@@ -6,7 +6,7 @@ When the main _index.js_ runs [[on startup|Instructions-for-starting-the-Steward
 On startup,
 the _utility_ module creates pubsub mailboxes for:
 
-* _beacon-ingress_: the utility module both publishes and subscribes to this mialbox to maintain a history of recent logging
+* _beacon-ingress_: the utility module both publishes and subscribes to this mailbox to maintain a history of recent logging
 entries and then to republish the latest logging entry to _beacon-egress_.
 
 * _beacon-egress_: the console management API and any indicator actors subscribe to this mailbox to receive logging
@@ -37,7 +37,7 @@ On startup,
 the _database_ module creates, if needed, the file _db/database.db_ and initializes it:
 
 * The _devices_ table persists basic information about actors,
-most imporantly the _deviceID_ and _deviceUID_ that are used to uniquely identify a particular actor.
+most importantly the _deviceID_ and _deviceUID_ that are used to uniquely identify a particular actor.
 
 * The _deviceProps_ table persists information about "virtual" actors (e.g., _place/1_) along
 device-specific information (e.g., pairing information for the Philips Hue bridge).
@@ -86,9 +86,9 @@ there are a small number of utility functions that can be used by device-specifi
 ## Steward module
 On startup,
 the _steward_ module examines the list of network interfaces on the system,
-ignorning those that are either local (i.e., the loopback interface) or associated with virtual machines.
+ignoring those that are either local (i.e., the loopback interface) or associated with virtual machines.
 For each the remaining interfaces,
-it starts a packet capture session to examine ARP packets and primes the pump by attemping to connect to TCP port 8888 on five
+it starts a packet capture session to examine ARP packets and primes the pump by attempting to connect to TCP port 8888 on five
 unpredictably chosen addresses.
 __(Note that priming the pump is unnecessary when the steward is able to read the kernel's arp table.)__
 
@@ -152,9 +152,9 @@ the module provides routines for roundtrip'ing UPnP traffic and subscribing to n
 
 ### BLE discovery
 This module turns on the system's BLE module and starts scanning.
-Upon discoverying a device,
+Upon discovering a device,
 it scans the services and characteristics advertised by the device,
-then determines the prototype associated with those characteristcs,
+then determines the prototype associated with those characteristics,
 and then informs the _device_ module.
 
 The module's _register_ method is used to associate BLE characteristics with a particular device-specific driver.

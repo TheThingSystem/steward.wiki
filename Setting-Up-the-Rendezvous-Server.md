@@ -2,7 +2,7 @@
 You do not need to have a domain name for your VPS;
 however, you must have a stable IP address (e.g., 'a.b.c.d').
 
-1. Get a [tarball](https://github.com/mrose17/node-rendezvous/archive/master.zip) of this repostory onto your local system,
+1. Get a [tarball](https://github.com/mrose17/node-rendezvous/archive/master.zip) of this repository onto your local system,
 extract it, and then:
 
         % cd node-rendezvous-master
@@ -31,7 +31,7 @@ extract it, and then:
           , redisAuth      : ''
           };
     
-3. Create a keypair for use by the rendezvous server:
+3. Create a key pair for use by the rendezvous server:
 
         % node make-cert.js
 

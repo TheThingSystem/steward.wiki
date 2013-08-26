@@ -1,4 +1,4 @@
-To speak plainly, there is a _wide range_ of security properties with respect to the Internet of Things and home automation peripherals. Although there are some exceptions, the properties run the gamit from horrific to rather unfortunate.
+To speak plainly, there is a _wide range_ of security properties with respect to the Internet of Things and home automation peripherals. Although there are some exceptions, the properties run the gamut from horrific to rather unfortunate.
 
 Bearing that firmly in the front of your mind, here are the basics:
 
@@ -45,7 +45,7 @@ on the machine running the steward, e.g.
     steward% cat sandbox/server.sha1
     SHA1 Fingerprint=9E:DF:5F:C4:17:E2:3E:D3:88:E2:74:17:D6:93:91:8D:96:1D:9A:E1
 
-If the two values match, then the client is talking directly to the steward; otherwise, there is another device on the network which is perfomring a man-in-the-middle attack. Find it and "fix" it as is appropriate.
+If the two values match, then the client is talking directly to the steward; otherwise, there is another device on the network which is performing a man-in-the-middle attack. Find it and "fix" it as is appropriate.
 
 ## Client (not user) Authentication
 

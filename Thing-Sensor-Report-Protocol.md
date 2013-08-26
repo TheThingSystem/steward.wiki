@@ -1,4 +1,4 @@
-If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the _Thing Sensor Reporting Protocol (TSRP)_. This is a simple multicast UDP based protocol. For things that need to both report back to the [[steward|Steward]] and recieved requests to perform actions, or make measurements at certain times, you should look at the [[Simple Thing Protocol|Simple Thing Protocol]] instead.
+If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the _Thing Sensor Reporting Protocol (TSRP)_. This is a simple multicast UDP based protocol. For things that need to both report back to the [[steward|Steward]] and received requests to perform actions, or make measurements at certain times, you should look at the [[Simple Thing Protocol|Simple Thing Protocol]] instead.
 
 ## Operations
 

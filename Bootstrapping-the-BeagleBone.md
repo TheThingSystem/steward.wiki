@@ -1,4 +1,4 @@
-Installtion is different for the _BeagleBone Black_ and the original _BeagleBone_. The [[steward|Steward]] is currently being tested on both these platforms, and partial installation instructions for the two different platforms exist but aren't guaranteed to work, or even be complete,
+Installation is different for the _BeagleBone Black_ and the original _BeagleBone_. The [[steward|Steward]] is currently being tested on both these platforms, and partial installation instructions for the two different platforms exist but aren't guaranteed to work, or even be complete,
 
 * [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
 

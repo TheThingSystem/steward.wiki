@@ -6,7 +6,7 @@ You don't want to have to think about that, you want it all to work like magic. 
 
 ##How to think about magic
 
-The difference between magic, and [[simple clients|Building-Simple-Clients]] is that in general magic doesn't have a user facing interface. Magic is essentially a number of expert systems which have solutions to problems, e.g. the CO<SUB>2</SUB> measureed by the air quality sensor on your [netatmo weather station](http://www.netatmo.com/) is too high in the room, so the [Nest thermostat](http://nest.com) should be asked to turn on the fans to try and solve the problem. 
+The difference between magic, and [[simple clients|Building-Simple-Clients]] is that in general magic doesn't have a user facing interface. Magic is essentially a number of expert systems which have solutions to problems, e.g. the CO<SUB>2</SUB> measured by the air quality sensor on your [netatmo weather station](http://www.netatmo.com/) is too high in the room, so the [Nest thermostat](http://nest.com) should be asked to turn on the fans to try and solve the problem. 
 
 The magic monitors the steward—and the user—looking for patterns and keeping track of conditions. If they see something occurring regularly that shouldn’t happen, say the the level of CO<SUB>2</SUB> rises consistently overnight in the bedroom. It knows how to solve this problem. It then implements a solution, in this case turn on the fan on the [Nest thermostat](http://nest.com), at an appropriate time every day to alleviate the condition without the user having to explicitly instruct the steward to do it. 
 
