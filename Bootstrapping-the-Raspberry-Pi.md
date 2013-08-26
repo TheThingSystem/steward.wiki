@@ -183,7 +183,7 @@ _NOTE: This has security implications. This fix allows a method call from all co
 
 Check out the steward from its Git repository,
 
-    git clone https://github.com/mrose17/steward.git
+    git clone https://github.com/TheThingSystem/steward.git
     cd steward/steward
 
 Delete the _node_modules_ directory if it exists, as the depending on the last build these may be for OS X, and go ahead and install the libraries,

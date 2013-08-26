@@ -2,7 +2,7 @@
 You do not need to have a domain name for your VPS;
 however, you must have a stable IP address (e.g., 'a.b.c.d').
 
-1. Get a [tarball](https://github.com/mrose17/node-rendezvous/archive/master.zip) of this repository onto your local system,
+1. Get a [tarball](https://github.com/TheThingSystem/node-rendezvous/archive/master.zip) of this repository onto your local system,
 extract it, and then:
 
         % cd node-rendezvous-master

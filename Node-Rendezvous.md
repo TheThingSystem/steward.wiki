@@ -1,4 +1,4 @@
-The [_node-rendezvous_](https://github.com/mrose17/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/mrose17/node-rendezvous)
+The [_node-rendezvous_](https://github.com/TheThingSystem/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/TheThingSystem/node-rendezvous)
 
 It is used by the _steward_ software for this purpose, however it is not tied to the _steward_ code base. The package implements an HTTP-specific protocol that will allow an HTTP connection from the mobile client to the hidden server.
 
