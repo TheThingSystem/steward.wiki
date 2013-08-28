@@ -8,7 +8,7 @@ The trouble with these things is that none of them talk to each other. They migh
 
 The Thing System is a set of software components and network protocols that changes that. Our [[steward|Steward]] software is written in [node.js](http://nodejs.org) making it both portable and easily extensible. It can run on your laptop, or fit onto a small single board computer like the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]].
 
-The design and architecture of the system is [[governed by the philosophy|Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks. Not every choice needs to be presented to the user all the time. Not every option offered to them. The Internet of Things should be context sensitive, but not just that, it should be anticipatory, not responsive. 
+The design and architecture of the system is [[governed by the philosophy|The-Thing-Philosophy]] that Internet of Things should revolve around rules in which things observe events, and in response, other things perform tasks. Not every choice needs to be presented to the user all the time. Not every option offered to them. The Internet of Things should be context sensitive, but not just that, it should be anticipatory, not responsive. 
 
 ##The Thing Architecture
 
@@ -18,7 +18,7 @@ The [[steward|Steward]] is at the heart of our system and connects to [[things|K
 
 ##Magic
 
-Our [[philosophy|Philosophy]] is that the Internet of Things should reduce the friction in our lives. Things should work like [[magic|Magic]]. The more buttons, switches, dials and other interface elements that stand between us and our thing doing what we expect it to do, when we expect it to, makes the thing harder to use. It increases the friction between us and our things.
+Our [[philosophy|The-Thing-Philosophy]] is that the Internet of Things should reduce the friction in our lives. Things should work like [[magic|Magic]]. The more buttons, switches, dials and other interface elements that stand between us and our thing doing what we expect it to do, when we expect it to, makes the thing harder to use. It increases the friction between us and our things.
 
 There is very little point automating your home if you end up with a home that's harder to use afterwards than it was before. If your lights are harder to use, or you have to think about what state they're in before flipping a wall switch you've not made your life simpler, you've made it just a little bit harder.
 

@@ -1,6 +1,6 @@
 ![Architecture Diagram](images/thing.architecture.png)
 
-The [[philosophy behind the architecture|Philosophy]] describes the way we think about the Internet of Things and home automation systems, and informs our approach to the problem of connecting devices together.
+The [[philosophy behind the architecture|The-Thing-Philosophy]] describes the way we think about the Internet of Things and home automation systems, and informs our approach to the problem of connecting devices together.
 
 The [[steward|Steward]] is the center of the system, [[monitoring|Thing-Sensor-Report-Protocol]] and [[controlling|Simple-Thing-Protocol]] all sorts of [[things|Things]], according to the directives it receives from various [[clients|Clients]].
 
