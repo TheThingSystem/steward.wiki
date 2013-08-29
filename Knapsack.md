@@ -2,6 +2,9 @@ Here is the current implementation status of various third-party consumer device
 
 ## /device/climate
 
+### [koubachi/plant](http://koubachi.com) - _complete_
+### [koubachi/sensor](http://koubachi.com) - _complete_
+
 ### [nest/control](http://nest.com) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar) for the 'set' functionality!
 
 ### [netatmo/sensor](http://www.netatmo.com) - _complete_
