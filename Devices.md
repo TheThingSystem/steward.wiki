@@ -354,7 +354,7 @@ These kind of actors aren't discoverable,
 so a client must make a specific API call to the steward in order to create an instance.
 Examples of creatable actors include:
 
-* /device/indicator/text/cosm
+* /device/indicator/text/xively
 
 In general,
 these actors refer to software-only constructs:

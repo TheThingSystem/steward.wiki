@@ -39,7 +39,7 @@ These require the RFXrec433 gateway:
 
 ## /device/indicator
 
-### [text/cosm](http://xively.com) - _complete_
+### [text/xively](http://xively.com) - _complete_
 
 ### [text/prowl](http://www.prowlapp.com) - _complete_
 
