@@ -2,7 +2,7 @@
 
 Most systems today are built around the notion of a person being one of the participants in a conversation with the system.
 For example: tap a button and the lights go on.
-Although this involves cycles and bandwidth, it isn't _automation_ -- it's remote control.
+Although this involves cycles and bandwidth, it isn't _automation_ &#8212; it's remote control.
 There's nothing wrong with remote control, particularly if you happen to be in one timezone and your home is in another;
 but, it isn't _automation_ in any meaningful sense.
 
