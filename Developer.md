@@ -10,7 +10,7 @@ Building [[clients|Clients]] which talk to the [[steward|Steward]] is [[pretty s
 
 ![Screen shot](images/ios.lightbulbs.png)
 
-Using these two end points you can both [[monitor what is happening|Building-Simple-Clients]] with your things—for instance changes in the weather or your front door opening—or send commands to [[perform actions|Building-Simple-Clients]], for instance to [[turn all the lights in your house on or off|Clients]].
+Using these two end points you can both [[monitor what is happening|Building-Simple-Clients]] with your things &#8212; for instance changes in the weather or your front door opening &#8212; or send commands to [[perform actions|Building-Simple-Clients]], for instance to [[turn all the lights in your house on or off|Clients]].
 
 ##Developing things
 
