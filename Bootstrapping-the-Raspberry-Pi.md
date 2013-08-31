@@ -2,7 +2,7 @@ Starting from a new board and a blank 4GB (minimum) SD card. You will need a 5V 
 
 ## Installing the OS
 
-Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is "2013-05-25-wheezy-raspbian.img" and unzip the image by double clicking on it.
+Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is **2013-07-26-wheezy-raspbian.img** and unzip the image by double clicking on it.
 
 Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
@@ -19,7 +19,7 @@ Unmount the card,
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
 
-    sudo dd bs=1m if=2013-05-25-wheezy-raspbian.img of=/dev/rdisk1
+    sudo dd bs=1m if=2013-07-26-wheezy-raspbian.img of=/dev/rdisk1
 
 if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
 
@@ -162,23 +162,6 @@ This will take a while, although nothing like as long as the node.js installatio
 
 _NOTE: Current testing is using the [IOGEAR GBU521 Adaptor](http://www.iogear.com/product/GBU521/), however other adaptors have been tested and appear to work._
 
-###Fixing dbus permissions
-
-There is a possible problem with dbus permissions which cause the bluetoothd daemon to fail to start,
-
-    bluetoothd[18198]: Bluetooth daemon 5.4
-    D-Bus setup failed: Connection ":1.12" is not allowed to own the service "org.bluez" due to security policies in the configuration file
-    bluetoothd[18198]: Unable to get on D-Bus
-
-If this occurs for you,  the current work around is to edit /etc/dbus-1/system.d/bluetooth.conf and add the following line
-
-        <allow send_type="method_call"></allow>
-
-inside the <policy> ... </policy> block, and restarting dbus,
-
-     sudo /etc/init.d/dbus restart
-
-_NOTE: This has security implications. This fix allows a method call from all console users, even those calls unrelated to Bluetooth. This is a temporary and sub-optimal work-around to this problem. More research needed._
 ##Installing the Steward
 
 Check out the steward from its Git repository,
@@ -281,6 +264,24 @@ or if you want to attach the log interface to the current console do this with,
     sudo bluetoothd -n
 
 _NOTE: If you have installed BlueZ 5.x then bluetoothd is located in /usr/local/libexec/bluetooth/._
+
+###Fixing dbus permissions
+
+There is a possible problem with dbus permissions which cause the bluetoothd daemon to fail to start,
+
+    bluetoothd[18198]: Bluetooth daemon 5.4
+    D-Bus setup failed: Connection ":1.12" is not allowed to own the service "org.bluez" due to security policies in the configuration file
+    bluetoothd[18198]: Unable to get on D-Bus
+
+If this occurs for you,  the current work around is to edit /etc/dbus-1/system.d/bluetooth.conf and add the following line
+
+        <allow send_type="method_call"></allow>
+
+inside the <policy> ... </policy> block, and restarting dbus,
+
+     sudo /etc/init.d/dbus restart
+
+_NOTE: This has security implications. This fix allows a method call from all console users, even those calls unrelated to Bluetooth. This is a temporary and sub-optimal work-around to this problem. More research needed._
 
 ## Instructions for starting the Steward
 
