@@ -83,7 +83,7 @@ There are four methods to connect to the board. When you connect to the board th
 
 Several _/dev/tty.usbmodem*_ devices should be present when the board is plugged in via the mini-USB cable.
 
-![Cool Term](images/cool.term.1.jpg)
+![Cool Term](images/cool.term.1.png)
 
 Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) or a similar program and you can connect to your board at 115,200 8-N-1 (Local Echo should be off) on one of these ttys offered by the board. Of the five offered by the board,
 
@@ -95,7 +95,7 @@ Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) or a similar 
 
 only _/dev/tty.usbmodem1d113_ connected for me. Your milage may vary at this point.
 
-![Cool Term](images/cool.term.2.jpg)
+![Cool Term](images/cool.term.2.png)
 
 ### Connecting via FTDI Serial
 
