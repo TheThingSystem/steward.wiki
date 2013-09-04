@@ -79,7 +79,7 @@ _NOTE: The enclosed driver is a patched version of the stock FTDI drivers. Even 
 
 There are four methods to connect to the board: USB Serial, FTDI Serial, TCP over USB and Ethernet.
 
-*NOTE: When you connect to the board the default *root password is blank* so just hit return to login to the board.*
+**NOTE: When you connect to the board the default root password is blank so just hit return to login to the board.**
 
 ### Connecting via USB Serial
 
