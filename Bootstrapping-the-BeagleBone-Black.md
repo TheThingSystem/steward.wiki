@@ -153,7 +153,15 @@ If your router is capable you might want to configure it so that the BeagleBone'
 
 _NOTE: You must be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
 
-Despite installing the latest image, we should upgrade the installed packages to the latest versions. Login to BeagleBone via the local network and type,
+Despite installing the latest image, we should upgrade the installed packages to the latest versions. Go ahead and login to BeagleBone via the local network.
+
+Before we update the operating system you should add a default nameserver in the /etc/resolv.conf file as updating the kernel can cause the BeagleBone to have DNS problems. We can work around this by adding an extra nameserver to /etc/resolv.conf as follows,
+
+    cat <<EOF >>/etc/resolv.conf
+    nameserver 8.8.8.8
+    EOF
+
+Then go ahead and type,
 
     opkg update
 
@@ -162,7 +170,7 @@ then
     mkdir /home/root/tmp
     opkg -t /home/root/tmp upgrade
 
-This will take some time. You might want to go make a cup of coffee and maybe another grilled cheese sandwich.
+This will take some time. You might want to go make a cup of coffee and maybe another grilled cheese sandwich. After the upgrade is finished *reboot the BeagleBone* before proceeding, and reconnect.
 
 _NOTE: The BeagleBone Black is still under heavy development and as a result the repositories can be somewhat unstable. This stage can therefore sometimes generate a lot of errors depending on the state of the repositories._
 
