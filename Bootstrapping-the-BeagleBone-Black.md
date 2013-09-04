@@ -10,13 +10,13 @@ _NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A
 
 ## Installing the Operating System
 
-The main difference from the [Raspberry Pi](RaspberryPi.md) for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
+The main difference from the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
 
 ###Downloading the Operating System
 
 Download the [latest image](http://beagleboard.org/latest-images) of the Angstrom Distribution. You want the latest image for the BeagleBone Black, marked as eMMC flasher. 
 
-The image comes as a .xz file. You can install the XZ Utils which will let you unzip the compressed archive by using MacPorts or (Homebrew)[http://brew.sh].
+The image comes as a .xz file. You can install the XZ Utils which will let you unzip the compressed archive by using MacPorts or [Homebrew](http://brew.sh_.
 
     xz -d BBB-eMMC-flasher-2013.06.20.img.xz 
 
