@@ -99,12 +99,12 @@ The _pair_ message is sent when the implementation has not paired with the stewa
     { path              : '/api/v1/thing/pair/UUID'
     , requestID         : '1'
     , name              : '...'
-    , paringCode        : 'nnnnnn'
+    , pairingCode       : 'nnnnnn'
     }
 
 If the steward is configured to require a 'pairing code',
 then an administrator queries the 'place' actor to ascertain the current code and enters that into the implementation,
-which in turn sends it as the 'paringCode' parameter.
+which in turn sends it as the 'pairingCode' parameter.
 
 When the steward receives the _pair_ message,
 it sends a simple result containing information for future authentication:
