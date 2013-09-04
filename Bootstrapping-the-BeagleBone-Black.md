@@ -59,11 +59,11 @@ It will take anywhere from *30 to 45 minutes to flash the image* onto the on-boa
 
 The BeagleBone Black comes with both Network and Serial drivers for Mac OS X. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
 
-Plug the board into your computer using the USB cable, wait while the board boots. Open up the _BEAGLEBONE_ volume and click on the _START.htm_ file.
+Plug the board into your computer using the USB cable, wait while the board boots. Open up the _BEAGLEBONE_ volume and click on the _START.htm_ file, go to _Step #2_ in the file.
 
 ### Installing the Network Driver
 
-Go to _Step #2_ in the _START.htm_ file and grab the Network (HoRNDIS-rel4.pkg) driver file from the BeagleBone's mass storage device. Install the driver on your Mac by clicking on the _pkg_ file and following the instructions. 
+Grab the Network (HoRNDIS-rel4.pkg) driver file from the BeagleBone's mass storage device by clicking on the link in the _START.htm_ file. Install the driver on your Mac by clicking on the _pkg_ file and following the instructions. 
 
 After installation you should at this point be able to access the onboard web server of the BeagleBone Black over the USB cable by going to [http://192.168.7.2/](http://192.168.7.2/) in a browser.
 
@@ -71,13 +71,15 @@ _NOTE: In some cases you may not be able to directly access the board using SSH 
 
 ### Installing the FTDI Serial Driver
 
-Go to _Step #2_ in the _START.htm_ file and grab the Serial (FTDI_Ser.dmg) driver file from the BeagleBone's mass storage device. Install the driver on your Mac by opening the _dmg_ file and clicking on the enclosed _pkg_ file and following the instructions. 
+Grab the Serial (FTDI_Ser.dmg) driver file from the BeagleBone's mass storage device by clicking on the link in the _START.htm_ file. Install the driver on your Mac by opening the _dmg_ file and clicking on the enclosed _pkg_ file and following the instructions. 
 
 _NOTE: The enclosed driver is a patched version of the stock FTDI drivers. Even if you've installed FTDI serial drivers before you need to follow this step. The BeagleBone won't be accessible otherwise._
 
 ## Connecting to the BeagleBone Black
 
-There are four methods to connect to the board. When you connect to the board the default *root password is blank* so just hit return to login to the board.
+There are four methods to connect to the board: USB Serial, FTDI Serial, TCP over USB and Ethernet.
+
+*NOTE: When you connect to the board the default *root password is blank* so just hit return to login to the board.*
 
 ### Connecting via USB Serial
 
