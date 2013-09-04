@@ -151,7 +151,7 @@ If your router is capable you might want to configure it so that the BeagleBone'
 
 ##Updating the Operating System
 
-_NOTE: You must be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
+_NOTE: To update the Operating System you have be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
 
 Despite installing the latest image, we should upgrade the installed packages to the latest versions. Go ahead and login to BeagleBone via the local network.
 
@@ -180,7 +180,7 @@ The BeagleBone ships with no _ntp_ installed, and no battery backed up clock. Th
 
 We want to install _ntp_,
 
-    okpg install ntp
+    okpg install ntpd
 
 Next, find a NTP server that is close to your location. We need to do this as it is not a good idea to use a NTP root server. Go to [http://www.pool.ntp.org](http://www.pool.ntp.org) and find servers in your zone. I'm [in the United Kingdom](http://www.pool.ntp.org/zone/uk) so I want to use,
 
@@ -237,8 +237,6 @@ You now need to _reboot your BeagleBone_ to get _ntp_ working.
 
 ##Fixing Git
 
-_NOTE: You must be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
-
 You'll need to configure your Git identity before checking out the source otherwise things won't go smoothly,
 
     git config --global user.name "Alasdair Allan"
@@ -252,7 +250,7 @@ however there is also a problem with SSL connections and certificates for Git. G
 
 which should fix things and allow us to clone from _https_ repositories.
 
-_NOTE: This fix doesn't always seem to work depending on the state (updates/upgrades) of the OS at the time. It's possible that Git is using gnutls rather than openssl which is more fussy about the state of order of chained certificates in the certificates file, and I'm still poking around to see if I can get it in better order. If this doesn't work for you I'd recommend turing sslVerify off for now._
+_NOTE: This fix doesn't always seem to work depending on the state (updates/upgrades) of the OS at the time. It's possible that Git is using gnutls rather than openssl which is more fussy about the state of order of chained certificates in the certificates file, and I'm still poking around to see if I can get it in better order. If this doesn't work for you I'd recommend turing sslVerify off for now, although if you do so you should be aware of the security implications of doing so before proceeding._
 
 ##Installing the Python Compiler
 
