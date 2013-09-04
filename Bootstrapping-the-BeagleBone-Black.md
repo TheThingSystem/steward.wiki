@@ -98,7 +98,7 @@ Download the [latest image](http://beagleboard.org/latest-images) of the Angstro
 
 The image comes as a .xz file. You can install the XZ Utils which will let you unzip the compressed archive by using MacPorts or Homebrew.
 
-    xz -d BBB-eMMC-flasher-2013.05.27.img.xz 
+    xz -d BBB-eMMC-flasher-2013.06.20.img.xz 
 
 After decompression is should be around 3.4GB, so you will need a micro SD card at least 4GB in size to handle the image. Go ahead and insert the microSD card in its adaptor into your Macbook. 
 
@@ -109,15 +109,15 @@ Open up a Terminal window and type *df -h*, remember the device name for your mi
     devfs          206Ki  206Ki    0Bi   100%      714        0  100%   /dev
     map -hosts       0Bi    0Bi    0Bi   100%        0        0  100%   /net
     map auto_home    0Bi    0Bi    0Bi   100%        0        0  100%   /home
-    /dev/disk1s2    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
+    /dev/disk1s1    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
 
 Unmount the card,
 
-    sudo diskutil unmount /dev/disk1s2
+    sudo diskutil unmount /dev/disk1s1
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
 
-    sudo dd bs=1m if=BBB-eMMC-flasher-2013.05.27.img of=/dev/rdisk1
+    sudo dd bs=1m if=BBB-eMMC-flasher-2013.06.20.img of=/dev/rdisk1
 
 if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
 
@@ -127,7 +127,9 @@ Eject the card with the command,
 
 ###Flashing the BeagleBone Black
 
-Power the BeagleBone Black down and [locate the "User Boot" button](http://learn.adafruit.com/system/assets/assets/000/008/680/medium800/BeagleBoneBlack.jpeg). It's located on the top side of the board, directly above the micro SD card slot which is located on the reverse side along with the mini and micro USB sockets.
+![BeagleBone Black](images/beaglebone.black.jpg)
+
+Power the BeagleBone Black down and locate the "User Boot" button](http://learn.adafruit.com/system/assets/assets/000/008/680/medium800/BeagleBoneBlack.jpeg). It's located on the top side of the board, directly above the micro SD card slot which is located on the reverse side along with the mini and micro USB sockets.
 
 Insert the micro SD card in the slot and, whilst holding the "User Boot" button down, plug the board into mini-USB connector. Hold the button down until you see the bank of 4 LEDs light up for a few seconds. You can now release the button.
 
@@ -474,4 +476,3 @@ and reboot the board, or restart _connman_ to get it to update to use the new se
     systemctl restart connman.service
 
 After a few seconds, or on reboot after you've logged back into the board, you should see something like this when you type _ifconfig wlan0_,
-
