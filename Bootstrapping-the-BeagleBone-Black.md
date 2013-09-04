@@ -4,7 +4,7 @@ The board should boot and you should see a solid blue light next to the 5V power
 
 Open up the mass storage device and click on the _START.htm_ file to open it in a browser. You should probably read through this file to familiarise yourself with the BeagleBone's capabilities.
 
-_NOTE: The port on the opposite side of the board from the full sized USB-A jack is a mini-HDMI jack, not a micro USB port as it might appear at first glance._
+_NOTE: Despite appearing similar the port on the opposite side of the board from the full sized USB-A jack is a mini-HDMI port, not a micro USB port as it might appear at first glance. You should use the mini USB port on the underside of the board to connect the BeagleBone to your computer._
 
 _NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A, 2.1mm, center positive. The power supply is not supplied with the board. However if you are going to configure the board to use a WiFi adaptor you should use a supply with a 2A rating otherwise you'll get intermittent crashes due to brown outs._
 
