@@ -184,7 +184,7 @@ After building and installing the steward go into the _stewart/node_modules_ sub
     cd noble
     npm install -l
 
-to get the latest version which supports Linux and BlueZ 5.x.
+to get the latest version which supports Linux.
 
 ### No Bluetooth LE Dongle?
 
@@ -386,11 +386,11 @@ IOpen up a Terminal window and type *df -h*, remember the device name for your S
     devfs          206Ki  206Ki    0Bi   100%      714        0  100%   /dev
     map -hosts       0Bi    0Bi    0Bi   100%        0        0  100%   /net
     map auto_home    0Bi    0Bi    0Bi   100%        0        0  100%   /home
-    /dev/disk1s2    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
+    /dev/disk1s1    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
 
 Unmount the card,
 
-    sudo diskutil unmount /dev/disk1s2
+    sudo diskutil unmount /dev/disk1s1
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your Desktop folder and type
 
