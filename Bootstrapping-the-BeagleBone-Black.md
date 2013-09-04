@@ -153,7 +153,7 @@ If your router is capable you might want to configure it so that the BeagleBone'
 
 ##Updating the Operating System
 
-_NOTE: To update the Operating System you have be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
+**NOTE: To update the Operating System you have be connected using the local network method (using an Ethernet cable), otherwise the BeagleBone won't be able to reach the Internet to download new software.**
 
 Despite installing the latest image, we should upgrade the installed packages to the latest versions. Go ahead and login to BeagleBone via the local network.
 
