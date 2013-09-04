@@ -8,86 +8,6 @@ _NOTE: The port on the opposite side of the board from the full sized USB-A jack
 
 _NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A, 2.1mm, center positive. The power supply is not supplied with the board. However if you are going to configure the board to use a WiFi adaptor you should use a supply with a 2A rating otherwise you'll get intermittent crashes due to brown outs._
 
-## Installing the Drivers
-
-The BeagleBone Black comes with both Network and Serial drivers for Mac OS X. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
-
-### Installing the Network Driver
-
-Go to _Step #2_ in the _START.htm_ file and grab the Network (HoRNDIS-rel4.pkg) driver file from the BeagleBone's mass storage device.
-
-Install the driver on your Mac by clicking on the _pkg_ file and following the instructions. 
-
-After installation you should at this point be able to access the onboard web server of the BeagleBone Black over the USB cable by going to [http://192.168.7.2/](http://192.168.7.2/) in a browser.
-
-_NOTE: Unfortunately we can't necessarily directly access the board using SSH at this point. There seems to be something in the stock image that causes some boards to fail to bring up the SSH server properly._
-
-### Installing the FTDI Serial Driver
-
-It's possible that the Serial Driver (_FTDI_Ser.dmg_) file provided with the BeagleBone Black is not up to date or is just broken, however it does not install correctly. 
-
-The solution is [download the latest 2.2.18 drivers](http://www.ftdichip.com/Drivers/VCP/MacOSX/FTDIUSBSerialDriver_v2_2_18.dmg) and install the driver with support for OS X 10.4 - 10.7, and then hand edit a kernel extension configuration file.
-
-Open the /System/Library/Extensions/FTDIUSBSerialDriver.kext/Contents/Info.plist file in an editor, and inside the <IOKitPersonalities> dictionary add the following definitions,
-
-		<key>BeagleBone XDS100v2 JTAG</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.FTDI.driver.FTDIUSBSerialDriver</string>
-			<key>IOClass</key>
-			<string>FTDIUSBSerialDriver</string>
-			<key>IOProviderClass</key>
-			<string>IOUSBInterface</string>
-			<key>bConfigurationValue</key>
-			<integer>1</integer>
-			<key>bInterfaceNumber</key>
-			<integer>0</integer>
-			<key>idProduct</key>
-			<integer>42704</integer>
-			<key>idVendor</key>
-			<integer>1027</integer>
-		</dict>
-		<key>BeagleBone XDS100v2 Serial</key>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.FTDI.driver.FTDIUSBSerialDriver</string>
-			<key>IOClass</key>
-			<string>FTDIUSBSerialDriver</string>
-			<key>IOProviderClass</key>
-			<string>IOUSBInterface</string>
-			<key>bConfigurationValue</key>
-			<integer>1</integer>
-			<key>bInterfaceNumber</key>
-			<integer>1</integer>
-			<key>idProduct</key>
-			<integer>42704</integer>
-			<key>idVendor</key>
-			<integer>1027</integer>
-		</dict>
-
-While it's theoretically possible to go ahead and unload and reload the kernel extension using the following commends,
-
-    sudo kextunload -b com.FTDI.driver.FTDIUSBSerialDriver
-    sudo kextload -b com.FTDI.driver.FTDIUSBSerialDriver
-
-it's probably that the system isn't going to let you do that at this point,
-
-    (kernel) Can't unload kext com.FTDI.driver.FTDIUSBSerialDriver; classes have instances:
-    (kernel)     Kext com.FTDI.driver.FTDIUSBSerialDriver class FTDIUSBSerialDriver has 2 instances.
-    Failed to unload com.FTDI.driver.FTDIUSBSerialDriver - (libkern/kext) kext is in use or retained (cannot unload).
-
-and you'll have to *reboot your Mac* to reload the driver.
-
-Once you've done so you enter,
-
-    kextstat -l | grep FTDI
-
-in the terminal, you should see something like this,
-
-    125    0 0xffffff7f81b6c000 0x8000     0x8000     com.FTDI.driver.FTDIUSBSerialDriver (2.2.18) <124 33 5 4 3 1>
-
-which indicates that the driver has loaded correctly.
-
 ## Installing the Operating System
 
 The main difference from the [Raspberry Pi](RaspberryPi.md) for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
@@ -135,6 +55,26 @@ Insert the micro SD card in the slot and, whilst holding the "User Boot" button 
 
 It will take anywhere from *30 to 45 minutes to flash the image* onto the on-board flash storage. Once done, the bank of 4 LEDs near the Ethernet jack will all light up and stay lit up. Power down the board at this point.
 
+## Installing the Drivers
+
+The BeagleBone Black comes with both Network and Serial drivers for Mac OS X. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
+
+Plug the board into your computer using the USB cable, wait while the board boots. Open up the _BEAGLEBONE_ volume and click on the _START.htm_ file.
+
+### Installing the Network Driver
+
+Go to _Step #2_ in the _START.htm_ file and grab the Network (HoRNDIS-rel4.pkg) driver file from the BeagleBone's mass storage device. Install the driver on your Mac by clicking on the _pkg_ file and following the instructions. 
+
+After installation you should at this point be able to access the onboard web server of the BeagleBone Black over the USB cable by going to [http://192.168.7.2/](http://192.168.7.2/) in a browser.
+
+_NOTE: In some cases you may not be able to directly access the board using SSH at this point. There seems to be a problem in some versions of the stock image that causes some boards to fail to bring up the SSH server properly._
+
+### Installing the FTDI Serial Driver
+
+Go to _Step #2_ in the _START.htm_ file and grab the Serial (FTDI_Ser.dmg) driver file from the BeagleBone's mass storage device. Install the driver on your Mac by opening the _dmg_ file and clicking on the enclosed _pkg_ file and following the instructions. 
+
+_NOTE: The enclosed driver is a patched version of the stock FTDI drivers. Even if you've installed FTDI serial drivers before you need to follow this step. The BeagleBone won't be accessible otherwise._
+
 ## Connecting to the BeagleBone Black
 
 There are four methods to connect to the board. When you connect to the board the default *root password is blank* so just hit return to login to the board.
@@ -143,13 +83,19 @@ There are four methods to connect to the board. When you connect to the board th
 
 Several _/dev/tty.usbmodem*_ devices should be present when the board is plugged in via the mini-USB cable.
 
-Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) or a similar program and you can connect to your board at 115,200 8-N-1 (Local Echo should be off) on one of these ttys offered by the board. Of the three offered by the board,
+![Cool Term](images/cool.term.1.jpg)
 
-    crw-rw-rw-  1 root  wheel   18,   8 31 May 20:14 /dev/tty.usbmodem401211
-    crw-rw-rw-  1 root  wheel   18,  16 31 May 21:43 /dev/tty.usbmodem401213
-    crw-rw-rw-  1 root  wheel   18,  14 31 May 21:43 /dev/tty.usbmodem7
+Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) or a similar program and you can connect to your board at 115,200 8-N-1 (Local Echo should be off) on one of these ttys offered by the board. Of the five offered by the board,
 
-only _/dev/tty.usbmodem401213_ connected for me. Your milage may vary at this point.
+    crw-rw-rw-  1 root  wheel   18,  22  4 Sep 22:43 /dev/tty.usbmodem11
+    crw-rw-rw-  1 root  wheel   18,   8  4 Sep 20:11 /dev/tty.usbmodem1d111
+    crw-rw-rw-  1 root  wheel   18,  24  4 Sep 22:43 /dev/tty.usbmodem1d113
+    crw-rw-rw-  1 root  wheel   18,  12  4 Sep 20:12 /dev/tty.usbmodem6
+    crw-rw-rw-  1 root  wheel   18,  18  4 Sep 20:14 /dev/tty.usbmodem9
+
+only _/dev/tty.usbmodem1d113_ connected for me. Your milage may vary at this point.
+
+![Cool Term](images/cool.term.2.jpg)
 
 ### Connecting via FTDI Serial
 
