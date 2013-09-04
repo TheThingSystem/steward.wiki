@@ -16,7 +16,7 @@ The main difference from the [Raspberry Pi](RaspberryPi.md) for setup is that th
 
 Download the [latest image](http://beagleboard.org/latest-images) of the Angstrom Distribution. You want the latest image for the BeagleBone Black, marked as eMMC flasher. 
 
-The image comes as a .xz file. You can install the XZ Utils which will let you unzip the compressed archive by using MacPorts or Homebrew.
+The image comes as a .xz file. You can install the XZ Utils which will let you unzip the compressed archive by using MacPorts or (Homebrew)[http://brew.sh].
 
     xz -d BBB-eMMC-flasher-2013.06.20.img.xz 
 
