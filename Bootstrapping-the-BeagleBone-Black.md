@@ -149,9 +149,24 @@ Plug an Ethernet cable into the jack on the board. After a moment the two lights
 
 If your router is capable you might want to configure it so that the BeagleBone's IP address is fixed in future and that it's got a local name that you can use rather than a raw IP address.
 
-##Enabling NTP
+##Updating the Operating System
 
 _NOTE: You must be connected using the local network method, otherwise the BeagleBone won't be able to reach the Internet to download new software._
+
+Despite installing the latest image, we should upgrade the installed packages to the latest versions. Login to BeagleBone via the local network and type,
+
+    opkg update
+
+then
+
+    mkdir /home/root/tmp
+    opkg -t /home/root/tmp upgrade
+
+This will take some time. You might want to go make a cup of coffee and maybe another grilled cheese sandwich.
+
+_NOTE: The BeagleBone Black is still under heavy development and as a result the repositories can be somewhat unstable. This stage can therefore sometimes generate a lot of errors depending on the state of the repositories._
+
+##Enabling NTP
 
 The BeagleBone ships with no _ntp_ installed, and no battery backed up clock. That means that the date is set on boot to Jan 1 2000. This causes all sort of problems, including making SSL certificates invalid.
 
@@ -277,20 +292,6 @@ make our version of Node the default
 
     nvm alias default v0.10.12
 
-##Updating the Operating System
-
-Despite installing the latest image, we should upgrade the installed packages to the latest versions. Login to BeagleBone via the local network and type,
-
-    opkg update
-
-then
-
-    mkdir /home/root/tmp
-    opkg -t /home/root/tmp upgrade
-
-This will take some time. You might want to go make a cup of coffee and maybe another grilled cheese sandwich.
-
-_NOTE: This can sometimes generate a lot of errors. About one time in five the board will be unbootable after the update depending on the state of the remote repositories. Unfortunately without this step you will be unable to install the additional dependencies necessary for the Javascript libraries needed by the steward._
 
 ##Installing Other Dependances
 
