@@ -302,16 +302,34 @@ make our version of Node the default
 
     nvm alias default v0.10.12
 
+##Installing Avahi Daemon
+
+_NOTE: If you get an error "dns_sd.h: No such file or directory" then you need to build and install Avahi from source._
+
+While the BeagleBone comes with the Avahi Daemon and libraries installed, the compatibility layer we need for the node _mdns_ package isn't present, and unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] isn't available as a package. We'll need to download and install this from source.
+
+Grab the latest version from the [Avahi site](http://avahi.org), at the time of writing this was [0.6.31](http://avahi.org/download/avahi-0.6.31.tar.gz) and go ahead and compile it.
+
+    wget http://avahi.org/download/avahi-0.6.31.tar.gz
+    tar -zxvf avahi-0.6.31.tar.gz
+    cd avahi-0.6.31
+    ./configure
+    make
 
 ##Installing Other Dependances
 
-We'll also need some other libraries that aren't installed by default in on the Pi. You should go ahead and install these now,
+We'll also need some other libraries that aren't installed by default in on the BeagleBone. You should go ahead and install these now,
 
- --------- GOT HERE ----------
+    opkg install libpcap-dev
+    opkg install avahi-discover
 
-_I'm currently attempting to get libpcap-dev to install without a lot of success. This is the first of a very long list of third party libraries we'll need before I even attempt a steward installation._
+Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]], the stock BlueZ installed on the BeagleBone is 4.101. This is the version we need for the [noble](https://github.com/sandeepmistry/noble) library used by the steward, so no special steps are needed to install BlueZ on the BeagleBone
 
- --------- GOT HERE ----------
+_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem._
+
+##Installing the Steward
+
+
 
 #Appendix - Configuring WiFi
 
