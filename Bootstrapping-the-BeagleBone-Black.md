@@ -304,7 +304,7 @@ make our version of Node the default
 
 ##Installing Avahi Daemon
 
-_NOTE: If you get an error "dns_sd.h: No such file or directory" then you need to build and install Avahi from source._
+then you need to build and install Avahi from source._
 
 While the BeagleBone comes with the Avahi Daemon and libraries installed, the compatibility layer we need for the node _mdns_ package isn't present, and unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] isn't available as a package. We'll need to download and install this from source.
 
@@ -321,15 +321,46 @@ Grab the latest version from the [Avahi site](http://avahi.org), at the time of 
 We'll also need some other libraries that aren't installed by default in on the BeagleBone. You should go ahead and install these now,
 
     opkg install libpcap-dev
-    opkg install avahi-discover
+    opkg install sqlite3
 
 Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]], the stock BlueZ installed on the BeagleBone is 4.101. This is the version we need for the [noble](https://github.com/sandeepmistry/noble) library used by the steward, so no special steps are needed to install BlueZ on the BeagleBone
 
-_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem._
+_NOTE: You may get a post install error for the "bonescript" package. We can probably ignore this problem for now as we ._
 
 ##Installing the Steward
 
+Check out the steward from its Git repository,
 
+    git clone https://github.com/TheThingSystem/steward.git
+    cd steward/steward
+
+Delete the node_modules directory if it exists, as the depending on the last build these may be for OS X,
+
+    rm -rf node_modules
+
+As the node.js _mdns_ package currently doesn't build on the BeagleBone Black due to [issues with the _avahi-compat_ package](https://github.com/agnat/node_mdns/issues/73). Go ahead and edit the _package.json_ file in your favourite editor and remove the lines that says,
+
+        , "mdns"                : "git://github.com/TheThingSystem/node_mdns.git"
+        , "eureka-dongle"       : "git://github.com/TheThingSystem/eureka-dongle.git"
+        , "airplay"             : "git://github.com/TheThingSystem/node-airplay.git"
+
+this is the _mdns_ package itself, and the packages for the [Chromecast](https://github.com/TheThingSystem/eureka-dongle) and the [Apple TV](https://github.com/benvanik/node-airplay) which need _mdns_ to function correctly.
+
+However _mdns_ support removes some other third party modules that would normally be installed as dependences but that are also needed by the steward to run, you'll therefore need to add in the following lines into the _package.json_ file,
+
+        , "pkginfo"             : "0.3.0"
+        , "underscore"          : "1.5.1"
+        , "cycle"               : "1.0.2"
+        , "colors"              : "0.6.2"
+        , "async"               : "0.2.9"
+  
+The go ahead and build and install the libraries,
+
+    npm install -l
+
+_NOTE: If you get an error "dns_sd.h: No such file or directory" error at this stage you have forgotten to  remove the mdns module from the package.json file._
+
+This will definitely take a while. Go make coffee.
 
 #Appendix - Configuring WiFi
 
