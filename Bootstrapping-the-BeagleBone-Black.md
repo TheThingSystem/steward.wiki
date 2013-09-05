@@ -182,7 +182,7 @@ The BeagleBone ships with no _ntp_ installed, and no battery backed up clock. Th
 
 We want to install _ntp_,
 
-    okpg install ntpd
+    okpg install ntp
 
 Next, find a NTP server that is close to your location. We need to do this as it is not a good idea to use a NTP root server. Go to [http://www.pool.ntp.org](http://www.pool.ntp.org) and find servers in your zone. I'm [in the United Kingdom](http://www.pool.ntp.org/zone/uk) so I want to use,
 
@@ -235,7 +235,7 @@ to read
 
 since the BeagleBone doesn't have a time-of-year (TOY) chip to maintain the time during periods when the power is off, and if we don't do this _ntp_ would assume something is terribly wrong and shuts itself down.
 
-You now need to _reboot your BeagleBone_ to get _ntp_ working.
+You now need to restart your BeagleBone_ to get _ntp_ working.
 
 ##Fixing Git
 
@@ -261,6 +261,8 @@ The BeagleBone doesn't come with the Python compiler, which is need for Node to 
     opkg install python-compiler
 
 before continuing.
+
+_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem._
 
 ##Installing Node.js
 
