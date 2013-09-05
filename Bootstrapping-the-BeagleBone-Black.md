@@ -302,6 +302,16 @@ make our version of Node the default
 
     nvm alias default v0.10.12
 
+##Installing node-gyp
+
+We might also need node-gyp the Node.js native addon build tool
+
+    git clone https://github.com/TooTallNate/node-gyp.git
+    cd node-gyp
+    npm install -g node-gyp
+
+this will be needed if we run into problems and need to rebuild any add on modules with code changes.
+
 ##Installing Other Dependances
 
 We'll also need some other libraries that aren't installed by default in on the BeagleBone. You should go ahead and install these now,
