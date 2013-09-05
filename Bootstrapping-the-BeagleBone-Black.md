@@ -277,7 +277,7 @@ change directory and switch to v0.10.12 release.
 
 Now go ahead and build,
 
-    ./configure
+   ./configure --without-snapshot
     make
 
 This will take a long time, so go make a coffee or a toasted sandwich.
