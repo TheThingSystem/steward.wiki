@@ -1,5 +1,3 @@
-![Protocol Diagram](images/rendezvous.protocol.png)
-
 The protocols is outlined below:
 
 1. The rendezvous server resides at a well-known location in the Internet, e.g.,
