@@ -302,20 +302,6 @@ make our version of Node the default
 
     nvm alias default v0.10.12
 
-##Installing Avahi Daemon
-
-then you need to build and install Avahi from source._
-
-While the BeagleBone comes with the Avahi Daemon and libraries installed, the compatibility layer we need for the node _mdns_ package isn't present, and unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] isn't available as a package. We'll need to download and install this from source.
-
-Grab the latest version from the [Avahi site](http://avahi.org), at the time of writing this was [0.6.31](http://avahi.org/download/avahi-0.6.31.tar.gz) and go ahead and compile it.
-
-    wget http://avahi.org/download/avahi-0.6.31.tar.gz
-    tar -zxvf avahi-0.6.31.tar.gz
-    cd avahi-0.6.31
-    ./configure
-    make
-
 ##Installing Other Dependances
 
 We'll also need some other libraries that aren't installed by default in on the BeagleBone. You should go ahead and install these now,
