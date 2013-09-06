@@ -2,75 +2,63 @@ The protocols is outlined below:
 
 1. The rendezvous server resides at a well-known location in the Internet, e.g.,
 
-        https://rendezvous.example.com/
+        https://rendez.example.com/
 
 2. The hidden server establishes an HTTPS connection to the rendezvous server,
-and authenticates using the CONNECT method, e.g.,
+and uses TOTP to authenticate itself.
 
-        CONNECT uuid:ID?response=TKN HTTP/1.1
+        PUT /register/LABEL HTTP/1.1
+        Host: rendez.example.com
+        Authorization: TOTP username="ID", response="TKN"
 
     where 'ID' is administratively assigned by the provider of the rendezvous server,
 and TKN is a one-time authentication token.
 
-3. If the hidden server successfully authenticates itself,
-then the rendezvous server sends:
+3. If the hidden server successfully authenticates itself using 'ID' and 'TKN',
+and if the hidden server is authorized to use 'LABEL',
+then the rendezvous server listens on IP address 'a.b.c.d' for port 'p' and sends:
 
         HTTP/1.1 200 OK
+        Content-Type: text/plain
 
-    and waits for an (eventual) rendezvous with the mobile client.
+        a.b.c.d:p
+
+    and closes the connection.
 (If an error occurs, the rendezvous server returns a 4xx or 5xx response and closes the connection.)
 
-    Similarly,
-the hidden server, upon receiving the 200 response,
-waits for a subsequent HTTP request from the mobile client over the connection.
+    The hidden server, upon receiving the 200 response,
+immediately establishes a TCP connection to IP address 'a.b.c.d' port 'p',
+and waits for activity on that connection
 In the interim,
 if the connection fails,
-the hidden server retries accordingly.
+the hidden server retries Step 2 accordingly.
+The rendezvous server will accept at most one connection to IP address 'a.b.c.d' port 'p'.
+
+    Instead of a 200, 4xx, or 5xx code, the rendezvous server might return a 3xx code.
+In that case, the hidden server should process the redirect appropriately.
 
 4. The mobile client establishes an HTTPS connection to the rendezvous server, e.g.,
 
-        https://rendezvous.example.com/...
-
-    and gets back a request for digest authentication from the rendezvous server:
-
-        HTTP/1.1 401
-        WWW-Authenticate: Digest realm="rendezvous"
-                          , qop="auth, auth-int"
-                          , nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093"
-                          , opaque="5ccc069c403ebaf9f0171e9517f40e41"
-
-    and the mobile client responds using the hidden server's UUID as the username with any password:
-
-        GET /... HTTP/1.1
-        Host: ...
-        Connection: keep-alive
-        Authorization: Digest username="ID"
-                       , realm="rendezvous"
-                       , qop=auth
-                       , nonce="dcd98b7102dd2f0e8b11d0f600bfb0c093"
-                       , opaque="5ccc069c403ebaf9f0171e9517f40e41"
-                       , ...
-
-    (Yes, the HTTP-specific protocol misuses HTTP's
-[digest authentication](http://en.wikipedia.org/wiki/Digest_authentication) header to identify the hidden server.)
+        https://LABEL.vous.example.com/...
 
 5. If a hidden server with that identity is registered,
-then the rendezvous server sends the mobile client's second HTTP request over the connection to the hidden server,
-but without the 'Authentication' header.
-(Otherwise, the rendezvous server returns a 4xx or 5xx response and closes the connection.)
+then the rendezvous server listens on IP address 'a.b.c.d' for port 'q' and sends a 307 redirection:
 
-6. Upon receiving the HTTP request,
-in addition to processing any data on the connection,
-the hidden server may make another HTTPS connection to the rendezvous server.
-(In this fashion,
-the hidden server should always have something waiting for the next mobile client connection.)
+        HTTP/1.1 307
+        Location: https://a.b.c.d:q
 
-7. Regardless:
+    The mobile client, upon receiving the 307 response,
+immediately establishes a TCP connection to IP address 'a.b.c.d' port 'q' and then begins sending traffic.
+(If an error occurs, the rendezvous server returns a 4xx or 5xx response and closes the connection.)
+The rendezvous server will accept multiple connections to IP address 'a.b.c.d' port 'p'.
 
- * any data written from one socket is written to the other; and,
+6. The hidden server, in addition to processing any data on the connection,
+may make additional HTTPS connections to the rendezvous server (cf., Step 2).
+In this fashion,
+the hidden server should always have something waiting for the next mobile client connection.
 
- * if either socket is closed, the other socket is also closed.
+7. Regardless, the rendezvous server simply copies octets from one connection to the other.
 
 Pictorially:
 
-![Rendezvous Protocol Diagram](http://invisible.net/thing/rendezvous.protocol.png)
+![Rendezvous Protocol Diagram](images/rendezvous.protocol.png)
