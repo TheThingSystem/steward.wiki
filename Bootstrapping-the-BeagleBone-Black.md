@@ -377,22 +377,6 @@ Since we've disabled _mdns_ and removed support for both the Apple TV and Chrome
     exports.start = function() {};
     return;
 
-##Checking Bluetooth LE status
-
-If you chose to install BlueZ 4.x via apt-get, and so long as your Bluetooth LE USB adaptor was plugged into your Pi when you installed BlueZ, the Pi will be automatically configured to start Bluetooth. Bluetooth should be running, type
-
-    hciconfig
-
-at the prompt and you should see something like this,
-
-    hci0:	Type: BR/EDR  Bus: USB
-    	    BD Address: 00:02:72:3F:52:DC  ACL MTU: 1021:8  SCO MTU: 64:1
-	    UP RUNNING PSCAN 
-	    RX bytes:1289 acl:0 sco:0 events:51 errors:0
-	    TX bytes:1194 acl:0 sco:0 commands:51 errors:0
-
-if you don't you don't you have a problem, and may need to bail out to BlueZ 5.x, see the manual instructions above. However before doing this you should attempt to manually start the Bluetooth services as below.
-
 ###Manually starting Bluetooth LE
 
 Make sure your Bluetooth 4.0 USB adaptor is plugged into the Pi, then type
@@ -425,13 +409,11 @@ OfflineMode=false
    Enable=true
 
 
-
-
-restart _connman_ using _systemctl_,
+The go ahead and restart _connman_ using _systemctl_,
 
     systemctl restart connman.service
 
-or reboot your BeagleBone to restart the service.
+or alternatively reboot your BeagleBone to restart the service.
 
 To bring it up you can issue the following command,
 
@@ -461,14 +443,11 @@ and you should see any Bluetooth LE peripherals that are within range, e.g.
 
 Hit ^C to stop the scan. You can now start the _bluetoothd_ daemon by typing,
 
-    sudo bluetoothd
+    bluetoothd
 
 or if you want to attach the log interface to the current console do this with,
 
-    sudo bluetoothd -n
-
-_NOTE: If you have installed BlueZ 5.x then bluetoothd is located in /usr/local/libexec/bluetooth/._
-
+    bluetoothd -n
 
 ##Instructions for starting the Steward
 
