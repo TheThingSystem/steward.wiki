@@ -8,6 +8,10 @@ If you want to install the _steward_ from source you should follow the appropria
 
 * Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
 
+The _steward_ is also mostly functional, but without _mdns_ capability on the following platform,
+
+* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
+
 ## Disk images
 
 There is a [raw disk disk image available for the Raspberry Pi](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) based around the latest version of Raspbian. You will need a 4GB SD card.
