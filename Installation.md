@@ -45,9 +45,11 @@ The _steward_ should automatically start at boot time.
 
 ##Other platforms
 
-The _steward_ is currently being tested on the other platforms, including the [[BeagleBone|Bootstrapping-the-BeagleBone]]. Partial instructions for these new platforms exist but aren't guaranteed to work:
+The _steward_ is currently being tested on the other platforms, including the [[BeagleBone|Bootstrapping-the-BeagleBone]]. The _steward_ is also mostly functional, but without _mdns_ capability on,
 
 * [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
+
+Additionally partial instructions for these new platforms exist but aren't guaranteed to work:
 
 * [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
 
