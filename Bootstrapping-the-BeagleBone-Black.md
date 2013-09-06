@@ -262,7 +262,7 @@ The BeagleBone doesn't come with the Python compiler, which is need for Node to 
 
 before continuing.
 
-_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem._
+_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem for now as we aren't using bonescript._
 
 ##Installing Node.js
 
@@ -321,7 +321,7 @@ We'll also need some other libraries that aren't installed by default in on the 
 
 Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]], the stock BlueZ installed on the BeagleBone is 4.101. This is the version we need for the [noble](https://github.com/sandeepmistry/noble) library used by the steward, so no special steps are needed to install BlueZ on the BeagleBone
 
-_NOTE: You may get a post install error for the "bonescript" package. We can probably ignore this problem for now as we ._
+_NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem for now as we aren't using bonescript._
 
 ##Installing the Steward
 
