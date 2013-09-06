@@ -73,4 +73,4 @@ the hidden server should always have something waiting for the next mobile clien
 
 Pictorially:
 
-![Rendezvous Protocol Diagram](images/rendezvous.protocol.new.png)
+![Rendezvous Protocol Diagram](http://invisible.net/thing/rendezvous.protocol.png)
