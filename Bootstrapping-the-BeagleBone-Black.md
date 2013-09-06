@@ -377,7 +377,30 @@ Since we've disabled _mdns_ and removed support for both the Apple TV and Chrome
     exports.start = function() {};
     return;
 
-###Manually starting Bluetooth LE
+###Starting Bluetooth LE
+
+Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] the BeagleBone Black comes with BlueZ 4.101 installed. However by default the _connman_ service on the BeagleBone is set up to stop you bringing your Bluetooth device up, you'll need to edit the _/var/lib/connman/settings_ file to enable Bluetooth,
+
+    [global]
+    Timeservers=0.angstrom.pool.ntp.org;1.angstrom.pool.ntp.org;2.angstrom.pool.ntp.org;3.angstrom.pool.ntp.org
+OfflineMode=false
+
+    [Wired]
+    Enable=true
+
+    [WiFi]
+    Enable=true
+
+    [Bluetooth]
+    Enable=true
+
+The go ahead and restart _connman_ using _systemctl_,
+
+    systemctl restart connman.service
+
+or alternatively reboot your BeagleBone to restart the service.
+
+####Manually starting the bluetooth deamon
 
 Make sure your Bluetooth 4.0 USB adaptor is plugged into the Pi, then type
 
@@ -391,31 +414,7 @@ you should see something like this,
 	     RX bytes:467 acl:0 sco:0 events:18 errors:0
 	     TX bytes:317 acl:0 sco:0 commands:18 errors:0
 
-This shows that the device is in a down state. 
-
-By default the _connman_ service on the BeagleBone is set up to stop you bringing your Bluetooth device up, you'll need to edit the _/var/lib/connman/settings_ file to enable Bluetooth,
-
-    [global]
-    Timeservers=0.angstrom.pool.ntp.org;1.angstrom.pool.ntp.org;2.angstrom.pool.ntp.org;3.angstrom.pool.ntp.org
-OfflineMode=false
-
-   [Wired]
-   Enable=true
-
-   [WiFi]
-   Enable=true
-
-   [Bluetooth]
-   Enable=true
-
-
-The go ahead and restart _connman_ using _systemctl_,
-
-    systemctl restart connman.service
-
-or alternatively reboot your BeagleBone to restart the service.
-
-To bring it up you can issue the following command,
+This shows that the device is in a down state. To bring it up you can issue the following command,
 
     sudo hciconfig hci0 up
 
