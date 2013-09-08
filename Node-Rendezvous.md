@@ -4,8 +4,6 @@ It is used by the _steward_ software for this purpose, however it is not tied to
 
 ##Protocol
 
-![Protocol Diagram](images/rendezvous.protocol.png)
-
 The hidden server uses HTTPS and the *CONNECT* method both to authenticate itself and wait for a rendezvous.
 The mobile client establishes an HTTPS connection to the rendezvous server, and specifies the identity of the hidden server. At this point the rendezvous server moves the octets back-and-forth.
 
