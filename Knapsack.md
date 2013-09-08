@@ -29,6 +29,8 @@ These require the RFXrec433 gateway:
 
 ### [insteon/smartlinc](http://www.insteon.com/2412N-smartlinc-central-controller.html) - _need more devices to integrate_
 
+### [koubachi/cloud](http://koubachi.com) - _complete_
+
 ### [nest/cloud](http://nest.com) - _complete_
 
 ### [netatmo/cloud](http://www.netatmo.com) - _complete_
@@ -45,8 +47,6 @@ These require the RFXrec433 gateway:
 ### [text/xively](http://xively.com) - _complete_
 
 ### [text/prowl](http://www.prowlapp.com) - _complete_
-
-### text/status - _internal use_
 
 
 ## /device/lighting
@@ -71,7 +71,7 @@ The API will report "track" information only if the API was used to play the med
 
 ### [chromecast/video](http://www.google.com/chromecast) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
 
-### [roku/video](http://www.roku.com) - _non-functional_ - thank you [@tmpvar](https://github.com/tmpvar)!
+### [roku/video](http://www.roku.com) - _non-functional_ - thank you [@tmpvar](https://github.com/tmpvar) for verifying this!
 The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doing").
 
 ### [sonos/audio](http://www.sonos.com/system) - _complete_
@@ -88,7 +88,7 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ### [fob/inrange](http://www.usa.philips.com/c/App-enhanced-accessories/for-iphone-5-4s-the-new-ipad-aea1000_00/prd/en/) - _complete_
 
-### fob - any kind of BLE presence device.
+### fob - any kind of BLE presence device
 
 
 ## /device/sensor

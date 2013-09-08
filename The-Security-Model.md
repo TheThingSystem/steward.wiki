@@ -10,7 +10,7 @@ Bearing that firmly in the front of your mind, here are the basics:
 
     * This is included as a failsafe feature. If you lose all access tokens &#8212; physical or virtual &#8212; you can still access the console applications via a browser running on the box.
 
-    * You may be tempted to provide a tunnel to the loopback interface. If you feel you must do so, please make it an ssh tunnel that requires public-key (not password) authentication. However we don't this it's a good idea and we'd advise you not to implement such a tunnel.
+    * You may be tempted to provide a tunnel to the loopback interface. If you feel you must do so, please make it an ssh tunnel that requires public-key (not password) authentication. However we don't believe that this it's a good idea and we'd advise you not to implement such a tunnel.
 
 * If you connect to the steward via another interface, you must encrypt. The steward has a self-signed certificate that it used for authenticated traffic. However, once a client is registered with the steward,
 it downloads a _privacy package_ containing keys specific to the steward/client pairing.
