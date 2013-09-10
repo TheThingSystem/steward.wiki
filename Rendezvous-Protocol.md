@@ -1,4 +1,6 @@
-The protocols is outlined below:
+![Rendezvous Protocol Diagram](images/rendezvous.protocol.png)
+
+The protocol is outlined below:
 
 1. The rendezvous server resides at a well-known location in the Internet, e.g.,
 
@@ -58,7 +60,3 @@ In this fashion,
 the hidden server should always have something waiting for the next mobile client connection.
 
 7. Regardless, the rendezvous server simply copies octets from one connection to the other.
-
-Pictorially:
-
-![Rendezvous Protocol Diagram](images/rendezvous.protocol.png)
