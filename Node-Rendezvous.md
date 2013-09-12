@@ -1,4 +1,4 @@
-The [_node-rendezvous_](https://github.com/TheThingSystem/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/TheThingSystem/node-rendezvous)
+The [_node-rendezvous_](https://github.com/TheThingSystem/node-rendezvous) package is a general purpose stand-alone package allowing rendezvous for 'hidden servers' (behind firewalls/NATs) and 'mobile clients' using a third-party service. The source code is [available on GitHub](https://github.com/TheThingSystem/node-rendezvous2)
 
 It is used by the _steward_ software for this purpose, however it is not tied to the _steward_ code base. The package implements an HTTP-specific protocol that will allow an HTTP connection from the mobile client to the hidden server.
 
@@ -30,7 +30,4 @@ This knowledge and trust is determined by out-of-band means.
 If a hidden server is responding for a particular UUID,
 then amy mobile client knowing the UUID is allowed to initiate a connection to that hidden server.
 
-4. __Most importantly:__ it is the responsibility of the hidden server to authenticate the mobile client once the rendezvous occurs.
-
-Although there are many well-reasoned arguments as to why hiding behind a firewall is a bad thing,
-please do not negate the one good thing about being behind a firewall or NAT!
+4. __Most importantly:__ it is the responsibility of the hidden server to authenticate the mobile client once the rendezvous occurs. Although there are many well-reasoned arguments as to why hiding behind a firewall is a bad thing, please do not negate the one good thing about being behind a firewall or NAT!
