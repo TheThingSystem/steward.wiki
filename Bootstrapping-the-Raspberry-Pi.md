@@ -1,6 +1,6 @@
 Starting from a new board and a blank 4GB (minimum) SD card. You will need a 5V power supply that is capable of supplying at least 750mA. Some USB supplies max out at 500mA and while things will apparently work, it can lead to the unit crashing and behaving oddly. The unit will not function correctly if plugged into a computer's USB socket. It won't supply enough power.
 
-**If you do not want to go through the manual installation steps below we supply a [disk image](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) for the Raspberry Pi. The disk image is the latest version of Raspbian with the steward and its dependancies already installed. The steward will auto-start on boot. Download the disk image, and [install it](https://www.dropbox.com/sh/ytkhohsk1x91850/3Ib7643P8A/README.txt) as you would a normal OS image.**
+**If you do not want to go through the manual installation steps below we supply a [disk image](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) for the Raspberry Pi. The disk image is the latest version of Raspbian with the steward and its dependancies already installed. The steward will auto-start on boot. Download the disk image, and [install it](https://www.dropbox.com/sh/ytkhohsk1x91850/3Ib7643P8A/README.txt) as you would a normal disk image.**
 
 ## Installing the OS
 
