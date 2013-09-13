@@ -84,11 +84,12 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ## /device/presence
 
+### fob/ble - any kind of BLE presence device
+(e.g., the [Hippih](http://www.hippih.com/hipkey))
+
 ### [fob/hone](http://gethone.com) - _complete_
 
 ### [fob/inrange](http://www.usa.philips.com/c/App-enhanced-accessories/for-iphone-5-4s-the-new-ipad-aea1000_00/prd/en/) - _complete_
-
-### fob - any kind of BLE presence device
 
 
 ## /device/sensor
