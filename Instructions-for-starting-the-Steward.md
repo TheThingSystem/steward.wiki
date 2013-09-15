@@ -32,9 +32,9 @@ You will probably want to customize this script for yourself. When the script st
 
 ## Monitoring
 
-When the steward starts, it will be listening for https traffic on port 8888 and 8887. Port 8888 is for connections from [[authorized clients|The-Security-Model]] only. Start by visiting
+When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. Start by visiting
 
-        http://127.0.0.1:8887/
+        https://127.0.0.1:8888/
 
 which will present you with the default d3 example client.
 
@@ -63,7 +63,7 @@ From here you can click on individual things, like for instance a light bulb, an
 
 to be clear the d3 client only exposes a small subset of the [[steward|Steward]]'s abilities. You can take a more detailed look at what's going on by going to the console,
 
-        http://127.0.0.1:8887/console.html
+        https://127.0.0.1:8888/console.html
 
 ![steward console](images/console.1.png)
 
