@@ -1,6 +1,6 @@
 Building clients which talk to the [[steward|Steward]] is [[pretty simple|Building-Simple-Clients]] using [Websockets](http://en.wikipedia.org/wiki/WebSocket). The steward provides two main API endpoints accessible using secure web socket protocol on port 8888, advertising this service via zero-configuration networking ([mDNS](http://en.wikipedia.org/wiki/Multicast_DNS)), perhaps better known as [Bonjour](http://en.wikipedia.org/wiki/Bonjour_(software).
 
-Authorized clients can connect to the, 
+[[Authorized clients|The-Security-Model]] can connect to the, 
 
      wss://steward.local:8888/console
 
@@ -36,7 +36,7 @@ A simple client to control all the lights in your house can be constructed fairl
         var pathname = url.parse(request.url).pathname;
         response.writeHead(200, {"Content-Type":"text/html"});
         
-        ws = new WebSocket('wss://localhost:8888/manage');
+        ws = new WebSocket('ws://127.0.0.1:8888/manage');
         console.log("Created websocket.");    
         
         ws.onopen = function(event) {
