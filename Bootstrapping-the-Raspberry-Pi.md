@@ -145,7 +145,7 @@ We'll also need some other libraries that aren't installed by default in on the 
     sudo apt-get install libudev-dev
     sudo apt-get install libical-dev
     sudo apt-get install libreadline-dev
-    sudo apt-get install libdbus-glib-1-dev 
+    sudo apt-get install libdbus-glib-1-dev
     sudo apt-get install libexpat1-dev
 	
 _NOTE: As of the latest version of the operating system we no longer have to explicitly install g++ as it comes with the distribution._
