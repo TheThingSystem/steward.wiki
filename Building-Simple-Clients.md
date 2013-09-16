@@ -11,7 +11,7 @@ The node.js snippet below will grab each message as it passes and print it to th
     var util = require("util");
     var WebSocket = require('ws');
     
-    var ws = new WebSocket('ws://127.0.0.1:8888/console');
+    var ws = new WebSocket('ws://127.0.0.1:8887/console');
     console.log("Created websocket.");
 
     ws.onopen = function(event) {
@@ -45,7 +45,7 @@ If you want to control a group of devices, for instance all the light bulbs, you
     var util = require("util");
     var WebSocket = require('ws');
     
-    var ws = new WebSocket('ws://127.0.0.1:8888/manage');
+    var ws = new WebSocket('ws://127.0.0.1:8887/manage');
     console.log("Created websocket.");
     
     ws.onopen = function(event) {
@@ -84,7 +84,7 @@ If you want to control a single device rather than a class of devices-like all t
     var util = require("util");
     var WebSocket = require('ws');
     
-    var ws = new WebSocket('ws://127.0.0.1:8888/manage');
+    var ws = new WebSocket('ws://127.0.0.1:8887/manage');
     console.log("Created websocket.");
     
     ws.onopen = function(event) {
