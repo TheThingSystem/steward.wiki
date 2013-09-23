@@ -32,27 +32,20 @@ You will probably want to customize this script for yourself. When the script st
 
 ## Monitoring
 
-When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. Start by visiting
+When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. If you are using the loopback interface (e.g., on a desktop system such as your Mac), then start by visiting
 
         http://127.0.0.1:8887/
 
-which will present you with the default d3 example client.
+Otherwise, if you are using the LAN interface (e.g., on an embedded system such as your RPi), then start by visiting
 
-![d3 example client](images/d3.1.png)
+        https://a.b.c.d:8888/
 
-__If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for 127.0.0.1__
+__If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for the associated IP address__
 
-## Configuration
-
-Click on the 'Connect' button, and then on 'Configure' to enter the configuration screen. Here you can name your steward and enter your street address which will allow you to automatically geolocate your latitude and longitude. 
-
-![d3 example client](images/d3.2.png)
-
-You can also configure some network services; [prowl](http://www.prowlapp.com), [netatmo](http://www.netatmo.com/), [Nest](http://nest.com/account/), [Tesla](https://portal.vn.teslamotors.com), and [Xively](https://xively.com) (aka Cosm or Pachube).
-
-Click on 'Save' and you'll be returned to the login screen. CLick on 'Connect' and then on 'Home' and you'll be taken to the basic view of your things. 
+Regardless of whether you are using http to the loopback address, or https to the LAN address, you will be presented with the d3 example client.
 
 ![d3 example client](images/d3.3.png)
+
 
 _If you have Philips' Hue light bulbs, remember to push the pairing button on the hub at this point to advertise to allow the steward to talk to your light bulbs._
 
@@ -64,6 +57,10 @@ From here you can click on individual things, like for instance a light bulb, an
 to be clear the d3 client only exposes a small subset of the [[steward|Steward]]'s abilities. You can take a more detailed look at what's going on by going to the console,
 
         http://127.0.0.1:8887/console.html
+
+or
+
+        https://a.b.c.d:8888/console.html
 
 ![steward console](images/console.1.png)
 
