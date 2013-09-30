@@ -14,9 +14,9 @@ The _steward_ is also mostly functional, but without _mdns_ capability on the fo
 
 ## Disk images
 
-There is a [raw disk disk image available for the Raspberry Pi](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP) based around the latest version of Raspbian. You will need a 4GB SD card.
+There is a [raw disk disk image available for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Raspbian. You will need a 4GB SD card.
 
-Go ahead and download the [latest version of our distribution](https://www.dropbox.com/sh/ytkhohsk1x91850/h3B43_qvFP). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+Go ahead and download the [latest version of our distribution](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
     Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
     /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
