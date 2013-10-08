@@ -662,12 +662,6 @@ Any of these properties may be present, which are set with the _on_ task:
 
 * _brightness_ - an integer-value percentage of the bulb's possible output
 
-* _transition_ - how many milliseconds should elapse as the bulb transitions to the new color and/or brightness
-
-* _interval_ - whether the bulb should change and remain (_solid_),
-change and return (_once_),
-or change back and forth (_flash_)
-
 With respect to the color model,
 the list above is presented starting at the least-desirable (_rgb_) to the most-desirable (_cie1931_).
 Clueful clients that manage the lighting environment should take note of which models are supported by a device and use the

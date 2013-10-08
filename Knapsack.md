@@ -2,6 +2,10 @@ Here is the current implementation status of various third-party consumer device
 
 ## /device/climate
 
+### [datasensinglab/air-quality](http://datasensinglab.com/dslstore/) - _complete_
+
+### [ecobee/control](http://www.ecobee.com) - _complete_
+
 ### [koubachi/plant](http://koubachi.com) - _complete_
 ### [koubachi/sensor](http://koubachi.com) - _complete_
 
@@ -19,6 +23,8 @@ These require the RFXrec433 gateway:
 * THN132: Wireless Remote Temperature Sensor
 
 * THGN132ES:Solar Thermo-Hygrometer Sensor
+
+### [yoctopuce/{co,light,meteo,voc}](http://www.yoctopuce.com) - _complete_
 
 
 ## /device/gateway/
@@ -40,6 +46,8 @@ These require the RFXrec433 gateway:
 ### [sonos/bridge](http://www.sonos.com/system) - _recognized_
 
 ### [telsa/cloud](http://www.teslamotors.com/) - _complete_
+
+### [yoctopuce/ethernet](http://www.yoctopuce.com) - _complete_
 
 
 ## /device/indicator
@@ -63,6 +71,7 @@ Requires either the Insteon hub or SmartLinc.
 
 ### [robosmart/led](http://www.smarthome-labs.com) - _complete_
 
+### [yoctopuce/powercolor](http://www.yoctopuce.com) - _complete_
 
 ## /device/media
 
