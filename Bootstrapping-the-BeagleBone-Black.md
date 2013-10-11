@@ -270,10 +270,10 @@ Go ahead and checkout Node.js
 
     git clone https://github.com/joyent/node.git
 
-change directory and switch to v0.10.12 release.
+change directory and switch to v0.10.20 release.
 
     cd node
-    git checkout v0.10.12 -b v0.10.12
+    git checkout v0.10.20 -b v0.10.20
 
 Now go ahead and build,
 
@@ -300,7 +300,7 @@ Go ahead and install the [node version manager (nvm)](https://github.com/creatio
 
 make our version of Node the default
 
-    nvm alias default v0.10.12
+    nvm alias default v0.10.20
 
 ##Installing node-gyp
 
