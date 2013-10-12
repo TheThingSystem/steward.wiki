@@ -176,9 +176,9 @@ Whenever the _steward_ module captures an ARP request,
 it invokes a method in this module to see if either MAC address has not previously been examined and whether the device-specific
 callback should be invoked.
 
-### Thing Sensor Report Protocol (TSRP) discovery
+### Thing Sensor Reporting Protocol (TSRP) discovery
 This module listens on traffic for UDP port 22602 on multicast address '224.192.32.19' which is where devices report
-information via the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Protocol]].
+information via the [[Thing Sensor Reporting Protocol|Thing-Sensor-Reporting-Protocol]].
 Upon receipt of a report,
 the module updates the steward accordingly.
 

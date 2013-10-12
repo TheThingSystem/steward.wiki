@@ -260,7 +260,7 @@ There are presently five modules:
 
 * MAC OUI: MAC prefix
 
-* TRSP: [[Thing Sensor Reporting Protocol|Thing Sensor Report Protocol]]
+* TRSP: [[Thing Sensor Reporting Protocol|Thing-Sensor-Reporting-Protocol]]
 
 For the first two discovery modules,
 the steward will automatically (re-)create device instances as appropriate.

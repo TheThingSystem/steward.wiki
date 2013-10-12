@@ -1,5 +1,5 @@
 For those things that are third-party programmable but lack an effective interface for steward management,
-the _Simple Thing_ protocol provides a mechanism for adding steward management. For things that only need to report readings or measurements to the [[steward|Steward]] you might want to look at the [[Thing Sensor Report Protocol|Thing-Sensor-Report-Protocol]] instead as it is much simpler to implement.
+the _Simple Thing_ protocol provides a mechanism for adding steward management. For things that only need to report readings or measurements to the [[steward|Steward]] you might want to look at the [[Thing Sensor Reporting Protocol|Thing-Sensor-Reporting-Protocol]] instead as it is much simpler to implement.
 
 ## Operations
 
