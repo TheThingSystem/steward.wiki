@@ -24,6 +24,8 @@ These require the RFXrec433 gateway:
 
 * THGN132ES:Solar Thermo-Hygrometer Sensor
 
+### [owl/{monitor,sensor}](http://www.theowl.com) - _complete_
+
 ### [yoctopuce/{co,light,meteo,voc}](http://www.yoctopuce.com) - _complete_
 
 
@@ -63,7 +65,7 @@ These require the RFXrec433 gateway:
 
 ### [blinkstick/led](http://www.blinkstick.com) - _complete_
 
-### [hue/*](http://www.meethue.com) - _complete_
+### [hue/{bloom,bulb,lightstrip}](http://www.meethue.com) - _complete_
 You must press the center _pairing button_ to authorize the steward to talk to the Hue bridge.
 
 ### [insteon/led](http://www.insteon.com/bulb.html) - _complete_
@@ -102,6 +104,8 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 
 ## /device/sensor
+
+### [owl/{electricity,solarpanels}(http://www.theowl.com) - _complete_
 
 ### [texas-instruments/sensortag](http://processors.wiki.ti.com/index.php/SensorTag_User_Guide) - _complete_ - thank you [@sandeepmistry](https://github.com/sandeepmistry)!
 Be careful: you can exhaust the battery very quickly -- use this as a multi-function sensor, not a presence beacon.
