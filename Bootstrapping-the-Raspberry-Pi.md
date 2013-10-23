@@ -4,7 +4,7 @@ Starting from a new board and a blank 4GB (minimum) SD card. You will need a 5V 
 
 ## Installing the OS
 
-Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is **2013-07-26-wheezy-raspbian.img** and unzip the image by double clicking on it.
+Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is **2013-09-25-wheezy-raspbian.img** and unzip the image by double clicking on it.
 
 Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
@@ -21,7 +21,7 @@ Unmount the card,
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
 
-    sudo dd bs=1m if=2013-07-26-wheezy-raspbian.img of=/dev/rdisk1
+    sudo dd bs=1m if=2013-09-25-wheezy-raspbian.img of=/dev/rdisk1
 
 if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
 
