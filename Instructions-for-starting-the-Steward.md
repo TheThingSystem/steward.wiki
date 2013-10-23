@@ -30,6 +30,14 @@ The _run.sh_ script does three things:
 
 You will probably want to customize this script for yourself. When the script starts, it will bring a lot of stuff on the console. Over time, the verbosity will decrease, but for now, it should give comfort...
 
+## Authentication
+
+The first time you start the steward you'll need to create a user account. Go to
+
+     http://a.b.c.d:8888/client.html
+
+and follow the instructions to create a user account. You can then use this to authenticate to the 
+
 ## Monitoring
 
 When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. If you are using the loopback interface (e.g., on a desktop system such as your Mac), then start by visiting
@@ -47,7 +55,9 @@ Regardless of whether you are using http to the loopback address, or https to th
 ![d3 example client](images/d3.3.png)
 
 
-_If you have Philips' Hue light bulbs, remember to push the pairing button on the hub at this point to advertise to allow the steward to talk to your light bulbs._
+_NOTE: If you have Philips' Hue light bulbs, remember to push the pairing button on the hub at this point to advertise to allow the steward to talk to your light bulbs. You should also go ahead and dismiss the red popup along the top of the client._
+
+_NOTE: If you are not logged in to the steward on 127.0.0.1 (i.e. localhost) and instead you're logged on via the LAN you will initially be in read-only mode. You'll need to push the CHANGE LOGIN button at the top left to authenticate to the steward._
 
 From here you can click on individual things, like for instance a light bulb, and be offered some basic controls,
 
