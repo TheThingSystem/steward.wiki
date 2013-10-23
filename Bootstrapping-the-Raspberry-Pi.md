@@ -178,16 +178,6 @@ Delete the _node_modules_ directory if it exists, as the depending on the last b
 
 This will take a while. Go make coffee.
 
-####Manual installation of noble
-
-After building and installing the steward go into the _stewart/node_modules_ subdirectory and delete the _noble_ directory. Then,
-
-    git clone git://github.com/sandeepmistry/noble.git
-    cd noble
-    npm install -l
-
-to get the latest version which supports Linux.
-
 ### No Bluetooth LE Dongle?
 
 Right now there are still problems with the _noble_ library which will crash the _steward_ on startup with the following error if there is no Bluetooth LE adaptor present,
@@ -201,25 +191,9 @@ For now if you don't have a Bluetooth LE dongle attached to your Pi go ahead and
 
 the _steward_ should start correctly after these changes without Bluetooth LE support.
 
-##Checking Bluetooth LE status
-
-If you chose to install BlueZ 4.x via apt-get, and so long as your Bluetooth LE USB adaptor was plugged into your Pi when you installed BlueZ, the Pi will be automatically configured to start Bluetooth. Bluetooth should be running, type
-
-    hciconfig
-
-at the prompt and you should see something like this,
-
-    hci0:	Type: BR/EDR  Bus: USB
-    	    BD Address: 00:02:72:3F:52:DC  ACL MTU: 1021:8  SCO MTU: 64:1
-	    UP RUNNING PSCAN 
-	    RX bytes:1289 acl:0 sco:0 events:51 errors:0
-	    TX bytes:1194 acl:0 sco:0 commands:51 errors:0
-
-if you don't you don't you have a problem, and may need to bail out to BlueZ 5.x, see the manual instructions above. However before doing this you should attempt to manually start the Bluetooth services as below.
-
 ###Manually starting Bluetooth LE
 
-Make sure your Bluetooth 4.0 USB adaptor is plugged into the Pi,  then type
+Make sure your Bluetooth LE USB adaptor is plugged into the Pi,  then type
 
     hciconfig
 
@@ -289,9 +263,7 @@ _NOTE: This has security implications. This fix allows a method call from all co
 
 In the _steward_ directory type
 
-    ./run.sh
-
-_NOTE: Unlike most modern Linux distributions /bin/bash and /bin/sh are different things on the Pi. So before starting the steward, you'll need to open up the run.sh script. Edit the #! line at the top to use bash rather than sh_.
+    sudo ./run.sh
 
 Then follow [[these instructions|Instructions-for-starting-the-Steward]] for starting the steward.
 
@@ -311,7 +283,9 @@ the steward is unable to talk to Bluetooth devices.
     ./run.sh: 25: /home/pi/.nvm/nvm.sh: shopt: not found
     ./run.sh: 27: /home/pi/.nvm/nvm.sh: Syntax error: "}" unexpected
 
-in an editor and make sure you changed the #! line to be #!/bin/bash rather than #!/bin/sh.
+in an editor and make sure the #! line at the top is #!/bin/bash rather than #!/bin/sh.
+
+_NOTE: Unlike most modern Linux distributions /bin/bash and /bin/sh are different things on the Pi_.
 
 2) If you get this error,
 
@@ -357,12 +331,12 @@ scroll by when the _steward_ startups up and instead see and error talking about
 
 #Appendix - Starting at boot time
 
-If you installed BlueZ 4.100 or 4.101, copy the _steward_4x.sh_ from the _steward/init.d/_ directory into _/etc/init.d_, 
+If you installed BlueZ 4.100 or 4.101, copy the steward_4x.sh file from the _steward/platforms/raspberry_pi/init.d/_ directory into _/etc/init.d_, 
 
     sudo cp steward_4x.sh /etc/init.d/steward
     sudo chmod uog+rx /etc/init.d/steward
 
-However if you installed BlueZ 5.x, copy the script _steward_5x.sh_ from the _steward/init.d/_ directory into _/etc/init.d_, 
+However if you installed BlueZ 5.x, copy the steward_5x.sh file from the _stewardplatforms/raspberry_pi/init.d/_ directory into _/etc/init.d_, 
 
     sudo cp steward_5x.sh /etc/init.d/steward
     sudo chmod uog+rx /etc/init.d/steward
@@ -415,7 +389,7 @@ If you want to continue to test the steward with 5.x you'll need to download the
 
 This will take a while, although nothing like as long as the node.js installation.
 
-_NOTE: Manual installation of BlueZ 5.x leaves a copy of the gatttool in the attrib/ directory. You can run this tool from there, or copy it into /usr/local/bin along with the other BlueZ utilities. It's not clear why it's not installed by default. However the noble library needs to have gatttool in the path at runtime._
+_NOTE: Manual installation of BlueZ 5.x leaves a copy of the gatttool in the attrib/ directory. You can run this tool from there, but you should also manually copy it into /usr/local/bin along with the other BlueZ utilities. It's not clear why it's not installed by default. Some versions of the noble library needs to have gatttool in the path at runtime._
 
 ###Fixing dbus permissions
 
