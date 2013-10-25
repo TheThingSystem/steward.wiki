@@ -49,14 +49,14 @@ These require the RFXrec433 gateway:
 
 ### [telsa/cloud](http://www.teslamotors.com/) - _complete_
 
-### [yoctopuce/ethernet](http://www.yoctopuce.com) - _complete_
+### [yoctopuce/{ethernet,virtual,wireless}](http://www.yoctopuce.com) - _complete_
 
 
 ## /device/indicator
 
-### [text/xively](http://xively.com) - _complete_
-
 ### [text/prowl](http://www.prowlapp.com) - _complete_
+
+### [text/xively](http://xively.com) - _complete_
 
 
 ## /device/lighting
@@ -74,6 +74,7 @@ Requires either the Insteon hub or SmartLinc.
 ### [robosmart/led](http://www.smarthome-labs.com) - _complete_
 
 ### [yoctopuce/powercolor](http://www.yoctopuce.com) - _complete_
+
 
 ## /device/media
 
@@ -105,7 +106,7 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ## /device/sensor
 
-### [owl/{electricity,solarpanels}(http://www.theowl.com) - _complete_
+### [owl/{electricity,solarpanels}](http://www.theowl.com) - _complete_
 
 ### [texas-instruments/sensortag](http://processors.wiki.ti.com/index.php/SensorTag_User_Guide) - _complete_ - thank you [@sandeepmistry](https://github.com/sandeepmistry)!
 Be careful: you can exhaust the battery very quickly -- use this as a multi-function sensor, not a presence beacon.
