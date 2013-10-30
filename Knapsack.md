@@ -73,7 +73,7 @@ Requires either the Insteon hub or SmartLinc.
 
 ### [robosmart/led](http://www.smarthome-labs.com) - _complete_
 
-### [yoctopuce/powercolor](http://www.yoctopuce.com) - _complete_
+### [yoctopuce/{color,powercolor}](http://www.yoctopuce.com) - _complete_
 
 
 ## /device/media
