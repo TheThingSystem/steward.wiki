@@ -54,6 +54,8 @@ These require the RFXrec433 gateway:
 
 ## /device/indicator
 
+### [text/mqtt](http://mqtt.org) - _complete_
+
 ### [text/prowl](http://www.prowlapp.com) - _complete_
 
 ### [text/xively](http://xively.com) - _complete_
@@ -102,6 +104,8 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 ### [fob/hone](http://gethone.com) - _complete_
 
 ### [fob/inrange](http://www.usa.philips.com/c/App-enhanced-accessories/for-iphone-5-4s-the-new-ipad-aea1000_00/prd/en/) - _complete_
+
+### [mobile/mqtt](http://mqttitude.org) - _complete_
 
 
 ## /device/sensor
