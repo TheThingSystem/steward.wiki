@@ -107,7 +107,7 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ### [mobile/mqtt](http://mqttitude.org) - _complete_
 
-### [reelyactive/tag](http://reelyactive.org) - _complete_
+### [reelyactive/tag](http://reelyactive.org) - _nearly complete_
 
 
 ## /device/sensor
