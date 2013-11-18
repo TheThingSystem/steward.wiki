@@ -407,7 +407,7 @@ an authorized client sends:
     , options   : { depth: DEPTH }
     }
 
-where _ID_ corresponds to the _deviceID_ of the device to be deleted,
+where _ID_ corresponds to the _deviceID_ of the device to be defined,
 _X_ is any non-empty string,
 and _DEPTH_ is either 'flat', 'tree', or 'all'
 
