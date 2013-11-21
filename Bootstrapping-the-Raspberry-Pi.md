@@ -65,9 +65,10 @@ You should use the _raspi-config_ tool to set the local timezone and disable sta
 
 The default package served by *apt-get* on the current version of Whezzy is Node.js 0.6.19~dfsg1-6. Which is horribly out of date. We're going to have to build from the GitHub repository. 
 
-We'll need Git to check it out from the repository. The easiest way to install that is using _apt-get_, however first of all we'll need to update the list of repositories, before grabbing Git itself,
+We'll need Git to check it out from the repository. The easiest way to install that is using _apt-get_, however first of all we'll need to update the list of repositories—and upgrade to the latest packages—, before grabbing Git itself,
 
     sudo apt-get update
+    sudo apt-get upgrade
     sudo apt-get install git-core build-essential
 
 You'll need to configure your Git identity before checking out the source otherwise things won't go smoothly,
