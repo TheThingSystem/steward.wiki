@@ -55,7 +55,7 @@ When logged into the Pi type the following at the prompt,
 
     sudo raspi-config
 
-This will open the configuration manager. The first option down is _expand_rootfs_. This will automagically expand the size of the root partition. If you reboot the Pi and log back in, and look at _df_ you'll see that the partition has been resized to fill the card.
+This will open the configuration manager. The first option down is _Expand Filesystem_. This will automagically expand the size of the root partition. If you reboot the Pi and log back in, and look at _df_ you'll see that the partition has been resized to fill the card.
 
 ###Other configuration
 
