@@ -14,11 +14,11 @@ The main difference from the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] for
 
 ###Downloading the Operating System
 
-Download the [latest image](http://beagleboard.org/latest-images) of the Angstrom Distribution. You want the latest image for the BeagleBone Black, marked as eMMC flasher. 
+Download the [latest image](http://downloads.angstrom-distribution.org/demo/beaglebone/) of the Angstrom Distribution, currently that's [BBB-eMMC-flasher-2013.09.04.img.xz](https://s3.amazonaws.com/angstrom/demo/beaglebone/BBB-eMMC-flasher-2013.09.04.img.xz).
 
 The image comes as a .xz file. You can install the [XZ Utils](http://tukaani.org/xz/) which will let you unzip the compressed archive by using [MacPorts](http://www.macports.org) or [Homebrew](http://brew.sh).
 
-    xz -d BBB-eMMC-flasher-2013.06.20.img.xz 
+    xz -d BBB-eMMC-flasher-2013.09.04.img.xz 
 
 After decompression is should be around 3.4GB, so you will need a micro SD card at least 4GB in size to handle the image. Go ahead and insert the microSD card in its adaptor into your Macbook. 
 
@@ -37,7 +37,7 @@ Unmount the card,
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
 
-    sudo dd bs=1m if=BBB-eMMC-flasher-2013.06.20.img of=/dev/rdisk1
+    sudo dd bs=1m if=BBB-eMMC-flasher-2013.09.04.img of=/dev/rdisk1
 
 if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
 
