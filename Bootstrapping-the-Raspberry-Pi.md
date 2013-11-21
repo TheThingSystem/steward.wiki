@@ -49,7 +49,7 @@ _NOTE: YOU SHOULD CHANGE THE DEFAULT PASSWORD THE FIRST TIME YOU LOGIN TO THE PI
 
 ##Expanding the Disk
 
-By default the Wheezy image will create a 2GB root partition, which only leaves around 165MB of free space in the root file system, which isn't enough for us to work in. You can either go ahead and create a separate /home or a data partition, or expand the root partition. I don't see a reason at this point not to just expand the root partition to fill the SD Card. 
+By default the Wheezy image will create a 4GB root partition. If you're using a larger SD card than this you can either go ahead and create a separate /home or a data partition, or expand the root partition. I don't see a reason at this point not to just expand the root partition to fill the SD Card. 
 
 When logged into the Pi type the following at the prompt,
 
