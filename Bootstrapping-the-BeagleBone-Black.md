@@ -232,6 +232,7 @@ You now need to go ahead and edit the _/lib/systemd/system/ntpdate.service_ file
 to read
 
     ExecStart=/usr/bin/ntpd -q -g -x
+    ExecStart=/sbin/hwclock --systohc
 
 since the BeagleBone doesn't have a time-of-year (TOY) chip to maintain the time during periods when the power is off, and if we don't do this _ntp_ would assume something is terribly wrong and shuts itself down.
 
