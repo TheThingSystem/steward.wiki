@@ -166,7 +166,26 @@ Once the board has booted, login into the board the **username and password are 
     Last login: Fri Nov 22 18:41:16 2013 from dastardly.lan
     debian@debian-armhf:~$
 
-_NOTE: With the SD Card present the Beaglebone Black will now boot into Debian whenever the User Boot button is held as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC._
+##Flashing to eMMC (optional)
+
+With the SD Card present the Beaglebone Black will now boot into Debian whenever the User Boot button is held as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC.
+
+This can get fairly tedious. If you want you can flash the image we've just booted onto the internal eMMC. Once the default Angstrom image is replaced, you **won't have to hold down the User Boot button again** if there is an SD Card present.
+
+To do this proceed as below,
+
+    cd ~
+    sudo su
+    wget http://s3.armhf.com/debian/wheezy/bone/debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz
+    xz -cd debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz > /dev/mmcblk1
+
+this will take a while, go get a coffee and a toasted sandwich. When it is complete your command prompt will return, and the internal eMMC memory will have a default version of Wheezy installed. Since the image is pretty large you should delete it at this point
+
+    rm debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz
+
+To test it has worked you should un-plug the power supply, remove the microSD card and then connect the power again. It should boot back up into Debian.
+
+From this point, to boot from the SD card you simply need to place the card in the microSD slot and connect the power. No more holding down the User Boot button.
 
 ##Reszing the disk image
 
@@ -246,3 +265,61 @@ all of the space on the SD card is now available to use, on a 4GB card for insta
     /dev/mmcblk0p1 1004K  478K  526K  48% /boot/uboot
 
 _NOTE: The booted device is always device 0, i.e._ mmcblk0. _The internal eMMC always has the_ mmcblkXboot0 _and_ mmcblkXboot1 _entries. If the device is booted from eMMC the entries will be_ mmcblk0boot0 _and_ mmcblk0boot1. _If the device is NOT booted from eMMC the entries will be_ mmcblk1boot0 _and_ mmcblk1boot1.
+
+##Changing the hostname
+
+Edit /etc/hostname to be
+
+    steward
+
+and /etc/hosts to be
+
+    127.0.0.1 localhost
+    127.0.0.1 steward
+
+##Updating the OS
+
+We need to update the list of repositories, and upgrade to the latest packages, before proceeding.
+
+    sudo apt-get update
+    sudo apt-get upgrade
+
+##Installing Node.js
+
+The default package served by *apt-get* on the current version of Whezzy is Node.js 0.6.19~dfsg1-6. Which is horribly out of date. We're going to have to build from the GitHub repository. 
+
+We'll need Git to check it out from the repository. The easiest way to install that is using _apt-get_,
+
+    sudo apt-get install git-core build-essential
+
+You'll need to configure your Git identity before checking out the source otherwise things won't go smoothly,
+
+    git config --global user.name "Alasdair Allan"
+    git config --global user.email alasdair@babilim.co.uk
+
+
+Then go ahead and checkout _Node.js_
+
+    git clone https://github.com/joyent/node.git
+
+change directory and switch to v0.10.22 release.
+
+    cd node
+    git checkout v0.10.22 -b v0.10.22
+
+Now go ahead and build,
+
+    ./configure
+    make
+
+This will take a long time, so go make a coffee or a toasted sandwich.
+
+Now go ahead and install _node_ and _npm_,
+
+    sudo make install
+
+You might want to install _nodewiki_ at this point,
+
+    sudo npm install -g nodewiki
+
+
