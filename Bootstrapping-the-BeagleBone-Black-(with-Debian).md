@@ -106,7 +106,7 @@ If your router is capable you might want to configure it so that the BeagleBone'
 
 ## Installing Debian Wheezy
 
-Download the [latest image](http://www.armhf.com/index.php/boards/beaglebone-black/) of Debian Wheezy, currently that [debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz](http://s3.armhf.com/debian/wheezy/bone/debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz).
+Download the [latest image](http://www.armhf.com/index.php/boards/beaglebone-black/#wheezy) of Debian Wheezy, currently that [debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz](http://s3.armhf.com/debian/wheezy/bone/debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz).
 
 The image comes as a .xz file. You can install the [XZ Utils](http://tukaani.org/xz/) which will let you unzip the compressed archive by using [MacPorts](http://www.macports.org) or [Homebrew](http://brew.sh).
 
@@ -129,10 +129,42 @@ Unmount the card,
 
 rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
 
-    sudo dd bs=1m if=BBB-eMMC-flasher-2013.09.04.img of=/dev/rdisk1
+    sudo dd bs=1m if=debian-wheezy-7.2-armhf-3.8.13-bone30.img of=/dev/rdisk1
 
 if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
 
 Eject the card with the command, 
 
     sudo diskutil eject /dev/rdisk1
+
+##Booting from the SD Card
+
+![BeagleBone Black](images/beaglebone.black.jpg)
+
+Power the BeagleBone Black down and [locate the "User Boot" button](http://learn.adafruit.com/system/assets/assets/000/008/680/medium800/BeagleBoneBlack.jpeg). It's located on the top side of the board, directly above the micro SD card slot which is located on the reverse side along with the mini and micro USB sockets.
+
+The BeagleBone Black will try to boot the internal Angstrom image by default. To boot from our SD Card, you’ll need to hold down the User Boot button while powering-on the board. You should see two of the blue lights come on. At this point you can let go of the User Boot button.
+
+_NOTE: Do not hold the User Boot button down too long as the board will attempt to flash the contents of the card to the internal eMMC. Take your finger off the button when two of the blue LEDs are illuminated. If you see all four, you've held your finger on the button too long._
+
+_NOTE: If you don't see any lights come on, then it is usually because of a power issue - if you are powering over USB from your computer then try connecting to another power supply such as a USB charger._
+
+_NOTE: This should be the last time you need to hold down the User Boot button on power on as well change the default so that this is no longer necessary._
+
+##Logging into the OS
+
+Once the board has booted, login into the board the username and password are both 'debian'.
+
+    ssh debian@192.168.1._X_
+    debian@192.168.1._X_'s password:
+    Linux debian-armhf 3.8.13-bone30 #1 SMP Thu Nov 14 02:59:07 UTC 2013 armv7l
+
+     The programs included with the Debian GNU/Linux system are free software;
+     the exact distribution terms for each program are described in the
+     individual files in /usr/share/doc/*/copyright.
+
+     Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+     permitted by applicable law.
+     Last login: Fri Nov 22 18:41:16 2013 from dastardly.lan
+     debian@debian-armhf:~$
+
