@@ -1,0 +1,138 @@
+Starting with a new board the first step is to plug the board into your laptop using the mini-USB cable provided. The BeagleBone has two USB ports, a full sized USB-A port, and a mini-USB port. The mini port is located on the reverse side of the board near the Ethernet jack.
+
+The board should boot and you should see a solid blue light next to the 5V power jack. When startup is completed, a new mass storage device called _BEAGLEBONE_ should appear on your desktop.
+
+Open up the mass storage device and click on the _START.htm_ file to open it in a browser. You should probably read through this file to familiarise yourself with the BeagleBone's capabilities.
+
+_NOTE: You should use the mini USB port on the underside of the board to connect the BeagleBone to your computer, this is located on the underside of the board to the left of the Ethernet jack._
+
+_NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A, 2.1mm, center positive. The power supply is not supplied with the board. However if you are going to configure the board to use a WiFi adaptor you should use a supply with a 2A rating otherwise you'll get intermittent crashes due to brown outs._
+
+## Accessing the board
+
+The BeagleBone Black ships with a copy of Angstrom Linux on the internal eMMC. While Angstrom isn't a good platform to run the steward, we do want to install both Network and Serial drivers for Mac OS X before we go ahead and swap out our operating systems. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
+
+Plug the board into your computer using the USB cable, wait while the board boots. Open up the _BEAGLEBONE_ volume and click on the _START.htm_ file, go to _Step #2_ in the file.
+
+### Installing the Network Driver
+
+Grab the Network (HoRNDIS-rel4.pkg) driver file from the BeagleBone's mass storage device by clicking on the link in the _START.htm_ file. Install the driver on your Mac by clicking on the _pkg_ file and following the instructions. 
+
+After installation you should at this point be able to access the onboard web server of the BeagleBone Black over the USB cable by going to [http://192.168.7.2/](http://192.168.7.2/) in a browser.
+
+_NOTE: In some cases you may not be able to directly access the board using SSH at this point. There seems to be a problem in some versions of the stock image that causes some boards to fail to bring up the SSH server properly._
+
+### Installing the FTDI Serial Driver
+
+Grab the Serial (FTDI_Ser.dmg) driver file from the BeagleBone's mass storage device by clicking on the link in the _START.htm_ file. Install the driver on your Mac by opening the _dmg_ file and clicking on the enclosed _pkg_ file and following the instructions. 
+
+_NOTE: The enclosed driver is a patched version of the stock FTDI drivers. Even if you've installed FTDI serial drivers before you need to follow this step. The BeagleBone won't be accessible otherwise._
+
+## Connecting to the BeagleBone Black
+
+There are four methods to connect to the board: USB Serial, FTDI Serial, TCP over USB and Ethernet.
+
+**NOTE: When you connect to the board the default root password is blank so just hit return to login to the board.**
+
+### Connecting via USB Serial
+
+Several _/dev/tty.usbmodem*_ devices should be present when the board is plugged in via the mini-USB cable.
+
+![Cool Term](images/cool.term.1.png)
+
+Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) or a similar program and you can connect to your board at 115,200 8-N-1 (Local Echo should be off) on one of these ttys offered by the board. Of the five offered by the board,
+
+    crw-rw-rw-  1 root  wheel   18,  22  4 Sep 22:43 /dev/tty.usbmodem11
+    crw-rw-rw-  1 root  wheel   18,   8  4 Sep 20:11 /dev/tty.usbmodem1d111
+    crw-rw-rw-  1 root  wheel   18,  24  4 Sep 22:43 /dev/tty.usbmodem1d113
+    crw-rw-rw-  1 root  wheel   18,  12  4 Sep 20:12 /dev/tty.usbmodem6
+    crw-rw-rw-  1 root  wheel   18,  18  4 Sep 20:14 /dev/tty.usbmodem9
+
+only _/dev/tty.usbmodem1d113_ connected for me. Your milage may vary at this point.
+
+![Cool Term](images/cool.term.2.png)
+
+### Connecting via FTDI Serial
+
+Alternatively you can use a 3.3V [FTDI-to-USB](https://www.adafruit.com/products/70) cable to connect to the debug (J1) header block. Pin 1 on the cable is the black wire and connects to pin 1 on the board, the pin with the white dot next to it.
+
+Open up [CoolTerm](http://freeware.the-meiers.org/CoolTermMac.zip) again and you can connect to your board at 115,200 8-N-1 (Local Echo should be off) via the _usbserial_ port offered by the cable, e.g.
+
+    crw-rw-rw-  1 root  wheel   18,  12 31 May 20:40 /dev/tty.usbserial-FTE4XVKD
+
+While I've had this method up and working, I've had intermittent luck with it - USB Serial seems to be more reliable once you have the FTDI drivers installed and working on your Mac.
+
+###Connecting via network over USB
+
+Plug the BeagleBone back into the mini-USB cable connected to your Mac, and wait for it to boot back up. When it has finished booting, you should be able to once again reach the onboard webpages at [http://192.168.7.2/](http://192.168.7.2/)  in your browser, but you should also be able to SSH to the board,
+
+     ssh root@192.168.7.2
+     root@192.168.7.2's password: 
+     root@beaglebone:~# 
+
+###Connecting via the local network
+
+Plug an Ethernet cable into the jack on the board. After a moment the two lights on the jack (green and yellow) should go live and indicate that it is on the network. You can either login to your board via one of the methods above to find out what its IP address is, or check your router.
+
+    root@beaglebone:~# ifconfig
+    eth0      Link encap:Ethernet  HWaddr C8:A0:30:AF:C2:18  
+              inet addr:192.168.1.90  Bcast:192.168.1.255  Mask:255.255.255.0
+              inet6 addr: fe80::caa0:30ff:feaf:c218/64 Scope:Link
+              UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+              RX packets:1843 errors:0 dropped:1 overruns:0 frame:0
+              TX packets:83 errors:0 dropped:0 overruns:0 carrier:0
+              collisions:0 txqueuelen:1000 
+              RX bytes:150073 (146.5 KiB)  TX bytes:12398 (12.1 KiB)
+              Interrupt:56 
+    
+    lo        Link encap:Local Loopback  
+              inet addr:127.0.0.1  Mask:255.0.0.0
+              inet6 addr: ::1/128 Scope:Host
+              UP LOOPBACK RUNNING  MTU:65536  Metric:1
+              RX packets:4 errors:0 dropped:0 overruns:0 frame:0
+              TX packets:4 errors:0 dropped:0 overruns:0 carrier:0
+              collisions:0 txqueuelen:0 
+              RX bytes:280 (280.0 B)  TX bytes:280 (280.0 B)
+
+    usb0      Link encap:Ethernet  HWaddr 06:74:70:BE:E7:97  
+              inet addr:192.168.7.2  Bcast:192.168.7.3  Mask:255.255.255.252
+              UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+              RX packets:4688 errors:0 dropped:0 overruns:0 frame:0
+              TX packets:4537 errors:0 dropped:0 overruns:0 carrier:0
+              collisions:0 txqueuelen:1000 
+              RX bytes:316153 (308.7 KiB)  TX bytes:675250 (659.4 KiB)
+
+If your router is capable you might want to configure it so that the BeagleBone's IP address is fixed in future and that it's got a local name that you can use rather than a raw IP address.
+
+## Installing Debian Wheezy
+
+Download the [latest image](http://www.armhf.com/index.php/boards/beaglebone-black/) of Debian Wheezy, currently that [debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz](http://s3.armhf.com/debian/wheezy/bone/debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz).
+
+The image comes as a .xz file. You can install the [XZ Utils](http://tukaani.org/xz/) which will let you unzip the compressed archive by using [MacPorts](http://www.macports.org) or [Homebrew](http://brew.sh).
+
+    xz -d debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz
+
+After decompression is should be around 3.4GB, so you will need a micro SD card at least 4GB in size to handle the image. Go ahead and insert the microSD card in its adaptor into your Macbook. 
+
+Open up a Terminal window and type *df -h*, remember the device name for your micro SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+
+    Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
+    /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
+    devfs          206Ki  206Ki    0Bi   100%      714        0  100%   /dev
+    map -hosts       0Bi    0Bi    0Bi   100%        0        0  100%   /net
+    map auto_home    0Bi    0Bi    0Bi   100%        0        0  100%   /home
+    /dev/disk1s1    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
+
+Unmount the card,
+
+    sudo diskutil unmount /dev/disk1s1
+
+rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
+
+    sudo dd bs=1m if=BBB-eMMC-flasher-2013.09.04.img of=/dev/rdisk1
+
+if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
+
+Eject the card with the command, 
+
+    sudo diskutil eject /dev/rdisk1
