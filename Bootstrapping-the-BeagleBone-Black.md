@@ -384,7 +384,7 @@ Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] the BeagleBone Black 
 
     [global]
     Timeservers=0.angstrom.pool.ntp.org;1.angstrom.pool.ntp.org;2.angstrom.pool.ntp.org;3.angstrom.pool.ntp.org
-OfflineMode=false
+    OfflineMode=false
 
     [Wired]
     Enable=true
