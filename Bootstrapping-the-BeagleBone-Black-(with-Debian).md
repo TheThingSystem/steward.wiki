@@ -149,22 +149,29 @@ _NOTE: Do not hold the User Boot button down too long as the board will attempt 
 
 _NOTE: If you don't see any lights come on, then it is usually because of a power issue - if you are powering over USB from your computer then try connecting to another power supply such as a USB charger._
 
-_NOTE: This should be the last time you need to hold down the User Boot button on power on as well change the default so that this is no longer necessary._
-
 ##Logging into the OS
 
-Once the board has booted, login into the board the username and password are both 'debian'.
+Once the board has booted, login into the board the **username and password are both 'debian'**.
 
-    ssh debian@192.168.1._X_
-    debian@192.168.1._X_'s password:
+    ssh debian@192.168.1.X
+    debian@192.168.1.X's password:
     Linux debian-armhf 3.8.13-bone30 #1 SMP Thu Nov 14 02:59:07 UTC 2013 armv7l
 
-     The programs included with the Debian GNU/Linux system are free software;
-     the exact distribution terms for each program are described in the
-     individual files in /usr/share/doc/*/copyright.
+    The programs included with the Debian GNU/Linux system are free software;
+    the exact distribution terms for each program are described in the
+    individual files in /usr/share/doc/*/copyright.
 
-     Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
-     permitted by applicable law.
-     Last login: Fri Nov 22 18:41:16 2013 from dastardly.lan
-     debian@debian-armhf:~$
+    Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+    permitted by applicable law.
+    Last login: Fri Nov 22 18:41:16 2013 from dastardly.lan
+    debian@debian-armhf:~$
 
+_NOTE: With the SD Card present the Beaglebone Black will now boot into Debian whenever the User Boot button is held as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC._
+
+##Reszing the disk image
+
+One of the main reasons to boot from the SD card rather than the internal eMMC image is that we need more room to work and right now the prebuilt Debian image is sized to fit neatly into the internal eMMC space. However the image can be resized to take full advantage of additional space available on our SD card. 
+
+    fdisk /dev/mmcblk0
+
+_NOTE: The booted device is always device 0 as in: mmcblk0. The internal eMMC always has the_ mmcblkXboot0 _and_ mmcblkXboot1 _entries. If the device is booted from eMMC the entries will be_ mmcblk0boot0 _and_ mmcblk0boot1. _If the device is NOT booted from eMMC the entries will be_ mmcblk1boot0 _and_ mmcblk1boot1.
