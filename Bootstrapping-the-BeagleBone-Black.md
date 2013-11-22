@@ -260,6 +260,11 @@ _NOTE: This fix doesn't always seem to work depending on the state (updates/upgr
 The BeagleBone doesn't come with the Python compiler, which is need for Node to build, so
 
     opkg install python-compiler
+    opkg install python-misc
+    opkg install python-multiprocessing
+    opkg install python-distutils
+    opkg install python-setuptools
+    opkg install python-simplejson
 
 before continuing.
 
