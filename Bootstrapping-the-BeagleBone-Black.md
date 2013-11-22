@@ -329,6 +329,51 @@ Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]], the stock BlueZ inst
 
 _NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem for now as we aren't using bonescript._
 
+##Manually Installing avahi-compat
+
+The _avahi daemon_ distributed with Angstrom Linux comes without any support for _avahi-compat_ which is needed by the node _mdns_ package.
+
+_NOTE: See [this discussion of the issues with the avahi-compat package](https://github.com/agnat/node_mdns/issues/73) for further details._
+
+###Installing libdaemon
+
+Avahi depends on _libdaemon_ which doesn't appear to be available as a package under Angstrom, we need to download, build and install it from source.
+
+    opkg install texinfo
+    git clone git://git.0pointer.de/libdaemon
+    cd libdaemon
+    autoreconf -i
+    autoconf configure.ac > configure
+    chmod uog+x configure
+    ./configure
+    make
+    make install
+
+###Rebuiling Avahi
+
+We therefore have to recompile _avahi_ from scratch and copy the relevant compat libraries into the existing _avahi_ distribution.
+
+    cd ~
+    mkdir avahi
+    cd avahi
+    wget http://avahi.org/download/avahi-0.6.31.tar.gz
+    tar -zxvf avahi-0.6.31.tar.gz
+    cd avahi-0.6.31
+    export PTHREAD_CFLAGS='-lpthread'
+    opkg install libssp-dev
+    opkg install intltool
+    export LIBDAEMON_CFLAGS=-I/usr/local/include
+    export LIBDAEMON_LIBS=-L/usr/local/lib
+    ./configure --disable-static --disable-mono --disable-monodoc --disable-gtk3 --disable-gtk --disable-qt3 --disable-python --disable-qt4 --disable-core-docs --enable-compat-libdns_sd --disable-tests --with-distro=none
+    make
+
+_NOTE: Do not run "make install" as we want to copy the relevant files into the existing distribution rather than attempting to replace it._
+
+    cd avahi-compat-libdns_sd/.libs/
+    cp libdns_sd.so /usr/lib
+    cd ..
+    cp dns_sd.h /usr/include
+
 ##Installing the Steward
 
 Check out the steward from its Git repository,
