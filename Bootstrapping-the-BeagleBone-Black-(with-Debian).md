@@ -172,6 +172,77 @@ _NOTE: With the SD Card present the Beaglebone Black will now boot into Debian w
 
 One of the main reasons to boot from the SD card rather than the internal eMMC image is that we need more room to work and right now the prebuilt Debian image is sized to fit neatly into the internal eMMC space. However the image can be resized to take full advantage of additional space available on our SD card. 
 
-    fdisk /dev/mmcblk0
+    sudo fdisk /dev/mmcblk0
+    
+    Command (m for help): p
+    
+    Disk /dev/mmcblk0: 3904 MB, 3904897024 bytes
+    4 heads, 16 sectors/track, 119168 cylinders, total 7626752 sectors
+    Units = sectors of 1 * 512 = 512 bytes
+    Sector size (logical/physical): 512 bytes / 512 bytes
+    I/O size (minimum/optimal): 512 bytes / 512 bytes
+    Disk identifier: 0x80000000
+    
+            Device Boot      Start         End      Blocks   Id  System
+    /dev/mmcblk0p1   *        2048        4095        1024    1  FAT12
+    /dev/mmcblk0p2            4096     3751935     1873920   83  Linux
+    
+    Command (m for help): d
+    Partition number (1-4): 2
+    
+    Command (m for help): n
+     Partition type:
+       p   primary (1 primary, 0 extended, 3 free)
+       e   extended
+     Select (default p): p
+     Partition number (1-4, default 2): 2
+     First sector (4096-7626751, default 4096): 
+     Using default value 4096
+     Last sector, +sectors or +size{K,M,G} (4096-7626751, default 7626751): 
+     Using default value 7626751
+    
+     Command (m for help): p
 
-_NOTE: The booted device is always device 0 as in: mmcblk0. The internal eMMC always has the_ mmcblkXboot0 _and_ mmcblkXboot1 _entries. If the device is booted from eMMC the entries will be_ mmcblk0boot0 _and_ mmcblk0boot1. _If the device is NOT booted from eMMC the entries will be_ mmcblk1boot0 _and_ mmcblk1boot1.
+      Disk /dev/mmcblk0: 3904 MB, 3904897024 bytes
+      4 heads, 16 sectors/track, 119168 cylinders, total 7626752 sectors
+      Units = sectors of 1 * 512 = 512 bytes
+      Sector size (logical/physical): 512 bytes / 512 bytes
+      I/O size (minimum/optimal): 512 bytes / 512 bytes
+      Disk identifier: 0x80000000
+     
+             Device Boot      Start         End      Blocks   Id  System
+     /dev/mmcblk0p1   *        2048        4095        1024    1  FAT12
+     /dev/mmcblk0p2            4096     7626751     3811328   83  Linux
+     
+      Command (m for help): w
+       The partition table has been altered!
+      
+       Calling ioctl() to re-read partition table.
+      
+       WARNING: Re-reading the partition table failed with error 16: Device or resource busy.
+       The kernel still uses the old table. The new table will be used at
+       the next reboot or after you run partprobe(8) or kpartx(8)
+       Syncing disks.
+      
+and now we've altered the partition table go ahead and reboot.
+
+Once the board has rebooted, ssh back into and go ahead and resize the file system to fill the now larger partition,
+
+    sudo resize2fs /dev/mmcblk0p2
+    resize2fs 1.42.5 (29-Jul-2012)
+    Filesystem at /dev/mmcblk0p2 is mounted on /; on-line resizing required
+    old_desc_blocks = 1, new_desc_blocks = 1
+    The filesystem on /dev/mmcblk0p2 is now 952832 blocks long.
+
+all of the space on the SD card is now available to use, on a 4GB card for instance we should have roughly 3.1GB free,
+
+    Filesystem      Size  Used Avail Use% Mounted on
+    rootfs          3.6G  356M  3.1G  11% /
+    /dev/root       3.6G  356M  3.1G  11% /
+     devtmpfs        248M     0  248M   0% /dev
+     tmpfs            50M  228K   50M   1% /run
+     tmpfs           5.0M     0  5.0M   0% /run/lock
+     tmpfs           100M     0  100M   0% /run/shm
+    /dev/mmcblk0p1 1004K  478K  526K  48% /boot/uboot
+
+_NOTE: The booted device is always device 0, i.e._ mmcblk0. _The internal eMMC always has the_ mmcblkXboot0 _and_ mmcblkXboot1 _entries. If the device is booted from eMMC the entries will be_ mmcblk0boot0 _and_ mmcblk0boot1. _If the device is NOT booted from eMMC the entries will be_ mmcblk1boot0 _and_ mmcblk1boot1.
