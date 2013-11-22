@@ -403,14 +403,7 @@ After the installation has been completed you'll need to go into the _node_modul
     make
     npm install -l
 
-_NOTE: If you don't rebuild sqlite3 by hand you'll get a "Error: Cannot find module '../build/Release/node_sqlite3.node'" error when the steward starts._
-
-###Disabling Chromecast and AppleTV
-
-Since we've disabled _mdns_ and removed support for both the Apple TV and Chromecast from the steward we have to go ahead and disable the drivers for these devices. Add the following lines at the top of both _devices/devices-media/media-video-appletv.js_ and _devices/devices-media/media-video-chromecast.js_
-
-    exports.start = function() {};
-    return;
+_NOTE: If you don't rebuild sqlite3 by hand you'll get a_ "Error: Cannot find module '../build/Release/node_sqlite3.node'" _error when the steward starts._
 
 ###Starting Bluetooth LE
 
