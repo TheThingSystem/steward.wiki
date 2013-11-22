@@ -385,27 +385,11 @@ Delete the node_modules directory if it exists, as the depending on the last bui
 
     rm -rf node_modules
 
-As the node.js _mdns_ package currently doesn't build on the BeagleBone Black due to [issues with the _avahi-compat_ package](https://github.com/agnat/node_mdns/issues/73). Go ahead and edit the _package.json_ file in your favourite editor and remove the lines that says,
-
-        , "mdns"                : "git://github.com/TheThingSystem/node_mdns.git"
-        , "eureka-dongle"       : "git://github.com/TheThingSystem/eureka-dongle.git"
-        , "airplay"             : "git://github.com/TheThingSystem/node-airplay.git"
-
-this is the _mdns_ package itself, and the packages for the [Chromecast](https://github.com/TheThingSystem/eureka-dongle) and the [Apple TV](https://github.com/benvanik/node-airplay) which need _mdns_ to function correctly.
-
-However _mdns_ support removes some other third party modules that would normally be installed as dependences but that are also needed by the steward to run, you'll therefore need to add in the following lines into the _package.json_ file,
-
-        , "pkginfo"             : "0.3.0"
-        , "underscore"          : "1.5.1"
-        , "cycle"               : "1.0.2"
-        , "colors"              : "0.6.2"
-        , "async"               : "0.2.9"
-  
-The go ahead and build and install the libraries,
+Then go ahead and build and install the libraries,
 
     npm install -l
 
-_NOTE: If you get an error "dns_sd.h: No such file or directory" error at this stage you have forgotten to  remove the mdns module from the package.json file._
+_NOTE: If you get an error_ "dns_sd.h: No such file or directory" _error at this stage see above for how to rebuild the avahi daemon._
 
 This will definitely take a while. Go make coffee.
 
