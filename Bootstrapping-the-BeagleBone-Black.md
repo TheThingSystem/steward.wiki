@@ -174,7 +174,7 @@ then
 
 This will take some time. You might want to go make a cup of coffee and maybe another grilled cheese sandwich. After the upgrade is finished *reboot the BeagleBone* before proceeding, and reconnect.
 
-_NOTE: The BeagleBone Black is still under heavy development and as a result the repositories can be somewhat unstable. This stage can therefore sometimes generate a lot of errors depending on the state of the repositories. As a result you *MAY WISH TO SKIP UPGRADING THE STEP*_
+_NOTE: The BeagleBone Black is still under heavy development and as a result the repositories can be somewhat unstable. This stage can therefore sometimes generate a lot of errors depending on the state of the repositories. As a result you *MAY WISH TO SKIP THIS STEP* and not attempt to upgrade the OS at this time._
 
 ##Enabling NTP
 
