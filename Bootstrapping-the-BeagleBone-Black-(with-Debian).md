@@ -10,7 +10,7 @@ _NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A
 
 ## Accessing the board
 
-The BeagleBone Black ships with a copy of Angstrom Linux on the internal eMMC. While Angstrom isn't a good platform to run the steward, we do want to install both Network and Serial drivers for Mac OS X before we go ahead and swap out our operating systems. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
+The BeagleBone Black ships with a copy of Angstrom Linux on the internal eMMC. While Angstrom [[isn't a good platform|Bootstrapping the BeagleBone Black]] to run the steward, we do want to install both Network and Serial drivers for Mac OS X before we go ahead and swap out our operating systems. The first gives you network-over-USB access to your BeagleBone, the second direct serial access. You'll need both sets of drivers. 
 
 Plug the board into your computer using the USB cable, wait while the board boots. Open up the _BEAGLEBONE_ volume and click on the _START.htm_ file, go to _Step #2_ in the file.
 
