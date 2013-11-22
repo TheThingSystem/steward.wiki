@@ -376,6 +376,8 @@ _NOTE: Do not run "make install" as we want to copy the relevant files into the 
 
 ##Installing the Steward
 
+_NOTE: We're extremely tight for space on the internal eMMC, you should go ahead and clean up all of the source code and build directories in the root home directory before proceeding at this point._
+
 Check out the steward from its Git repository,
 
     git clone https://github.com/TheThingSystem/steward.git
@@ -428,6 +430,8 @@ The go ahead and restart _connman_ using _systemctl_,
 
 or alternatively reboot your BeagleBone to restart the service.
 
+_NOTE: In some cases restarting the connman.service can cause the BeagleBone to freeze, in which case you'll have to power cycle the board._
+
 ####Manually starting the bluetooth deamon
 
 Make sure your Bluetooth 4.0 USB adaptor is plugged into the Pi, then type
@@ -436,7 +440,7 @@ Make sure your Bluetooth 4.0 USB adaptor is plugged into the Pi, then type
 
 you should see something like this,
 
-    hci0:	Type: BR/EDR  Bus: USB
+    hci0:    Type: BR/EDR  Bus: USB
     	     BD Address: 00:1A:7D:DA:71:0C  ACL MTU: 310:10  SCO MTU: 64:8
 	     DOWN 
 	     RX bytes:467 acl:0 sco:0 events:18 errors:0
@@ -444,7 +448,7 @@ you should see something like this,
 
 This shows that the device is in a down state. To bring it up you can issue the following command,
 
-    sudo hciconfig hci0 up
+    hciconfig hci0 up
 
 then type
 
@@ -452,15 +456,15 @@ then type
 
 and you should see something more like this,
 
-    hci0:	Type: BR/EDR  Bus: USB
+    hci0:   Type: BR/EDR  Bus: USB
 	    BD Address: 00:1A:7D:DA:71:0C  ACL MTU: 310:10  SCO MTU: 64:8
-	    UP RUNNING PSCAN 
+	    UP RUNNING 
 	    RX bytes:979 acl:0 sco:0 events:43 errors:0
 	    TX bytes:910 acl:0 sco:0 commands:43 errors:0
 
 Just to check things are working correctly type,
 
-    sudo hcitool lescan
+    hcitool lescan
 
 and you should see any Bluetooth LE peripherals that are within range, e.g. 
 
