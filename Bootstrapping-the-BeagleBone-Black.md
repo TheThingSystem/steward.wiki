@@ -1,3 +1,5 @@
+**WARNING: These instructions will walk you through installing the steward on Angstrom Linux. While it's possible the resulting system is extremely fragile. Instead we advise you to [[Build a Debian Wheezy distribution|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] instead.
+
 Starting with a new board the first step is to plug the board into your laptop using the mini-USB cable provided. The BeagleBone has two USB ports, a full sized USB-A port, and a mini-USB port. The mini port is located on the reverse side of the board near the Ethernet jack.
 
 The board should boot and you should see a solid blue light next to the 5V power jack. When startup is completed, a new mass storage device called _BEAGLEBONE_ should appear on your desktop.
