@@ -464,9 +464,9 @@ Properties are expressed in a consistent set of units:
 
 * _percentage_    - [0 .. 100]
 * _degrees_       - [0 .. 360)
-* _mireds_        - [154 .. 500] (philips hue, aka 2000-6500K)
+* _mireds_        - [154 .. 500] (MK^-1, reciprocal mega-kelvins)
 * _meters/second_ - [0 .. N]
-* _coordinates_   - [latitude, longitude] -or- [latitude, longitude, elevation]
+* _coordinates_   - [latitude, longitude] -or- [latitude, longitude, elevation] -or- [latitude, longitude, elevation, accuracy]
 * _meters_        - [0 .. N]
 * _kilometers_    - [0 .. N]
 * _milliseconds_  - [0 .. N]
@@ -510,7 +510,21 @@ three properties must be present in all devices:
 
     * _green_, _blue_, _orange_, or _red_ - for reporting steward health
 
-* _updated_ - a timestamp
+* _updated_ - a _timestamp_
+
+In addition, there are a few optional properties that might be supported by any device:
+
+* _location_ - a _coordinates_ array
+
+* _placement_ - a string (e.g., "front yard")
+
+* _batteryLevel_ - a _percentage_
+
+* _lqi_ - an _s8_ value indicating proximity (higher is closer)
+
+* _nextSample_ - a timestamp
+
+* _text_ - a string
 
 #### Measurement Properties
 
@@ -564,8 +578,6 @@ At a minimum, two properties must be present:
 
 In addition, depending on the capabilities of the device, additional properties may be present:
 
-* _coordinates_ - an array containing latitude (degrees), longitude (degrees), and optionally elevation (meters)
-
 * _humidity_ - a percentage
 
 * _co2_ - in parts-per-million
@@ -574,12 +586,38 @@ In addition, depending on the capabilities of the device, additional properties 
 
 * _pressure_ - in millibars
 
+* _airQuality_ - in sigmas
+
+* _smoke_ - in sigmas
+
+* _co_ - in sigmas
+
+* _no2_ - in sigmas
+
+* _hcho_ - in sigmas
+
+* _needs*_ - _true_ or _false_
+
+* _advise*_ - a string (e.g., "front yard")
+
 Please note that the _updated_ and _lastSample_ properties report different things:
 _lastSample_ indicates when the climate properties where last measured,
 whilst _updated_ indicates the last change in state for the device
 (i.e., it is possible for _updated_ to change regardless of whether _lastSample_ changes;
 however, whenever _lastSample_ changes to reflect a more recent measurement,
 _updated_ will also change to the current time).
+
+Finally, control devices may have additional properties:
+
+_away_ - either _off_ or _on_
+
+_hvac_ - either _off_, _cool_, _heat_, or _fan_
+
+_fan_ - either _on_, _auto_, or the number of milliseconds that it should run
+
+_goalTemperature_ - the desired temperature
+
+_leaf_ - either _off_ or _on_
 
 ### Gateway
 These are devices that interface to non-IP devices,
@@ -654,18 +692,29 @@ Any of these properties may be present, which are set with the _on_ task:
 
     * _color.rgb_ - with parameters _r_, _g_, and _b_, each a integer-value between 0 and 255
 
+    * _color.rgb16_ - with parameters _r_, _g_, and _b_, each a integer-value between 0 and 65535
+
+    * _color.rgbow_ - with parameters _r_, _g_, _b_, _o_, and _w_, each a integer-value between 0 and 255
+
     * _color.hue_ - with parameters _hue_ (in degrees) and _saturation_ (as a percentage)
 
     * _color.temperature_ - with parameter _temperature_ expressed in mireds
 
     * _color.cie1931_ - with parameters _x_ and _y_ expressed as a real-value between 0 and 1
 
-* _brightness_ - an integer-value percentage of the bulb's possible output
-
 With respect to the color model,
 the list above is presented starting at the least-desirable (_rgb_) to the most-desirable (_cie1931_).
 Clueful clients that manage the lighting environment should take note of which models are supported by a device and use the
 most desirable.
+
+In addition, there are some optional properties:
+
+* _brightness_ - an integer-value percentage of the bulb's possible output
+
+* _color.fixed_ - _true_ or _false_ (if true, the color may not be changed)
+
+* _pps_ - _u16_ the number of pixels in a pixel strip
+
 
 ### Media
 These are devices that control the "media environment".
@@ -709,14 +758,17 @@ The naming pattern is:
     /device/motive/2d/XYZ
     /device/motive/3d/XYZ
     /device/motive/ptz/XYZ
+    /device/motive/VENDOR/MODEL
 
-**TBD**
+_under review_
 
 ### Presence
 These are devices that report presence.
 The naming pattern is:
 
     /device/presence/fob/XYZ
+    /device/presence/mobile/XYZ
+    /device/presence//XYZ/tag
 
 At a minimum, two properties must be present:
 
@@ -728,7 +780,7 @@ At a minimum, two properties must be present:
 
     * _recent_ - the device was recently detected (to save device power, the steward does not continuously probe the device)
 
-* _rssi_ - an integer-value between -127 and 128 indicating proximity
+* _lqi_ - an integer-value between -127 and 128 indicating proximity (higher is closer)
 
 At a minimum, one task must be present:
 
