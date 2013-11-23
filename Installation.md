@@ -84,23 +84,7 @@ From this point, to boot from the SD card you simply need to place the card in t
 
 ###General Instructions
 
-When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. The first time the steward boots you should go to,
-
-   https//<IP_ADDRESS>:8888/client.html
-
-and follow the prompts to create an user identity to authenticate to the steward.
-
-Then visit
-
-   https://<IP_ADDRESS>:8888/
-
-you will be presented with the d3 example client.
-
-NOTE: If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for the associated IP address otherwise there will be problems loading the d3 client.
-
-NOTE: The board will obtain its IP address automatically via DHCP. You should be able to find what this is from your router. Alternatively it might well show up as "steward.local" via mDNS on your network.
-
-NOTE: The first time the steward starts it will take longer to boot as it's creating an public-private key pair.
+After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]].
 
 ##Installation using Package Management
 
