@@ -10,9 +10,6 @@ If you want to install the _steward_ from source you should follow the appropria
 
 * Debian Wheezy on the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] and original BeagleBone Rev.A6 (white)
 
-The _steward_ is also mostly functional, but without _mdns_ capability on the following platform,
-
-
 ## Disk images
 
 There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
