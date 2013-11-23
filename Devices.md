@@ -317,7 +317,7 @@ prefix:
       devices.discover(info);
     });
 
-Discovery via TSRP occurs when the steward receives a multicast message on the [[TSRP|Thing-Sensor-Report-Protocol]] port.
+Discovery via TSRP occurs when the steward receives a multicast message on the [[TSRP|Thing-Sensor-Reporting-Protocol]] port.
 
 
 ## Design Patterns
