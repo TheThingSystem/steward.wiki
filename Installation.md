@@ -6,17 +6,30 @@ If you want to install the _steward_ from source you should follow the appropria
 
 * [[OS X|Bootstrapping-on-OS-X]] on the Mac
 
-* Linux on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
+* Raspbian Wheezy on the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]]
+
+* Debian Wheezy on the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] and original BeagleBone Rev.A6 (white)
 
 The _steward_ is also mostly functional, but without _mdns_ capability on the following platform,
 
-* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
 
 ## Disk images
 
-There is a [raw disk disk image available for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Raspbian. You will need a 4GB SD card.
+There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
 
-Go ahead and download the [latest version of our distribution](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing). Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+The latest release is **version 1.2** (23rd November 2013)
+
+The latest Raspberry Pi image is: [sdcard_rpi_1.2.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_rpi_1.2.img) = a74fff781f52a9d71259a83d18de14ea
+
+The latest Beaglebone Black image is: [sdcard_bbb_1.2.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_bbb_1.2.img) = cd29c8c0c5f0995dcb1274a772776ea3
+
+The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
+
+===Copying the Disk Image to an SD Card
+
+Insert your SD card into your Macbook. Open up a Terminal window and type df -h, remember the device name for your SD Card. In my case it's /dev/disk1. We'll need to use the raw device, /dev/rdisk1.
 
     Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
     /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
@@ -29,31 +42,68 @@ Unmount the card,
 
     sudo diskutil unmount /dev/disk1s1
 
-rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your downloads folder and type
+rather than ejecting it by dragging it to the trash. Then in the Terminal window change to the directory with your disk image in and type,
 
-    sudo dd bs=1m if=2013-05-25-wheezy-raspbian.img of=/dev/rdisk1
+    sudo dd bs=1m if=sdcard.img of=/dev/rdisk1
 
-if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. The card should automatically remount when _dd_ is done.
+if the above command report an error "dd: bs: illegal numeric value", change bs=1m to bs=1M. 
 
-Eject the card with the command, 
+The card should automatically remount when dd is done. Eject the card with the command,
 
     sudo diskutil eject /dev/rdisk1
 
-Insert the card in the Raspberry Pi, plug the Pi into the Ethernet, and then connect the power to start it booting. A red LED will initially come on, however the green ACT LED should start flashing, and the orange FDX and LNK LEDS should light up if the boot works correctly. If you run into problems you can [troubleshoot](http://elinux.org/R-Pi_Troubleshooting#Power_.2F_Start-up).
+===Instructions for the Raspberry Pi
 
-The _steward_ should automatically start at boot time.
+Insert the SD card in the board, plug in your Bluetooth LE dongle, plug the board into the Ethernet, and then connect the power to start it booting. A red LED will initially come on, however the green ACT LED should start flashing, and the orange FDX and LNK LEDS should light up if the boot works correctly.
 
-##Other platforms
+When the board boots it should automatically bring up both Bluetooth LE and the Steward.
 
-The _steward_ is currently being tested on the other platforms, including the [[BeagleBone|Bootstrapping-the-BeagleBone]]. The _steward_ is also mostly functional, but without _mdns_ capability on,
+===Instructions for the Beaglebone Black
 
-* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
+Power the BeagleBone Black down and locate the "User Boot" button. It's located on the top side of the board, directly above the micro SD card slot which is located on the reverse side along with the mini and micro USB sockets.
 
-Additionally partial instructions for these new platforms exist but aren't guaranteed to work:
+The BeagleBone Black will try to boot the internal Angstrom image by default. To boot from our SD Card, you’ll need to hold down the User Boot button while powering-on the board. You should see two of the blue lights come on. At this point you can let go of the User Boot button.
 
-* [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
+When the board boots it should automatically bring up both Bluetooth LE and the Steward.
 
-_NB: These instructions are currently incomplete. Please see the instructions for the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] for hints to how to carry through to completion on these platforms at this time._
+With the SD Card present in the microSD slot the Beaglebone Black will boot into Debian only if the User Boot button is held as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC.
+
+This can get fairly tedious.You can replace the internal Angstrom image with a "default" Debian distribution—which does not contain the steward or #thethingsystem—but does know to check for the presence of an SD card before booting.
+
+To do this ssh into the Beaglebone—the username and password are both "debian"—and proceed as below,
+
+    cd ~
+    sudo su
+    wget http://s3.armhf.com/debian/wheezy/bone/debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz
+    xz -cd debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz > /dev/mmcblk1
+
+this will take a while. When it is complete your command prompt will return, and the internal eMMC memory will have a default version of Wheezy installed. Since the image is pretty large you should delete it at this point
+
+    rm debian-wheezy-7.2-armhf-3.8.13-bone30.img.xz
+
+To test it has worked you should un-plug the power supply, remove the microSD card and then connect the power again. It should boot back up into Debian.
+
+From this point, to boot from the SD card you simply need to place the card in the microSD slot and connect the power. No more holding down the User Boot button.
+
+===General Instructions
+
+When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. The first time the steward boots you should go to,
+
+   https//<IP_ADDRESS>:8888/client.html
+
+and follow the prompts to create an user identity to authenticate to the steward.
+
+Then visit
+
+   https://<IP_ADDRESS>:8888/
+
+you will be presented with the d3 example client.
+
+NOTE: If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for the associated IP address otherwise there will be problems loading the d3 client.
+
+NOTE: The board will obtain its IP address automatically via DHCP. You should be able to find what this is from your router. Alternatively it might well show up as "steward.local" via mDNS on your network.
+
+NOTE: The first time the steward starts it will take longer to boot as it's creating an public-private key pair.
 
 ##Installation using Package Management
 
