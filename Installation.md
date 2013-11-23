@@ -10,7 +10,7 @@ If you want to install the _steward_ from source you should follow the appropria
 
 * Debian Wheezy on the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] and original BeagleBone Rev.A6 (white)
 
-We also have instructions on [[how to build the steward on the default Angstrom distribution|Bootstrapping-the-BeagleBone-Black] on the BeagleBone Black. However we do not advise this as the build suffers from mDNS and several other problems relating to third party library problems.
+We also have instructions on [[how to build the steward on the default Angstrom distribution|Bootstrapping-the-BeagleBone-Black]] on the BeagleBone Black. However we do not advise this as the build suffers from mDNS and several other problems relating to third party library problems.
 
 ## Disk images
 
