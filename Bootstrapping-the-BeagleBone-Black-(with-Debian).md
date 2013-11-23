@@ -377,7 +377,7 @@ We'll also need some other libraries that aren't installed by default in on the 
 
 ##Installing BlueZ
 
-The [noble](https://github.com/sandeepmistry/noble) library library is tested with BlueZ 4.100 and 4.101. The stock BlueZ available on Wheezy is 4.99, but this does not support Bluetooth LE devices, so you need to go ahead and install by hand. Download the [version 4.101](https://www.kernel.org/pub/linux/bluetooth/bluez-4.101.tar.gz) and then,
+The [noble](https://github.com/sandeepmistry/noble) library library is tested with BlueZ 4.100 and 4.101. The stock BlueZ available on Wheezy is 4.99, but this does not support Bluetooth LE devices, so you need to go ahead and re-install by hand. Download the [version 4.101](https://www.kernel.org/pub/linux/bluetooth/bluez-4.101.tar.gz) and then,
 
     wget https://www.kernel.org/pub/linux/bluetooth/bluez-4.101.tar.gz
     tar -zxvf bluez-4.101.tar.gz
@@ -388,7 +388,57 @@ The [noble](https://github.com/sandeepmistry/noble) library library is tested wi
 
 This will take a while, although nothing like as long as the node.js installation.
 
+For some reason _hciconfig_ isn't correctly installed during the _make install_ phase and you will have to manually copy it from the build directory to _/usr/local/bin_,
+
+    sudo cp tools/hciconfig /usr/local/bin
+
 _NOTE: Current testing is using the [IOGEAR GBU521 Adaptor](http://www.iogear.com/product/GBU521/), however other adaptors have been tested and appear to work._
+
+##Enabling Bluetooth
+
+Debian Wheezy comes with Bluetooth disabled, you need to go ahead and add the following modules to _/etc/modules_ 
+
+    # /etc/modules: kernel modules to load at boot time.
+    #
+    # This file contains the names of kernel modules that should be loaded
+    # at boot time, one per line. Lines beginning with "#" are ignored.
+    # Parameters can be specified after the module name.
+    alias net-pf-31 bluez
+    alias bt-proto-0 l2cap
+    alias bt-proto-1 hci
+    alias bt-proto-2 sco
+    alias bt-proto-3 rfcomm
+    alias bt-proto-4 bnep
+
+and then run
+
+    depmod -a 
+
+before rebooting.
+
+The Bluetooth Daemon should automatically start. Log back into your board, and making sure your Bluetooth LE USB adaptor is plugged in, type
+
+    hciconfig
+
+you should see something like this,
+
+    hci0:	Type: BR/EDR  Bus: USB
+	    BD Address: 00:1A:7D:DA:71:0C  ACL MTU: 310:10  SCO MTU: 64:8
+	    UP RUNNING PSCAN 
+	    RX bytes:979 acl:0 sco:0 events:43 errors:0
+	    TX bytes:910 acl:0 sco:0 commands:43 errors:0
+
+Just to check things are working correctly type,
+
+    sudo hcitool lescan
+
+and you should see any Bluetooth LE peripherals that are within range, e.g. 
+
+    LE Scan ...
+    78:C5:E5:6C:D5:EA (unknown)
+    78:C5:E5:6C:D5:EA Hone
+
+Hit ^C to stop the scan.
 
 ##Installing the Steward
 
@@ -404,6 +454,55 @@ Delete the node_modules directory if it exists, as the depending on the last bui
 
 This will take a while. Go make coffee.
 
-##Installing Bluetooth LE
+## Instructions for starting the Steward
 
-Debian Wheezy doesn't for the Beaglebone Black doesn't ship with Bluetooth installed
+In the _steward_ directory type
+
+    sudo ./run.sh
+
+Then follow [[these instructions|Instructions-for-starting-the-Steward]] for starting the steward.
+
+#Appendix - Starting at boot time
+
+Copy the steward.sh file from the _steward/platforms/beaglebone/init.d/_ directory into _/etc/init.d_, 
+
+    sudo cp steward.sh /etc/init.d/steward
+    sudo chmod uog+rx /etc/init.d/steward
+
+this script starts the _steward_ at boot time.
+
+You then need establish symbolic links to this script in the relevant _etc/rcX.d/_ directories,
+
+    sudo update-rc.d steward defaults
+
+if you ever want to stop the steward starting at boot time you should do,
+
+    sudo update-rc.d steward remove
+
+#Appendix - Cloning a Bootable SD Card
+
+There are times when you'll want to clone your Beaglebone SD Card. The easiest way to do this is shutdown the Beaglebone, take the card out, and insert it into your Macbook.
+
+IOpen up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
+
+    Filesystem      Size   Used  Avail Capacity  iused    ifree %iused  Mounted on
+    /dev/disk0s2   699Gi  367Gi  332Gi    53% 96214802 86992771   53%   /
+    devfs          206Ki  206Ki    0Bi   100%      714        0  100%   /dev
+    map -hosts       0Bi    0Bi    0Bi   100%        0        0  100%   /net
+    map auto_home    0Bi    0Bi    0Bi   100%        0        0  100%   /home
+    /dev/disk1s1    59Gi   33Gi   26Gi    57%  8739054  6768902   56%   /Volumes/SD Card
+
+Unmount the card,
+
+    sudo diskutil unmount /dev/disk1s1
+
+rather than ejecting it by dragging it to the trash. Then in the Terminal change directory to your Desktop folder and type
+
+    sudo dd bs=1m if=/dev/rdisk1 of=sdcard.img
+
+if the above command report an error _"dd: bs: illegal numeric value"_, change *bs=1m* to *bs=1M*. 
+
+A disk image will be created on your Desktop. You can use this image as you would a normal install image for the Beaglebone.
+
+_NOTE: The size of the image will be dependent on the size of the SD Card you are using on the Beaglebone._
+
