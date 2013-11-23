@@ -24,7 +24,7 @@ MD5 (sdcard_bbb_1.2.img) = cd29c8c0c5f0995dcb1274a772776ea3
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
 
-===Copying the Disk Image to an SD Card
+###Copying the Disk Image to an SD Card
 
 Insert your SD card into your Macbook. Open up a Terminal window and type df -h, remember the device name for your SD Card. In my case it's /dev/disk1. We'll need to use the raw device, /dev/rdisk1.
 
@@ -49,13 +49,13 @@ The card should automatically remount when dd is done. Eject the card with the c
 
     sudo diskutil eject /dev/rdisk1
 
-===Instructions for the Raspberry Pi
+###Instructions for the Raspberry Pi
 
 Insert the SD card in the board, plug in your Bluetooth LE dongle, plug the board into the Ethernet, and then connect the power to start it booting. A red LED will initially come on, however the green ACT LED should start flashing, and the orange FDX and LNK LEDS should light up if the boot works correctly.
 
 When the board boots it should automatically bring up both Bluetooth LE and the Steward.
 
-===Instructions for the Beaglebone Black
+###Instructions for the Beaglebone Black
 
 Power the BeagleBone Black down and locate the "User Boot" button. It's located on the top side of the board, directly above the micro SD card slot which is located on the reverse side along with the mini and micro USB sockets.
 
@@ -82,7 +82,7 @@ To test it has worked you should un-plug the power supply, remove the microSD ca
 
 From this point, to boot from the SD card you simply need to place the card in the microSD slot and connect the power. No more holding down the User Boot button.
 
-===General Instructions
+###General Instructions
 
 When the steward starts, it will be listening for https traffic on port 8888 and http traffic on 8887. The first time the steward boots you should go to,
 
