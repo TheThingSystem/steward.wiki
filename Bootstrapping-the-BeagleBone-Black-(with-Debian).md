@@ -373,6 +373,7 @@ We'll also need some other libraries that aren't installed by default in on the 
     sudo apt-get install libreadline-dev
     sudo apt-get install libdbus-glib-1-dev
     sudo apt-get install libexpat1-dev
+    sudo apt-get install bluetooth
 
 ##Installing BlueZ
 
@@ -402,3 +403,7 @@ Delete the node_modules directory if it exists, as the depending on the last bui
     npm install -l
 
 This will take a while. Go make coffee.
+
+##Installing Bluetooth LE
+
+Debian Wheezy doesn't for the Beaglebone Black doesn't ship with Bluetooth installed
