@@ -1,9 +1,5 @@
-Installation is different for the _BeagleBone Black_ and the original _BeagleBone_. The [[steward|Steward]] is currently being tested on both these platforms, and partial installation instructions for the two different platforms exist but aren't guaranteed to work, or even be complete.
+While we have a walk you through for [[installing the steward on Angstrom Linux|Bootstrapping-the-BeagleBone-Black]]. The resulting system works, but is extremely fragile due to third party library problems. Instead of following these instructions we advise you to [[build a Debian Wheezy distribution|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] instead.
 
-The steward is also mostly functional, but without mdns capability on the following platform,
+The resulting SD card will allow you to boot both on the _BeagleBone Black_ and the original white _BeagleBone_.
 
-* [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]]
-
-Instructions for the following platform are currently incomplete. Please see the instructions for the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] and the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black]] for hints to how to carry through to completion,
-
-* [[BeagleBone|Bootstrapping-the-BeagleBone-Rev.A6]] Rev.A6 (white)
+**If you do not want to go through the manual installation steps below we supply a [disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) for the Beaglebone. The disk image is the latest version of Debian Wheezy with the steward and its dependancies already installed. The steward will auto-start when the Beaglebone is booted, although especially on the first boot it may take a few moments to start as it has to generate an RSA key on startup. [Download the disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing), and [install it](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) as you would a normal version of the operating system.**
