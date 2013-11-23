@@ -149,9 +149,11 @@ _NOTE: Do not hold the User Boot button down too long as the board will attempt 
 
 _NOTE: If you don't see any lights come on, then it is usually because of a power issue - if you are powering over USB from your computer then try connecting to another power supply such as a USB charger._
 
-##Logging into the OS
+##Connecting to the Beaglebone
 
-Once the board has booted, login into the board the **username and password are both 'debian'**.
+When it boots the Beaglebone Black should bring up a *sshd* server, go to your router and find out the board's IP address. If your router is capable you might want to configure it so that the board's IP address is fixed in future and that it's got a local name that you can use rather than a raw IP address. 
+
+In any case connect to the Beaglebone Black with ssh. The username is _"debian"_ and the password is _"debian"_. 
 
     ssh debian@192.168.1.X
     debian@192.168.1.X's password:
@@ -166,9 +168,13 @@ Once the board has booted, login into the board the **username and password are 
     Last login: Fri Nov 22 18:41:16 2013 from dastardly.lan
     debian@debian-armhf:~$
 
+_NOTE: The "root" account is disabled by default, access to root-privileges is via sudo only._
+
+_NOTE: YOU SHOULD CHANGE THE DEFAULT PASSWORD THE FIRST TIME YOU LOGIN TO THE BEAGLEBONE BLACK._
+
 ##Flashing to eMMC (optional)
 
-With the SD Card present the Beaglebone Black will now boot into Debian whenever the User Boot button is held as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC.
+With the  SD Card present in the microSD slot the Beaglebone Black will now boot into Debian **whenever the User Boot button is held** as the power is turned on. If you do not hold the User Boot button down on boot the into the default Angstrom distribution which is still present on the internal eMMC.
 
 This can get fairly tedious. If you want you can flash the image we've just booted onto the internal eMMC. Once the default Angstrom image is replaced, you **won't have to hold down the User Boot button again** if there is an SD Card present.
 
@@ -297,7 +303,6 @@ You'll need to configure your Git identity before checking out the source otherw
     git config --global user.name "Alasdair Allan"
     git config --global user.email alasdair@babilim.co.uk
 
-
 Then go ahead and checkout _Node.js_
 
     git clone https://github.com/joyent/node.git
@@ -309,10 +314,12 @@ change directory and switch to v0.10.22 release.
 
 Now go ahead and build,
 
-    ./configure
+    ./configure --without-snapshot
     make
 
 This will take a long time, so go make a coffee or a toasted sandwich.
+
+_NOTE: There is a bug in the snapshot feature of the V8 engine and you must disable it. Building with snapshot turned on appears to work, however the binaries will seg fault at run time._
 
 Now go ahead and install _node_ and _npm_,
 
@@ -322,4 +329,74 @@ You might want to install _nodewiki_ at this point,
 
     sudo npm install -g nodewiki
 
+##Installing Node Version Manager
 
+Go ahead and install the [node version manager (nvm)](https://github.com/creationix/nvm),
+
+    git clone git://github.com/creationix/nvm.git ~/.nvm
+    echo ". ~/.nvm/nvm.sh" >> ~/.bashrc  
+    . ~/.nvm/nvm.sh
+
+make our version of Node the default
+
+    nvm alias default v0.10.22
+
+##Installing node-gyp
+
+We might also need node-gyp the Node.js native addon build tool
+
+    git clone https://github.com/TooTallNate/node-gyp.git
+    cd node-gyp
+    sudo npm install -g node-gyp
+
+this will be needed if we run into problems and need to rebuild any add on modules with code changes.
+
+##Installing Other Dependances
+
+We'll also need some other libraries that aren't installed by default in on the Pi. You should go ahead and install these now,
+
+    sudo apt-get install libpcap-dev
+    sudo apt-get install libavahi-client-dev
+    sudo apt-get install libavahi-core7
+    sudo apt-get install libnss-mdns
+    sudo apt-get install avahi-discover
+    sudo apt-get install libavahi-compat-libdnssd-dev
+    sudo apt-get install libusb-1.0-0-dev
+    sudo apt-get install libusbhid-common
+    sudo apt-get install libusb-dev
+    sudo apt-get install libglib2.0-dev
+    sudo apt-get install automake
+    sudo apt-get install libudev-dev
+    sudo apt-get install libical-dev
+    sudo apt-get install libreadline-dev
+    sudo apt-get install libdbus-glib-1-dev
+    sudo apt-get install libexpat1-dev
+
+##Installing BlueZ
+
+The [noble](https://github.com/sandeepmistry/noble) library library is tested with BlueZ 4.100 and 4.101. The stock BlueZ available on Wheezy is 4.99, but this does not support Bluetooth LE devices, so you need to go ahead and install by hand. Download the [version 4.101](https://www.kernel.org/pub/linux/bluetooth/bluez-4.101.tar.gz) and then,
+
+    wget https://www.kernel.org/pub/linux/bluetooth/bluez-4.101.tar.gz
+    tar -zxvf bluez-4.101.tar.gz
+    cd bluez-4.101
+    ./configure 
+    make
+    sudo make install
+
+This will take a while, although nothing like as long as the node.js installation.
+
+_NOTE: Current testing is using the [IOGEAR GBU521 Adaptor](http://www.iogear.com/product/GBU521/), however other adaptors have been tested and appear to work._
+
+##Installing the Steward
+
+Check out the steward from its Git repository,
+
+    git clone https://github.com/TheThingSystem/steward.git
+    cd steward/steward
+
+Delete the node_modules directory if it exists, as the depending on the last build these may be for OS X, and go ahead and install the libraries,
+
+    rm -rf node_modules
+    npm install -l
+
+This will take a while. Go make coffee.
