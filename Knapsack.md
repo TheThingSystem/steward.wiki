@@ -107,7 +107,7 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 
 ### [mobile/mqtt](http://mqttitude.org) - _complete_
 
-### [reelyactive/tag](http://reelyactive.org) - _nearly complete_
+### [reelyactive/tag](http://reelyactive.com) - _nearly complete_
 
 
 ## /device/sensor
@@ -117,7 +117,7 @@ The Roku API lacks monitoring calls (e.g., "what is running" or "what is it doin
 ### [texas-instruments/sensortag](http://processors.wiki.ti.com/index.php/SensorTag_User_Guide) - _complete_ - thank you [@sandeepmistry](https://github.com/sandeepmistry)!
 Be careful: you can exhaust the battery very quickly -- use this as a multi-function sensor, not a presence beacon.
 
-### [wemo/motion](http://www.belkin.com/us/wemo-motion) - _complete_
+### [wemo/motion](http://www.belkin.com/us/F7C028-APL/p/P-F7C028-APL/) - _complete_
 
 
 ## /device/switch
@@ -128,7 +128,7 @@ Requires either the Insteon hub or SmartLinc.
 ### [insteon/onoff](http://www.insteon.com/2456s3-appliancelinc.html) - _complete_
 Requires either the Insteon hub or SmartLinc.
 
-### [wemo/onoff](http://www.belkin.com/us/wemo-switch) - _complete_
+### [wemo/onoff](http://www.belkin.com/us/F7C027/p/P-F7C027/) - _complete_
 
 
 ## /device/wearable
