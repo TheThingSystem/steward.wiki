@@ -16,7 +16,7 @@ The steward also needs your help.
 When the steward starts from scratch, it doesn't know it's physical location.
 In order to calculate solar events such as sunrise, it needs to know it's physical coordinates.
 
-Normally, when the first client does a successful _tap_, it will ask you for permission to configure the steward with location and other information. However, the _tap_ isn't implemented yet; so, at least for now, you will need to configure the steward using the d3 example client to create a "place" [[Actors|Actor]] with this information.
+Normally, when the first client does a successful _tap_, it will ask you for permission to configure the steward with location and other information. However, the _tap_ isn't implemented yet; so, at least for now, you will need to configure the steward using the d3 example client to create a "place" [[actor|Actors]] with this information.
 
 ### What does the run.sh do?
 
