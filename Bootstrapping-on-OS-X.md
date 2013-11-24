@@ -5,7 +5,7 @@ First, make sure that _/usr/local/bin_ is before _/usr/bin_ in your $PATH.
 Second, make sure you have _Xcode_ installed on your system,
 and after starting _Xcode_ go to the "Preferences/Downloads" window and install the _Command Line Tools_.
 
-Second, get [homebrew](http://mxcl.github.io/homebrew/) on the system:
+Second, get [homebrew](https://github.com/mxcl/homebrew) on the system:
 
     $ ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
     $ brew doctor
