@@ -2,7 +2,7 @@ You can develop for the [[steward|Steward]], [[clients|Clients]] and [[things|Th
 
 ##Developing for the steward
 
-If you need to add a support for a consumer equipment talking some kind of industry, or manufacturer-specific protocol, which the steward [[terms a native protocol|The-Thing-Architecture]]. Then you'll need to [[understand how the steward|Steward]] handles [[devices|Devices]]. New devices speaking native protocols (rather than [[Simple Thing Protocol|Simple-Thing-Protocol]] or [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Report-Protocol]] can be added to the [[steward|Steward]] by [[creating a module|Devices]] with a path and name that conform to the [[Device Taxonomy|Devices]]. This module is detected and loaded by the steward during startup. 
+If you need to add a support for a consumer equipment talking some kind of industry, or manufacturer-specific protocol, which the steward [[terms a native protocol|The-Thing-Architecture]]. Then you'll need to [[understand how the steward|Steward]] handles [[devices|Devices]]. New devices speaking native protocols (rather than [[Simple Thing Protocol|Simple-Thing-Protocol]] or [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Reporting-Protocol]] can be added to the [[steward|Steward]] by [[creating a module|Devices]] with a path and name that conform to the [[Device Taxonomy|Devices]]. This module is detected and loaded by the steward during startup. 
 
 ##Developing clients
 
@@ -16,4 +16,4 @@ Using these two end points you can both [[monitor what is happening|Building-Sim
 
 ![Wiring Diagram](images/dht-22.png)
 
-Developing simple things which talk to the steward can be done in two ways. Either using the bi-directionally using the websocket based [[Simple Thing Protocol|Simple-Thing-Protocol]] to provide control, or if you need to report readings only using the much simpler multicast UDP based [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Report-Protocol]].
+Developing simple things which talk to the steward can be done in two ways. Either using the bi-directionally using the websocket based [[Simple Thing Protocol|Simple-Thing-Protocol]] to provide control, or if you need to report readings only using the much simpler multicast UDP based [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Reporting-Protocol]].
