@@ -84,9 +84,9 @@ To test it has worked you should un-plug the power supply, remove the microSD ca
 
 From this point, to boot from the SD card you simply need to place the card in the microSD slot and connect the power. No more holding down the User Boot button.
 
-###General Instructions
+###Accessing the steward
 
-After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]].
+After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]]. The steward will start automatically when your Raspberry Pi or Beaglebone boots. 
 
 ##Installation using Package Management
 
