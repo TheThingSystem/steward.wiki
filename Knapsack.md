@@ -80,7 +80,7 @@ Requires either the Insteon hub or SmartLinc.
 
 ## /device/media
 
-### [appletv/video](http://www.appletv.com/developer) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
+### [appletv/video](https://developer.apple.com/) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
 The API will report "track" information only if the API was used to play the media.
 
 ### [chromecast/video](http://www.google.com/chromecast) - _complete_ - thank you [@tmpvar](https://github.com/tmpvar)!
