@@ -86,7 +86,7 @@ From this point, to boot from the SD card you simply need to place the card in t
 
 ###Accessing the steward
 
-After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]]. The steward will start automatically when your Raspberry Pi or Beaglebone boots. 
+The steward will start automatically when your Raspberry Pi or Beaglebone boots, so after installation please see the documentation on [how to authenticate and login to the steward](https://github.com/TheThingSystem/steward/wiki/Instructions-for-starting-the-Steward#authentication). 
 
 ##Installation using Package Management
 
