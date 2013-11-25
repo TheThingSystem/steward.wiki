@@ -1,1 +1,1 @@
-For the BeagleBone Rev.A6 (white) please follow the instructions for the building a Debian Wheezy image for the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black-(with-Debian)]]. 
+For the BeagleBone Rev.A6 (white) please follow the instructions for the building a Debian Wheezy image for the [[BeagleBone Black|Bootstrapping-the-BeagleBone-Black-with-Debian]]. 

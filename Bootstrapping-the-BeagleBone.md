@@ -1,4 +1,4 @@
-While we have a walk you through for [[installing the steward on Angstrom Linux|Bootstrapping-the-BeagleBone-Black]]. The resulting system works, but is extremely fragile due to third party library problems. Instead of following these instructions we advise you to [[build a Debian Wheezy distribution|Bootstrapping-the-BeagleBone-Black-(with-Debian)]] instead.
+While we have a walk you through for [[installing the steward on Angstrom Linux|Bootstrapping-the-BeagleBone-Black]]. The resulting system works, but is extremely fragile due to third party library problems. Instead of following these instructions we advise you to [[build a Debian Wheezy distribution|Bootstrapping-the-BeagleBone-Black-with-Debian]] instead.
 
 The resulting SD card will allow you to boot both on the _BeagleBone Black_ and the original white _BeagleBone_.
 
