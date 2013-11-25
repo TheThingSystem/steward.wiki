@@ -272,7 +272,7 @@ For example,
 if the thing is a PTZ mount for a mobile device,
 the _udn_ parameter must uniquely identify the PTZ mount,
 regardless of whatever mobile device is providing the implementation.
-(Think of the _udn_ parameter as the serial number of the care function, and not the IP or MAC address of the platform:
+(Think of the _udn_ parameter as the serial number of the core function, and not the IP or MAC address of the platform:
 the IP or MAC address of a thing may change, but its serial number never will.)
 
 When the steward receives the _register_ message,
