@@ -14,7 +14,7 @@ _NOTE: The board uses the same power supply as the previous BeagleBone. 5VDC, 1A
 
 ## Installing the Operating System
 
-The main difference from the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
+The main difference from the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] for setup is that the BeagleBone ships with the Angstrom Linux distribution and boots from onboard flash memory. That means we don't have to up do an initial OS installation before talking to the board. However, it's advisable to go ahead and update the OS before continuing in any case.
 
 ###Downloading the Operating System
 
@@ -329,7 +329,7 @@ We'll also need some other libraries that aren't installed by default in on the 
     opkg install libpcap-dev
     opkg install sqlite3
 
-Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]], the stock BlueZ installed on the BeagleBone is 4.101. This is the version we need for the [noble](https://github.com/sandeepmistry/noble) library used by the steward, so no special steps are needed to install BlueZ on the BeagleBone
+Unlike the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]], the stock BlueZ installed on the BeagleBone is 4.101. This is the version we need for the [noble](https://github.com/sandeepmistry/noble) library used by the steward, so no special steps are needed to install BlueZ on the BeagleBone
 
 _NOTE: You may get an post install error for the "bonescript" package. We can probably ignore this problem for now as we aren't using bonescript._
 
@@ -413,7 +413,7 @@ _NOTE: If you don't rebuild sqlite3 by hand you'll get a_ "Error: Cannot find mo
 
 ###Starting Bluetooth LE
 
-Unlike the [[Raspberry Pi|Bootstrapping the Raspberry Pi]] the BeagleBone Black comes with BlueZ 4.101 installed. However by default the _connman_ service on the BeagleBone is set up to stop you bringing your Bluetooth device up, you'll need to edit the _/var/lib/connman/settings_ file to enable Bluetooth,
+Unlike the [[Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] the BeagleBone Black comes with BlueZ 4.101 installed. However by default the _connman_ service on the BeagleBone is set up to stop you bringing your Bluetooth device up, you'll need to edit the _/var/lib/connman/settings_ file to enable Bluetooth,
 
     [global]
     Timeservers=0.angstrom.pool.ntp.org;1.angstrom.pool.ntp.org;2.angstrom.pool.ntp.org;3.angstrom.pool.ntp.org
