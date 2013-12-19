@@ -34,7 +34,7 @@ You will probably want to customize this script for yourself. When the script st
 
 The first time you start the steward you'll need to create a user account. Go to
 
-     http://a.b.c.d:8888/client.html
+     https://a.b.c.d:8888/client.html
 
 and follow the instructions to create a user account. You can then use this to authenticate to the steward in future.
 
