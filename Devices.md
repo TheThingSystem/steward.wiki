@@ -342,9 +342,9 @@ Typically the steward is able to discover a gateway for a particular technology,
 and the module for that gateway then discovers "interesting" devices.
 Examples of these kinds of actors include things like:
 
-* /device/gateway/insteon/hub and /device/switch/insteon/dimmer, etc.
+* /device/gateway/insteon/9761 and /device/switch/insteon/dimmer, etc.
 
-* /device/gateway/netatmo/cloud and device/climate/netatmo/sensor
+* /device/gateway/netatmo/cloud and device/climate/netatmo/meteo
 
 When a gateway actor discovers an "interesting" device,
 it calls _devices.discover()_ to tell the steward to (re-)create it.
