@@ -393,6 +393,25 @@ an authorized client sends:
     , options   : { depth: 'all' }
     }
 
+#### Modify Activity
+To modify a activity,
+an authorized client sends:
+
+    { path      : '/api/v1/activity/modify/ID'
+    , requestID : 'X'
+    ...
+    }
+
+where _ID_ corresponds to the _activityID_ of the activity to be modified,
+_X_ is any non-empty string, e.g.,
+
+    { path      : '/api/v1/activity/modify/8'
+    , requestID : '3'
+    , armed     : false
+    }
+
+Any or all of the _name_, _armed_, _event_, _task_, and _comments_ fields may be provided.
+
 #### Perform Activity
 To perform a activity,
 an authorized client sends:
@@ -482,12 +501,29 @@ an authorized client sends:
     , options   : { depth: 'all' }
     }
 
+#### Modify Group
+To modify a group,
+an authorized client sends:
+
+    { path      : '/api/v1/group/modify/ID'
+    , requestID : 'X'
+    ...
+    }
+
+where _ID_ corresponds to the _groupID_ of the group having tasks to be modified,
+_X_ is any non-empty string, e.g.,
+
+    { path      : '/api/v1/group/perform/9'
+    , requestID : '3'
+    }
+
 #### Perform Group
 To perform the tasks associated with a group,
 an authorized client sends:
 
     { path      : '/api/v1/group/perform/ID'
     , requestID : 'X'
+    ...
     }
 
 where _ID_ corresponds to the _groupID_ of the group having tasks to be performed,
@@ -495,7 +531,10 @@ _X_ is any non-empty string, e.g.,
 
     { path      : '/api/v1/group/perform/9'
     , requestID : '3'
+    , members   : []
     }
+
+Any or all of the _parentID_, _name_, _type_, _operator_, _members_, and _comments_ fields may be provided.
 
 #### Delete Group
 To define a group,

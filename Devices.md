@@ -565,8 +565,7 @@ Now let's look at the ten categories of devices.
 These are devices that monitor or control the "breathable environment".
 The naming pattern is:
 
-    /device/climate/XYZ/control
-    /device/climate/XYZ/monitor
+    /device/climate/XYZ/QUALITY
 
 depending on whether control functions are available.
 
@@ -652,7 +651,7 @@ These are devices that provide an indication to the user that is related to neit
 "media environment".
 The naming pattern is:
 
-    /dev/indicator/MEDIA/XYZ
+    /dev/indicator/XYZ/MEDIA
 
 where MEDIA is usually _text_.
 
@@ -668,10 +667,12 @@ these devices are almost entirely uninteresting to the user.
 These are devices that control the "lighting environment".
 The naming pattern is:
 
+    /device/lighting/XYZ/bulb
     /device/lighting/XYZ/cfl
+    /device/lighting/XYZ/downlight
     /device/lighting/XYZ/led
-    /device/lighting/XYZ/fluorescent
-    /device/lighting/XYZ/incandescent
+    /device/lighting/XYZ/lightstrip
+    /device/lighting/XYZ/uplight
 
 Given the range of physical properties,
 it is challenging to provide an abstraction which preserves the fidelity of the device-specific color model.
@@ -720,8 +721,9 @@ In addition, there are some optional properties:
 These are devices that control the "media environment".
 The naming pattern is:
 
-    /device/media/audio/XYZ
-    /device/media/video/XYZ
+    /device/media/XYZ/audio
+    /device/media/XYZ/netcam
+    /device/media/XYZ/video
 
 At a minimum, these properties must be present:
 
@@ -755,10 +757,10 @@ At a minimum, these tasks must be available:
 These are devices that have some movement capability: either rotational or mobile.
 The naming pattern is:
 
-    /device/motive/2d/XYZ
-    /device/motive/3d/XYZ
-    /device/motive/ptz/XYZ
-    /device/motive/VENDOR/MODEL
+    /device/motive/XYZ/2d
+    /device/motive/XYZ/3d
+    /device/motive/XYZ/ptz
+    /device/motive/XYZ/automobile
 
 _under review_
 
@@ -766,9 +768,8 @@ _under review_
 These are devices that report presence.
 The naming pattern is:
 
-    /device/presence/fob/XYZ
-    /device/presence/mobile/XYZ
-    /device/presence//XYZ/tag
+    /device/presence/XYZ/fob
+    /device/presence/XYZ/mobile
 
 At a minimum, two properties must be present:
 
@@ -799,17 +800,22 @@ At a minimum, one property must be present:
 * _lastSample_ - a timestamp
 
 ### Switch
-These are devices that control power either in binary (_onoff_) or contiguously (_dimmer_).
+These are devices that control power either in binary (_onoff_), contiguously (_dimmer_), or as a group (_strip_).
+In addition, this category also includes devices that monitor power (_meter_).
 The naming pattern is:
 
-    /device/switch/XYZ/onoff
     /device/switch/XYZ/dimmer
+    /device/switch/XYZ/meter
+    /device/switch/XYZ/onoff
+    /device/switch/XYZ/strip
 
 The _status_ property may be the only property present:
 
 * _status_ - _on_, _off_, _busy_, or _waiting_
 
-At a minimum, two tasks must be available:
+For devices that control power,
+at a minimum,
+two tasks must be available:
 
 * _on_ - turns the power on
 
@@ -821,7 +827,7 @@ At a minimum, two tasks must be available:
 These are devices that are similar to fob devices, but meant to be more personal.
 The naming pattern is:
 
-    /device/wearable/watch/XYZ
+    /device/wearable/XYZ/watch
 
 Please consult the section on _Presence_ devices for further details.
 (In the future, it is likely that this device prototype will have additional features.)
