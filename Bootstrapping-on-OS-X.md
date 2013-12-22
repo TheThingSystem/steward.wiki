@@ -70,6 +70,20 @@ _Now go ahead and build,_
 
 _before proceeding as normal._
 
+##Installing the Steward
+
+Check out the steward from its Git repository,
+
+    git clone https://github.com/TheThingSystem/steward.git
+    cd steward/steward
+
+Delete the node_modules directory if it exists, as the depending on the last build these may be for OS X, and go ahead and install the libraries,
+
+    rm -rf node_modules
+    npm install -l
+
+This will take a while. Go make coffee.
+
 ### If you have problems building the steward
 
 If you have problems at the npm install stage when building the steward, you should clean up your environment and try again,
