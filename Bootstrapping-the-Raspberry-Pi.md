@@ -179,19 +179,6 @@ Delete the node_modules directory if it exists, as the depending on the last bui
 
 This will take a while. Go make coffee.
 
-### No Bluetooth LE Dongle?
-
-Right now there are still problems with the _noble_ library which will crash the _steward_ on startup with the following error if there is no Bluetooth LE adaptor present,
-
-    /home/pi/steward/node_modules/noble/lib/linux-bindings.js:24
-        objectManagerInterface.on('InterfacesAdded', function(object, interfaces) 
-
-For now if you don't have a Bluetooth LE dongle attached to your Pi go ahead and edit _discovery/discovery-ble.js_ to and comment out the require statement for the library,
-
-    noble = require('noble');
-
-the _steward_ should start correctly after these changes without Bluetooth LE support.
-
 ###Manually starting Bluetooth LE
 
 Make sure your Bluetooth LE USB adaptor is plugged into the Pi,  then type
