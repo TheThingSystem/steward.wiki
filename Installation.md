@@ -1,4 +1,24 @@
-There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]].
+There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]]. For most users we recommend using the supplied disk images [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy.
+
+##Quick Start
+
+If you already have node.js running on your system, you should only need to download the steward. Go ahead and,
+
+    git clone https://github.com/TheThingSystem/steward.git
+    cd steward/steward
+    npm install -l
+
+and then you're [[ready to start the Steward|Instructions-for-starting-the-Steward]]. Although if you're running on a Linux platform you might want to take a look at the instructions for [[building from source on the Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] to check if you have all the third party dependencies before attempting to 
+
+If you ever need to upgrade to the latest version of the steward, go ahead and shut down the steward process and,
+
+    cd steward    # the top-level directory
+    git pull
+    cd steward
+    rm -rf node_modules
+    npm install -l
+
+and then [[restart the steward|Instructions-for-starting-the-Steward]].
 
 ##Installation from source
 
