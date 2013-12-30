@@ -8,7 +8,7 @@ If you already have node.js running on your system, you should only need to down
     cd steward/steward
     npm install -l
 
-and then you're [[ready to start the Steward|Instructions-for-starting-the-Steward]]. Although if you're running on a Linux platform you might want to take a look at the instructions for [[building from source on the Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] to check if you have all the third party dependencies before attempting to 
+and then you're [[ready to start the Steward|Instructions-for-starting-the-Steward]]. Although if you're running on a Linux platform you might want to take a look at the instructions for [[building from source on the Raspberry Pi|Bootstrapping-the-Raspberry-Pi]] to check if you have all the third party dependencies before attempting to run the steward.
 
 If you ever need to upgrade to the latest version of the steward, go ahead and shut down the steward process and,
 
