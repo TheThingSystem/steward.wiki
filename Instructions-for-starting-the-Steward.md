@@ -34,7 +34,7 @@ You will probably want to customize this script for yourself. When the script st
 
 The first time you start the steward you'll need to create a user account. Go to
 
-     https://a.b.c.d:8888/client.html
+     https://steward.local:8888/client.html
 
 and follow the instructions to create a user account. You can then use this to authenticate to the steward in future.
 
@@ -46,7 +46,7 @@ When the steward starts, it will be listening for https traffic on port 8888 and
 
 Otherwise, if you are using the LAN interface (e.g., on an embedded system such as your RPi), then start by visiting
 
-        https://a.b.c.d:8888/
+        https://steward.local:8888/
 
 __If warned about the certificate as being untrusted, please be sure to "permanently accept" the certificate as valid for the associated IP address__
 
@@ -70,7 +70,7 @@ to be clear the d3 client only exposes a small subset of the [[steward|Steward]]
 
 or
 
-        https://a.b.c.d:8888/console.html
+        https://steward.local:8888/console.html
 
 ![steward console](images/console.1.png)
 
