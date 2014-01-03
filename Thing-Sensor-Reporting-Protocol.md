@@ -382,3 +382,5 @@ The Wicked Device Sensor Shield was designed for an [Uno](http://arduino.cc/en/M
     }
 
 This example makes use of the Wicked Devices' [EggBus library](https://github.com/jmsaavedra/Air-Quality-Egg/tree/master/libraries/EggBus) which you'll need to install before using the sketch. After [installing the library](http://arduino.cc/en/Guide/Libraries) you'll need to restart the Arduino IDE if you already have it open.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Thing-Sensor-Reporting-Protocol)](https://github.com/igrigorik/ga-beacon)
