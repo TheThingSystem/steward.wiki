@@ -305,3 +305,5 @@ Authorized clients connect to the
     /manage
 
 resource in order to manage [[devices|Devices]] or [[activities, events, tasks, and groups|Activities]].
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Steward)](https://github.com/igrigorik/ga-beacon)
