@@ -17,3 +17,5 @@ Using these two end points you can both [[monitor what is happening|Building-Sim
 ![Wiring Diagram](images/dht-22.png)
 
 Developing simple things which talk to the steward can be done in two ways. Either using the bi-directionally using the websocket based [[Simple Thing Protocol|Simple-Thing-Protocol]] to provide control, or if you need to report readings only using the much simpler multicast UDP based [[Thing Sensor Reporting Protocol (TSRP)|Thing-Sensor-Reporting-Protocol]].
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Developer)](https://github.com/igrigorik/ga-beacon)
