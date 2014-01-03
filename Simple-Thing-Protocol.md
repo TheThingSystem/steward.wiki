@@ -583,3 +583,5 @@ Security is based on these assumptions:
 * Both the steward and the implementation keep the _thingID/params_ pairing secure.
 
 * The cryptographic algorithms used for the secure WebSockets connection are, in fact, secure.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Simple-Thing-Protocol)](https://github.com/igrigorik/ga-beacon)
