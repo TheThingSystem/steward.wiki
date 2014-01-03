@@ -491,3 +491,5 @@ In the steward directory type
     ./run.sh
 
 Then [[follow these instructions|Instructions-for-starting-the-Steward]] for starting the steward.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Bootstrapping-the-BeagleBone-Black)](https://github.com/igrigorik/ga-beacon)
