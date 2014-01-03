@@ -890,3 +890,5 @@ although USB sticks should be less expensive than devices with ethernet-connecti
 they also tend to require more expertise to configure.
 
 * Finally, if there is a serial connector that talks to a device, you can always use that. Good luck!
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Devices)](https://github.com/igrigorik/ga-beacon)
