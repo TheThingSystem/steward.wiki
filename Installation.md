@@ -111,3 +111,5 @@ The steward will start automatically when your Raspberry Pi or Beaglebone boots,
 ##Installation using Package Management
 
 At the moment installation of the steward from source, and is a fairly complicated and meant for developers. We intend to simplify this process by providing packages for various flavors of Linux as well as _MacPorts_ for OS X. If you're not a developer the easiest way to get started with the steward is probably to use the Raspberry Pi disk images discussed above.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Installation)](https://github.com/igrigorik/ga-beacon)
