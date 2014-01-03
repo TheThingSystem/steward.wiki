@@ -43,3 +43,5 @@ There are three main tracks for [[developing for the Thing System|Developer]],
 * Developing [[clients|Clients]] which talk to the steward, and perform [[magic|Implementing-Magic]].
 
 However, before getting started, you should probably read about the [[architecture|The-Thing-Architecture]].
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Home)](https://github.com/igrigorik/ga-beacon)
