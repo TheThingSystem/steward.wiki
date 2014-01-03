@@ -21,3 +21,5 @@ Magic is typically implemented server side, and clients that do magic &#8212; us
 Technically speaking these apprentices are [intelligent agents](http://en.wikipedia.org/wiki/Intelligent_agent) working in a [multi-agent system](http://en.wikipedia.org/wiki/Multi-agent_system) with shared goals of making life more convenient for the user.
 
 More help on [[developing magic|Implementing-Magic]] can be found elsewhere in the documentation.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Magic)](https://github.com/igrigorik/ga-beacon)
