@@ -77,3 +77,5 @@ or
 where a full list of the available things and reports from them can be found.
 
 For now at least if you want to control your things, you'll have to write your own [[clients|Clients]] or use the example clients provided.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Instructions-for-starting-the-Steward)](https://github.com/igrigorik/ga-beacon)
