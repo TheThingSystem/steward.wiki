@@ -113,3 +113,5 @@ Security is everyone's problem. In the near future we intend to;
 * Get external verification and audits of both the code base and the protocol and network interface design that is implemented in it &#8212; "given enough eyeballs, all bugs are shallow."
 
 * In the same way your cable or ADSL modem provides a firewall for your, the steward can be used to provide a firewall for the Internet of Things. However to do so you need to your things to be on a separate network. We therefore will undertake development of a specification for, and software to support, implementing this &#8212; possibly along with reference hardware.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/The-Security-Model)](https://github.com/igrigorik/ga-beacon)
