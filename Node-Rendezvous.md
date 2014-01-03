@@ -31,3 +31,5 @@ If a hidden server is responding for a particular UUID,
 then amy mobile client knowing the UUID is allowed to initiate a connection to that hidden server.
 
 4. __Most importantly:__ it is the responsibility of the hidden server to authenticate the mobile client once the rendezvous occurs. Although there are many well-reasoned arguments as to why hiding behind a firewall is a bad thing, please do not negate the one good thing about being behind a firewall or NAT!
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Node-Rendezvous)](https://github.com/igrigorik/ga-beacon)
