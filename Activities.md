@@ -550,3 +550,4 @@ where _ID_ corresponds to the _groupID_ of the group to be deleted, and _X_ is a
     , requestID : '4'
     }
 
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Activities)](https://github.com/igrigorik/ga-beacon)
