@@ -60,3 +60,5 @@ In this fashion,
 the hidden server should always have something waiting for the next mobile client connection.
 
 7. Regardless, the rendezvous server simply copies octets from one connection to the other.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Rendezvous-Protocol)](https://github.com/igrigorik/ga-beacon)
