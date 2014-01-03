@@ -1,4 +1,3 @@
-
 You do not need to have a domain name for your VPS;
 however, you must have a stable IP address (e.g., 'a.b.c.d').
 
@@ -85,3 +84,5 @@ You will want to copy the JS file to the provisioning area for your hidden serve
     Log entries are written to the file:
 
         server.log
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Setting-Up-the-Rendezvous-Server)](https://github.com/igrigorik/ga-beacon)
