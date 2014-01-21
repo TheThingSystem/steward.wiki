@@ -1,6 +1,6 @@
 If a thing needs to report sensor readings, or an event happening, to the [[steward|Steward]] it can implement the _Thing Sensor Reporting Protocol (TSRP)_. This is a simple multicast UDP based protocol. For things that need to both report back to the [[steward|Steward]] and received requests to perform actions, or make measurements at certain times, you should look at the [[Simple Thing Protocol|Simple Thing Protocol]] instead.
 
-_**Note:** From [the 19th October 2013](https://plus.google.com/u/0/108036687109769665170/posts/Mbng7hewYZa), the multicast IP address used for TSRP has been changed from 224.192.32.19 to 224.192.32.20. The UDP port remains the same, 22601. If you are writing TSRP clients, then the next time you pull from the repository, please change the multicast IP address used by your client to 224.192.32.20._
+_**Note:** From [the 19th October 2013](https://plus.google.com/u/0/108036687109769665170/posts/Mbng7hewYZa), the multicast IP address used for TSRP has been changed from 224.192.32.19 to 224.0.9.1. The UDP port remains the same, 22601. If you are writing TSRP clients, then the next time you pull from the repository, please change the multicast IP address used by your client to 224.0.9.1._
 
 ## Operations
 
@@ -8,7 +8,7 @@ The basics:
 
 * All transmissions are uni-directional, from the thing to the steward.
 
-* All transmissions are via UDP to port 22601 on multicast address '224.192.32.20'.
+* All transmissions are via UDP to port 22601 on multicast address '224.0.9.1'.
 
 * All messages are in JSON.
 
@@ -121,7 +121,7 @@ Wiring up the DHT-22 as shown in the above diagram the following code will send 
     PROGMEM prog_char *loopPacket7 = "}]}}}";
     
     EthernetUDP udp;
-    IPAddress ip(224,192,32,20);
+    IPAddress ip(224,0,9,1);
     unsigned int port = 22601;   
 
     void setup() {
@@ -281,7 +281,7 @@ The Wicked Device Sensor Shield was designed for an [Uno](http://arduino.cc/en/M
     PROGMEM prog_char *loopPacket9 = "\"}]}}}";
     
     EthernetUDP udp;
-    IPAddress ip(224,192,32,20);
+    IPAddress ip(224,0,9,1);
     unsigned int port = 22601;   
     
     void setup() {
