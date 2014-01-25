@@ -3,3 +3,5 @@ While we have a walk you through for [[installing the steward on Angstrom Linux|
 The resulting SD card will allow you to boot both on the _BeagleBone Black_ and the original white _BeagleBone_.
 
 **If you do not want to go through the manual installation steps below we supply a [disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) for the Beaglebone. The disk image is the latest version of Debian Wheezy with the steward and its dependancies already installed. The steward will auto-start when the Beaglebone is booted, although especially on the first boot it may take a few moments to start as it has to generate an RSA key on startup. [Download the disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing), and [install it](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) as you would a normal version of the operating system.**
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Bootstrapping-the-BeagleBone)](https://github.com/igrigorik/ga-beacon)

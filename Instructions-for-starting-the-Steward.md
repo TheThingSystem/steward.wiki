@@ -45,6 +45,7 @@ where _XXX.XXX.XXX.XXX_ is the IP address of the host you installed the steward 
 If you do not do permanentaly accept the certificate then the web client will not function correctly.
 
 ###Installed on localhost?
+=======
 
 If you installed the steward on your local machine—the machine that is also running the browser you intend to connect to the web client—you should **not** connect to the steward using https and port 8888. Instead go unecrypted to the locahost on port 8887.
 
@@ -143,7 +144,7 @@ The d3 client we've seen so far is intended as an example client and it only exp
 
 if you're connecting to a steward which is running on the local host, or
 
-        https://a.b.c.d:8888/console.html
+        https://steward.local:8888/console.html
 
 if you're connecting to the steward over the LAN.
 
@@ -155,3 +156,4 @@ If you want to go beyond the capabilities of the d3 example client, for instance
 
 _Note: More information about the steward can be found by looking at the log. If you're starting the steward using the command line this will scroll up on the console in front of you, if you're using the provided disk images the log can be found in /var/log/steward.log_
 
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Instructions-for-starting-the-Steward)](https://github.com/igrigorik/ga-beacon)

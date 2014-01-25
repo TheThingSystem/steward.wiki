@@ -407,3 +407,5 @@ If you want to poke around inside the _steward_'s _database.db_ file then you'll
 
     sudo apt-get install sqlite3
     sudo ln -s /usr/bin/sqlite3 /usr/bin/sqlite
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Bootstrapping-the-Raspberry-Pi)](https://github.com/igrigorik/ga-beacon)

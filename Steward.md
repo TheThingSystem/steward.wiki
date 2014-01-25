@@ -177,7 +177,7 @@ it invokes a method in this module to see if either MAC address has not previous
 callback should be invoked.
 
 ### Thing Sensor Reporting Protocol (TSRP) discovery
-This module listens on traffic for UDP port 22602 on multicast address '224.192.32.20' which is where devices report
+This module listens on traffic for UDP port 22602 on multicast address '224.0.9.1' which is where devices report
 information via the [[Thing Sensor Reporting Protocol|Thing-Sensor-Reporting-Protocol]].
 Upon receipt of a report,
 the module updates the steward accordingly.
@@ -305,3 +305,5 @@ Authorized clients connect to the
     /manage
 
 resource in order to manage [[devices|Devices]] or [[activities, events, tasks, and groups|Activities]].
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Steward)](https://github.com/igrigorik/ga-beacon)

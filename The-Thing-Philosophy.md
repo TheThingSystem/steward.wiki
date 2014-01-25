@@ -305,3 +305,5 @@ In a nutshell, the steward:
 The curators hope that the market will now auto-correct so that thing-makers can focus on making clueful things,
 client-makers can focus on making cool clients,
 and consumers can define useful rules for HA in their homes.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/The-Thing-Philosophy)](https://github.com/igrigorik/ga-beacon)

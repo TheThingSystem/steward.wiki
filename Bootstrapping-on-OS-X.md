@@ -107,3 +107,5 @@ and then go back to the
 ##Running the steward
 
 Once you have the steward installed, you should [[follow these instructions|Instructions-for-starting-the-Steward]] to start it.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Bootstrapping-on-OS-X)](https://github.com/igrigorik/ga-beacon)

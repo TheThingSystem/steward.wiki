@@ -29,3 +29,5 @@ For instance as an example, think about light bulbs. You have 40 light Hue bulbs
 ##An example of magic
 
 A simple example apprentice which monitors for high CO2 in an office, and blinks the office lights on and off to alert the user...
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Implementing-Magic)](https://github.com/igrigorik/ga-beacon)

@@ -36,13 +36,13 @@ We also have instructions on [[how to build the steward on the default Angstrom 
 
 There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
 
-The latest release is **version 1.3**, code named "Rudolf" (23rd December 2013)
+The latest release is **version 1.4**, code named "Resolutions" (24th January 2014)
 
-The latest Raspberry Pi image is: [sdcard_rpi_1.3.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_rpi_1.3.img) = 6e72d50812352c52e387769c4f9f2a6f
+The latest Raspberry Pi image is: [sdcard_rpi_1.4.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_rpi_1.4.img) = d8c50d38a2d3e0b3fe5d34ff3c7cff54
 
-The latest Beaglebone Black image is: [sdcard_bbb_1.3.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_bbb_1.3.img) = 696cc01ff21838fe5635c5947b21c61b
+The latest Beaglebone Black image is: [sdcard_bbb_1.4.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_bbb_1.4.img) = ed4cb46d34a9ca4ddb5b5fcf2bbe53bb
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
 
@@ -111,3 +111,5 @@ The steward will start automatically when your Raspberry Pi or Beaglebone boots,
 ##Installation using Package Management
 
 At the moment installation of the steward from source, and is a fairly complicated and meant for developers. We intend to simplify this process by providing packages for various flavors of Linux as well as _MacPorts_ for OS X. If you're not a developer the easiest way to get started with the steward is probably to use the Raspberry Pi disk images discussed above.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Installation)](https://github.com/igrigorik/ga-beacon)

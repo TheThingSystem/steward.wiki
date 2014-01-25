@@ -89,3 +89,5 @@ and _PARAMS_ provides the parameters, e.g.,
     }
 
 tells all devices to perform the 'off' task.
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Actors)](https://github.com/igrigorik/ga-beacon)

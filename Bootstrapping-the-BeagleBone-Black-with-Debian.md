@@ -507,3 +507,5 @@ if the above command report an error _"dd: bs: illegal numeric value"_, change *
 A disk image will be created on your Desktop. You can use this image as you would a normal install image for the Beaglebone.
 
 _NOTE: The size of the image will be dependent on the size of the SD Card you are using on the Beaglebone._
+
+[![Analytics](https://ga-beacon.appspot.com/UA-44378714-2/TheThingSystem/steward/wiki/Bootstrapping-the-BeagleBone-Black-with-Debian)](https://github.com/igrigorik/ga-beacon)
