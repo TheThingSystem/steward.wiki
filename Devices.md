@@ -1,7 +1,7 @@
 An *actor* refers to an entity that participates in an activity. Typically, these refer to devices; however, there are two other types of actors: _groups_ which combine actors accordingly to a logical relationship (e.g., 'and' or 'first/next') and _pseudo actors_ which are software-only constructs (e.g., the *place*).
 
 ## Architecture
-Support for devices is added by creating a module with a path and name that conform to the Device [[Taxonomy]].
+Support for devices is added by creating a module with a path and name that conform to the [[Device Taxonomy|Taxonomy]].
 This module is detected and loaded by the steward during startup.
 __(Note that whenever you add a module to a running steward, you must restart the steward.)__
 
@@ -235,7 +235,7 @@ Every device must support a "set" task in order to set the name of the device in
 The array may be empty (the "set" task does not appear in the array).
 
 * _properties_: a list of property names and syntaxes.
-Consult the _Device Taxonomy_ section below for a list of defined properties and corresponding syntaxes.
+Consult the _[[Device Taxonomy|Taxonomy]]_ section below for a list of defined properties and corresponding syntaxes.
 
 The _$list_ and _$lookup_ fields are for "special" kinds of actors, and are described later.
 
