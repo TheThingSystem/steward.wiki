@@ -77,7 +77,7 @@ an authorized client sends:
     , parameter : 'PARAMS'
     }
 
-where _PREFIX_ corresponds to a device taxonomy,
+where _PREFIX_ corresponds to a device [[taxonomy|Taxonomy]],
 _X_ is any non-empty string,
 _TASK_ identifies the particular task,
 and _PARAMS_ provides the parameters, e.g.,

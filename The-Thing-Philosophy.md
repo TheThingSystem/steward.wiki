@@ -144,7 +144,7 @@ Although the discussion thus far has focused on third-parties as implementors of
 the other kind of third-parties are implementations of clients.
 In addition to the internal APIs in the steward,
 there are external APIs for client developers.
-The two meet in the the steward's taxonomy,
+The two meet in the the steward's [[taxonomy|Taxonomy]],
 which is a data model and dictionary.
 This is the abstraction that allows a developer to write something that defines a lighting "scene" without really caring what
 who manufactured the lights or how they're controlled.
@@ -155,7 +155,7 @@ but making things complex never helps.
 Never.
 Seriously, it never helps.
 And yet, many system designers never seem to "get that".
-The curators hope that we not only "got that", but that we "got it right" with the taxonomy.
+The curators hope that we not only "got that", but that we "got it right" with the [[[taxonomy|Taxonomy]].
 
 ## Minimal Friction
 _Q: So are existing systems obsolete, clueless, or evil?_
