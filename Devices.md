@@ -1,7 +1,7 @@
 An *actor* refers to an entity that participates in an activity. Typically, these refer to devices; however, there are two other types of actors: _groups_ which combine actors accordingly to a logical relationship (e.g., 'and' or 'first/next') and _pseudo actors_ which are software-only constructs (e.g., the *place*).
 
 ## Architecture
-Support for devices is added by creating a module with a path and name that conform to the Device Taxonomy.
+Support for devices is added by creating a module with a path and name that conform to the Device [[Taxonomy]].
 This module is detected and loaded by the steward during startup.
 __(Note that whenever you add a module to a running steward, you must restart the steward.)__
 
