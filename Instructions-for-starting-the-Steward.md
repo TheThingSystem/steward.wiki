@@ -45,7 +45,6 @@ where _XXX.XXX.XXX.XXX_ is the IP address of the host you installed the steward 
 If you do not do permanentaly accept the certificate then the web client will not function correctly.
 
 ###Installed on localhost?
-=======
 
 If you installed the steward on your local machine—the machine that is also running the browser you intend to connect to the web client—you should **not** connect to the steward using https and port 8888. Instead go unecrypted to the locahost on port 8887.
 

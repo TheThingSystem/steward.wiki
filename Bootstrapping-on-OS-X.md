@@ -7,7 +7,7 @@ and after starting _Xcode_ go to the "Preferences/Downloads" window and install 
 
 Second, get [homebrew](https://github.com/mxcl/homebrew) on the system:
 
-    $ ruby -e "$(curl -fsSL https://raw.github.com/mxcl/homebrew/go)"
+    $ ruby -e "$(curl -fsSL https://raw.github.com/Homebrew/homebrew/go/install)"
     $ brew doctor
 
 If homebrew suggests anything, e.g.,
