@@ -36,13 +36,13 @@ We also have instructions on [[how to build the steward on the default Angstrom 
 
 There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
 
-The latest release is **version 1.4**, code named "Resolutions" (24th January 2014)
+The latest release is **version 1.5**, code named "Ground Hog" (1st March 2014)
 
-The latest Raspberry Pi image is: [sdcard_rpi_1.4.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_rpi_1.4.img) = d8c50d38a2d3e0b3fe5d34ff3c7cff54
+The latest Raspberry Pi image is: [sdcard_rpi_1.5.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_rpi_1.5.img) = 0b846c8f2b9b511a69a2a02b23c1a09f
 
-The latest Beaglebone Black image is: [sdcard_bbb_1.4.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_bbb_1.4.img) = ed4cb46d34a9ca4ddb5b5fcf2bbe53bb
+The latest Beaglebone Black image is: [sdcard_bbb_1.5.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
+MD5 (sdcard_bbb_1.5.img) = 319e92626944ad62a6d65f10ca2666ab
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
 
