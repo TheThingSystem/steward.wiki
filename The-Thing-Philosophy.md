@@ -155,7 +155,7 @@ but making things complex never helps.
 Never.
 Seriously, it never helps.
 And yet, many system designers never seem to "get that".
-The curators hope that we not only "got that", but that we "got it right" with the [[[taxonomy|Taxonomy]].
+The curators hope that we not only "got that", but that we "got it right" with the [[taxonomy|Taxonomy]].
 
 ## Minimal Friction
 _Q: So are existing systems obsolete, clueless, or evil?_
