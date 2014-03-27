@@ -102,10 +102,6 @@ Now go ahead and install _node_ and _npm_,
 
     sudo make install
 
-You might want to install _nodewiki_ at this point,
-
-    sudo npm install -g nodewiki
-
 ##Installing Node Version Manager
 
 Go ahead and install the [node version manager (nvm)](https://github.com/creationix/nvm),
