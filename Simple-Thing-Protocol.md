@@ -177,7 +177,7 @@ _taskID_ values have no significance outside of a single message exchange.__
 ### Define Prototypes
 
 In order to understand the properties which are used to describe the state of a thing,
-you __MUST__ read the section on _Taxonomy_ in [[Devices|Devices]].
+you __MUST__ read the documentation on the [[Device Taxonomy|Taxonomy]].
 
 The _prototype_ message is sent by the implementation to the steward to define one or more thing prototypes:
 

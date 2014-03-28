@@ -235,7 +235,7 @@ Every device must support a "set" task in order to set the name of the device in
 The array may be empty (the "set" task does not appear in the array).
 
 * _properties_: a list of property names and syntaxes.
-Consult the _[[Device Taxonomy|Taxonomy]]_ for a list of defined properties and corresponding syntaxes.
+Consult the [[Device Taxonomy|Taxonomy]] for a list of defined properties and corresponding syntaxes.
 
 The _$list_ and _$lookup_ fields are for "special" kinds of actors, and are described later.
 
