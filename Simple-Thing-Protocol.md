@@ -185,7 +185,11 @@ The _prototype_ message is sent by the implementation to the steward to define o
     , requestID         : '3'
     , things            :
       { '/device/A/B/C' :
-        { observe       : [ 'o1', 'o2', ..., 'oN' ]
+        { device        :
+          { name        : '...'
+          , maker       : '...'
+          }
+        , observe       : [ 'o1', 'o2', ..., 'oN' ]
         , perform       : [ 'p1', 'p2', ..., 'pN' ]
         , name          : true
         , status        : [ 's1', 's2', ..., 'sN' ]
