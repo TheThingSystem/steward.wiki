@@ -270,7 +270,7 @@ The _register_ message is sent by the implementation to the steward to register 
       }
     }
 
-__READ CAREFULLY:__
+__PLEASE READ CAREFULLY:__
 It is imperative that the choice of the _udn_ parameter be both globally-unique and specific to the thing being registered.
 For example,
 if the thing is a PTZ mount for a mobile device,
