@@ -36,13 +36,13 @@ We also have instructions on [[how to build the steward on the default Angstrom 
 
 There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
 
-The latest release is **version 1.5**, code named "Ground Hog" (1st March 2014)
+The latest release is **version 1.7**, code named "Salt Pretzel" (24th April 2014)
 
-The latest Raspberry Pi image is: [sdcard_rpi_1.5.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_rpi_1.5.img) = 0b846c8f2b9b511a69a2a02b23c1a09f
+The latest Raspberry Pi image is: [sdcard_rpi_1.7.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
+MD5 (sdcard_rpi_1.7.img) = ac9fe117dfe961f05639ede7cbcf92a3
 
-The latest Beaglebone Black image is: [sdcard_bbb_1.5.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) 
-MD5 (sdcard_bbb_1.5.img) = 319e92626944ad62a6d65f10ca2666ab
+The latest Beaglebone Black image is: [sdcard_bbb_1.7.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
+MD5 (sdcard_bbb_1.7.img) = 449e55a9f3ae97bb486f4680d67d8461
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
 
@@ -65,7 +65,7 @@ rather than ejecting it by dragging it to the trash. Then in the Terminal window
 
     sudo dd bs=1m if=sdcard.img of=/dev/rdisk1
 
-if the above command report an error "dd: bs: illegal numeric value", change bs=1m to bs=1M. 
+if the above command report an error "dd: bs: illegal numeric value", change bs=1m to bs=1M.
 
 The card should automatically remount when dd is done. Eject the card with the command,
 
@@ -106,7 +106,7 @@ From this point, to boot from the SD card you simply need to place the card in t
 
 ###Accessing the steward
 
-The steward will start automatically when your Raspberry Pi or Beaglebone boots, so after installation please see the documentation on [how to authenticate and login to the steward](https://github.com/TheThingSystem/steward/wiki/Instructions-for-starting-the-Steward#authentication). 
+The steward will start automatically when your Raspberry Pi or Beaglebone boots, so after installation please see the documentation on [how to authenticate and login to the steward](https://github.com/TheThingSystem/steward/wiki/Instructions-for-starting-the-Steward#authentication).
 
 ##Installation using Package Management
 
