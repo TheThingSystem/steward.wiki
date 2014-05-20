@@ -1,6 +1,4 @@
-If you installed the steward using the the Raspberry Pi or Beaglebone Black [disk images](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) these have been configured to automatically start the steward on boot. You should jump directly to [The first time you run the steward](#the-first-time-you-run-the-steward)
-
-the section on _"What to do when you start the steward"_.
+If you installed the steward using the the Raspberry Pi or Beaglebone Black [disk images](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) these have been configured to automatically start the steward on boot. You should jump directly to [The first time you run the steward](#the-first-time-you-run-the-steward).
 
 Otherwise in the _steward_ directory type
 
