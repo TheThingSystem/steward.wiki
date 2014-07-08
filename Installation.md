@@ -39,9 +39,11 @@ There are raw disk disk images available [for the Raspberry Pi](https://drive.go
 The latest release is **version 1.9**, code named "Peppermint Candy" (7th July 2014)
 
 The latest Raspberry Pi image is: [sdcard_rpi_1.9.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
+
 MD5 (sdcard_rpi_1.9.img) = 6e2d76b6a87f1bc9e0804f63b566c02a
 
 The latest Beaglebone Black image is: [sdcard_bbb_1.9.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
+
 MD5 (sdcard_bbb_1.9.img) = 15d4bad16f39b1dec055e26bddac350f
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
