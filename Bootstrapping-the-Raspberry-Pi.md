@@ -1,10 +1,10 @@
-Starting from a new board and a blank 4GB (minimum) SD card. You will need a 5V power supply that is capable of supplying at least 750mA. Some USB supplies max out at 500mA and while things will apparently work, it can lead to the unit crashing and behaving oddly. The unit will not function correctly if plugged into a computer's USB socket. It won't supply enough power.
+Starting from a new board and a blank 8GB (minimum) SD card. You will need a 5V power supply that is capable of supplying at least 750mA. Some USB supplies max out at 500mA and while things will apparently work, it can lead to the unit crashing and behaving oddly. The unit will not function correctly if plugged into a computer's USB socket. It won't supply enough power.
 
 **If you do not want to go through the manual installation steps below we supply a [disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) for the Raspberry Pi. The disk image is the latest version of Raspbian with the steward and its dependancies already installed. The steward will auto-start when the Raspberry Pi is booted, although especially on the first boot it may take a few moments to start as it has to generate an RSA key on startup. [Download the disk image](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing), and [install it](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) as you would a normal version of the operating system.**
 
 ## Installing the OS
 
-Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is **2013-09-25-wheezy-raspbian.img** and unzip the image by double clicking on it.
+Download the [latest version of Raspbian](http://www.raspberrypi.org/downloads). At the time of writing it is **2013-09-25-wheezy-raspbian.img** and unzip the image by double clicking on it. (For the Raspberry Pi B+, the latest version is **2014-06-20-raspbian-wheezy**.)
 
 Insert your SD card into your Macbook. Open up a Terminal window and type *df -h*, remember the device name for your SD Card. In my case it's */dev/disk1*. We'll need to use the raw device, */dev/rdisk1*.
 
