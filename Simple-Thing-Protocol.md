@@ -413,7 +413,7 @@ or
     }
 
 If the _testOnly_ parameter is false,
-then the implementation immediately returns a process status or an error response:
+then the implementation immediately returns a proceed status or an error response:
 
     { path              : '/api/v1/thing/report'
     , requestID         : '6'
