@@ -413,8 +413,20 @@ or
     }
 
 If the _testOnly_ parameter is false,
-then the implementation immediately returns a detailed result or error response,
-and
+then the implementation immediately returns a process status or an error response:
+
+    { path              : '/api/v1/thing/report'
+    , requestID         : '6'
+    , events            :
+      { 'eventID1'      :
+        { status        : 'proceed'
+        }
+
+        // other results, if any, go here...
+      }
+    }
+
+and going forward,
 the _eventID_ value is used by both the steward and implementation when referring to the thing for the duration of the session.
 
 Whenever any of the events occur in the future, will send an _report_ message to the steward:
