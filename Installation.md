@@ -1,4 +1,5 @@
-There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]]. For most users we recommend using the supplied disk images [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy.
+There are a number of different ways to install the _steward_ software. After installation please see the documentation [[on how to start the Steward|Instructions-for-starting-the-Steward]]. For most users we recommend using the
+[supplied disk images](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) for the Raspberry Pi, the Raspberry Pi B+, and the BeagleBone Black, based around the latest version of Debian Wheezy.
 
 ##Quick Start
 
@@ -34,15 +35,18 @@ We also have instructions on [[how to build the steward on the default Angstrom 
 
 ## Disk images
 
-There are raw disk disk images available [for the Raspberry Pi](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) and [the BeagleBone](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card.
+There are [raw disk disk](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing) images available
+for the Raspberry Pi, the Raspberry Pi B+, and the BeagleBone Black, based around the latest version of Debian Wheezy for these platforms. You will need a 4GB SD card
+for the Raspberry Pi and BeagleBone Black images;
+however, the Raspberry Pi B+ images requires an 8GB SD card.
 
-The latest release is **version 1.7**, code named "Salt Pretzel" (24th April 2014)
+The latest release is **version 1.10**, code named "Tooth Fairy" (25th August 2014)
 
-The latest Raspberry Pi image is: [sdcard_rpi_1.7.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
-MD5 (sdcard_rpi_1.7.img) = ac9fe117dfe961f05639ede7cbcf92a3
-
-The latest Beaglebone Black image is: [sdcard_bbb_1.7.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)
-MD5 (sdcard_bbb_1.7.img) = 449e55a9f3ae97bb486f4680d67d8461
+System|File|MD5
+------|----|---
+Raspberry Pi|[sdcard_rpi_b_1.10.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)|62b3aec66a72e1a57ce52e91eb329694
+Raspberry Pi B+|[sdcard_rpi_bplus_1.10.img.gz](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)|20e69a3df135c4150bfab8fe5541c568
+Beaglebone Black|[sdcard_bbb_1.10.img](https://drive.google.com/folderview?id=0B27nSHVkupK9a0dCRTJwaUo2WHM&usp=sharing)|fc5c467399aaf102b36b356026802d3c
 
 The Beaglebone Black disk image should also work with the original Beaglebone Rev.A6 (white) but has not been extensively tested.
 
@@ -61,7 +65,13 @@ Unmount the card,
 
     sudo diskutil unmount /dev/disk1s1
 
-rather than ejecting it by dragging it to the trash. Then in the Terminal window change to the directory with your disk image in and type,
+rather than ejecting it by dragging it to the trash.
+
+If you are preparing an SD card for the Raspberry Pi B+, then decompress the file to get the disk image,
+
+    gunzip sdcard_rpi_bplus_1.10.img.gz
+
+Then in the Terminal window change to the directory with your disk image in and type,
 
     sudo dd bs=1m if=sdcard.img of=/dev/rdisk1
 

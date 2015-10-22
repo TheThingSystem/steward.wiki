@@ -185,7 +185,11 @@ The _prototype_ message is sent by the implementation to the steward to define o
     , requestID         : '3'
     , things            :
       { '/device/A/B/C' :
-        { observe       : [ 'o1', 'o2', ..., 'oN' ]
+        { device        :
+          { name        : '...'
+          , maker       : '...'
+          }
+        , observe       : [ 'o1', 'o2', ..., 'oN' ]
         , perform       : [ 'p1', 'p2', ..., 'pN' ]
         , name          : true
         , status        : [ 's1', 's2', ..., 'sN' ]
@@ -266,7 +270,7 @@ The _register_ message is sent by the implementation to the steward to register 
       }
     }
 
-__READ CAREFULLY:__
+__PLEASE READ CAREFULLY:__
 It is imperative that the choice of the _udn_ parameter be both globally-unique and specific to the thing being registered.
 For example,
 if the thing is a PTZ mount for a mobile device,
@@ -409,8 +413,20 @@ or
     }
 
 If the _testOnly_ parameter is false,
-then the implementation immediately returns a detailed result or error response,
-and
+then the implementation immediately returns a proceed status or an error response:
+
+    { path              : '/api/v1/thing/report'
+    , requestID         : '6'
+    , events            :
+      { 'eventID1'      :
+        { status        : 'proceed'
+        }
+
+        // other results, if any, go here...
+      }
+    }
+
+and going forward,
 the _eventID_ value is used by both the steward and implementation when referring to the thing for the duration of the session.
 
 Whenever any of the events occur in the future, will send an _report_ message to the steward:
